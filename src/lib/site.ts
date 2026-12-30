@@ -1,8 +1,15 @@
+import type { FaqFillIn, Language } from "@/content/options";
+import type { SiteContent, TeamMember } from "@/content/schema";
+import siteContent from "@/content/site.json";
+
 /**
- * Single source of truth for the practice's public facts and page copy.
- * Every fact here comes from the practice's current site (talktohealcounseling.com);
- * update this file, not the components, when details change.
+ * The practice's public facts and page copy.
+ * What the practice edits itself (contact details, team, insurance, FAQ, journal) comes from `src/content/`,
+ * which `npm run content:pull` refreshes from the editor; the rest is written here.
  */
+
+const content = siteContent as SiteContent;
+const { phone, fax, email, address } = content.practice;
 
 const LEGACY_SITE = "https://www.talktohealcounseling.com";
 
@@ -13,15 +20,14 @@ export const site = {
   description:
     "Compassionate, culturally sensitive talk therapy for individuals, couples, families, and teens in Johns Creek, Georgia. Book a free 15-minute consultation.",
   url: "https://www.talktohealcounseling.com",
-  phone: { display: "404-369-3838", href: "tel:+14043693838" },
-  fax: "470-780-4882",
-  email: { general: "info@talktohealcounseling.com", billing: "Billing@talktohealcounseling.com" },
+  phone: { display: phone, href: `tel:+1${phone.replace(/\D/g, "")}` },
+  fax,
+  email,
   address: {
-    street: "11340 Lakefield Dr #240",
-    city: "Johns Creek",
-    region: "GA",
-    postalCode: "30097",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=11340+Lakefield+Dr+%23240+Johns+Creek+GA+30097",
+    ...address,
+    mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      `${address.street} ${address.city} ${address.region} ${address.postalCode}`,
+    ).replaceAll("%20", "+")}`,
   },
   legalName: "Talk To Heal Counseling Center LLC",
 } as const;
@@ -122,146 +128,21 @@ export const steps = [
   },
 ] as const;
 
-export type TeamMember = {
-  slug: string;
-  name: string;
-  credentials?: string;
-  role: string;
-  /** One line drawn from the clinician's own bio. */
-  focus?: string;
-  /** Languages the clinician's bio lists as spoken (English first). */
-  languages: string[];
-  clinician: boolean;
-};
+export type { TeamMember };
 
-export const team: TeamMember[] = [
-  {
-    slug: "elly-jeong",
-    name: "Elly Jeong",
-    credentials: "LCSW",
-    role: "Founder & CEO",
-    focus: "Immigrant families, relationships, trauma, and resilience",
-    languages: ["English", "Korean", "Japanese"],
-    clinician: true,
-  },
-  {
-    slug: "jasmin-mata",
-    name: "Jasmin Mata",
-    credentials: "LMSW",
-    role: "Associate Therapist",
-    focus: "Children, teens, and adults; anxiety, trauma, life transitions",
-    languages: ["English", "Spanish"],
-    clinician: true,
-  },
-  {
-    slug: "abby-quinn",
-    name: "Abby Quinn",
-    credentials: "MSW",
-    role: "Associate Therapist",
-    focus: "Children, teens, and families; ADHD, autism, anxiety",
-    languages: ["English"],
-    clinician: true,
-  },
-  {
-    slug: "sarah-pak",
-    name: "Sarah Pak",
-    credentials: "MSW",
-    role: "Associate Therapist",
-    focus: "Children and teens growing up between two cultures",
-    languages: ["English", "Korean"],
-    clinician: true,
-  },
-  {
-    slug: "calvin-go",
-    name: "Calvin Go",
-    credentials: "MA",
-    role: "Associate Therapist",
-    focus: "Kids 5+, teens, and young adults; ADHD, school stress, men's issues",
-    languages: ["English", "Indonesian"],
-    clinician: true,
-  },
-  {
-    slug: "mridula-priyadarshini",
-    name: "Mridula Priyadarshini",
-    credentials: "MA",
-    role: "Associate Therapist",
-    focus: "Art therapy, mindfulness, and seasons of change",
-    languages: ["English", "Hindi"],
-    clinician: true,
-  },
-  {
-    slug: "ayswarya-thampi",
-    name: "Ayswarya Thampi",
-    credentials: "LAPC",
-    role: "Associate Therapist",
-    focus: "Adults; trauma and EMDR, anxiety, addiction recovery",
-    languages: ["English", "Tamil", "Malayalam", "Hindi"],
-    clinician: true,
-  },
-  {
-    slug: "summer-perry",
-    name: "Summer Perry",
-    credentials: "MS, EdS",
-    role: "Associate Therapist",
-    focus: "Children and teens; ten years as a Georgia school counselor",
-    languages: ["English"],
-    clinician: true,
-  },
-  {
-    slug: "aria-son",
-    name: "Aria Minjee Son",
-    credentials: "LMSW",
-    role: "Associate Therapist",
-    focus: "Anxiety, trauma and PTSD, grief, ADHD",
-    languages: ["English", "Korean"],
-    clinician: true,
-  },
-  {
-    slug: "connie-wei",
-    name: "Connie Wei",
-    credentials: "APC",
-    role: "Associate Therapist",
-    focus: "Depression, anxiety, OCD; LGBTQ+-affirming care",
-    languages: ["English"],
-    clinician: true,
-  },
-  {
-    slug: "seema-sharma",
-    name: "Seema Sharma",
-    credentials: "MA",
-    role: "Associate Therapist",
-    focus: "Relationships, parenthood, grief, and life transitions",
-    languages: ["English", "Gujarati"],
-    clinician: true,
-  },
-  {
-    slug: "madison-reeves",
-    name: "Madison Reeves",
-    role: "UGA MSW Graduate Student Intern",
-    languages: ["English"],
-    clinician: false,
-  },
-  {
-    slug: "amani-tanner",
-    name: "Amani Tanner",
-    role: "Office Manager",
-    languages: ["English"],
-    clinician: false,
-  },
-  {
-    slug: "leanne-mathews",
-    name: "Leanne Mathews",
-    role: "High School Intern",
-    languages: ["English"],
-    clinician: false,
-  },
-];
+export const team = content.team;
 
 export const clinicians = team.filter((member) => member.clinician);
 
+/** The people behind the scenes: interns and office team. */
+export const staff = team.filter((member) => !member.clinician);
+
+/** Found by name, not by position, so reordering the team never puts someone else beside the founder's words. */
+export const founder = team.find((member) => member.slug === "elly-jeong");
+
 /** Every language spoken across the clinical team, English first, then by how many clinicians speak it. */
 export const languages = (() => {
-  const counts = new Map<string, number>();
+  const counts = new Map<Language, number>();
   for (const member of clinicians) {
     for (const language of member.languages) counts.set(language, (counts.get(language) ?? 0) + 1);
   }
@@ -270,79 +151,18 @@ export const languages = (() => {
     .map(([language]) => language);
 })();
 
-/** Insurance brands with their logo in public/insurance/ and its width-to-height ratio. */
-export const insuranceBrands = {
-  aetna: { name: "Aetna", file: "aetna.svg", ratio: 5.07 },
-  bcbs: { name: "BlueCross BlueShield", file: "bcbs.svg", ratio: 5.13 },
-  carelon: { name: "Carelon Behavioral Health", file: "carelon.svg", ratio: 3.79 },
-  champva: { name: "CHAMPVA", file: "champva.png", ratio: 1.92 },
-  cigna: { name: "Cigna Healthcare", file: "cigna.svg", ratio: 1.83 },
-  curative: { name: "Curative", file: "curative.svg", ratio: 4.75 },
-  evernorth: { name: "Evernorth", file: "evernorth.svg", ratio: 5.39 },
-  humana: { name: "Humana", file: "humana.svg", ratio: 4.78 },
-  kaiser: { name: "Kaiser Permanente", file: "kaiser.svg", ratio: 8.83 },
-  lyra: { name: "Lyra Health", file: "lyra.svg", ratio: 1.71 },
-  medicare: { name: "Medicare", file: "medicare.svg", ratio: 6.97 },
-  oscar: { name: "Oscar", file: "oscar.svg", ratio: 4.16 },
-  tricare: { name: "TRICARE", file: "tricare.svg", ratio: 1.98 },
-  uhc: { name: "UnitedHealthcare", file: "uhc.svg", ratio: 3.14 },
-} as const;
-export type InsuranceBrand = keyof typeof insuranceBrands;
+/** Every plan the practice accepts. */
+export const plans = content.plans;
 
-/** Every plan the practice accepts, as its current site lists them. */
-export const plans: { name: string; brand: InsuranceBrand }[] = [
-  { name: "Aetna", brand: "aetna" },
-  { name: "Aetna Resources for Living", brand: "aetna" },
-  { name: "BlueCross BlueShield", brand: "bcbs" },
-  { name: "Carelon Behavioral Health", brand: "carelon" },
-  { name: "CHAMPVA", brand: "champva" },
-  { name: "Cigna", brand: "cigna" },
-  { name: "Cigna EAP", brand: "cigna" },
-  { name: "Curative", brand: "curative" },
-  { name: "Evernorth", brand: "evernorth" },
-  { name: "Humana", brand: "humana" },
-  { name: "Kaiser Permanente", brand: "kaiser" },
-  { name: "Lyra Health", brand: "lyra" },
-  { name: "Medicare", brand: "medicare" },
-  { name: "Oscar", brand: "oscar" },
-  { name: "TRICARE", brand: "tricare" },
-  { name: "UnitedHealthcare", brand: "uhc" },
-];
+/** Each accepted plan's logo once, for plans we have a logo for. */
+export const planBrands = [...new Set(plans.flatMap((plan) => plan.brand ?? []))];
 
 export const insurers = plans.map((plan) => plan.name);
 
-export const posts = [
-  {
-    title: "Can I bring my faith into therapy? What new 2026 research says about spirituality and healing",
-    excerpt:
-      "You can bring faith, religion, spirituality, doubt, or spiritual hurt into therapy. You do not have to choose between them.",
-    minutes: 5,
-    href: `${LEGACY_SITE}/post/can-i-bring-my-faith-into-therapy-what-new-2026-research-says-about-spirituality-and-healing`,
-    tone: "sage",
-  },
-  {
-    title: "Talking to a chatbot instead of your family? You're not broken, and you're not alone",
-    excerpt:
-      "Reaching for the words in a private, low-pressure space can be a way of coping with something that feels hard to carry.",
-    minutes: 5,
-    href: `${LEGACY_SITE}/post/talking-to-a-chatbot-instead-of-your-family-you-re-not-broken-and-you-re-not-alone`,
-    tone: "blush",
-  },
-  {
-    title: "When your family never talked about therapy: healing the children of immigrants who learned to stay quiet",
-    excerpt: "You can love your family and still want a space of your own. Those feelings deserve care, not judgment.",
-    minutes: 4,
-    href: `${LEGACY_SITE}/post/when-your-family-never-talked-about-therapy-healing-the-children-of-immigrants-who-learned-to-stay`,
-    tone: "sand",
-  },
-  {
-    title: "Caregiver burnout is not a weakness: what I want Georgia families caring for aging parents to know",
-    excerpt: "Feeling worn down does not mean you love your family any less. It means you are carrying a lot.",
-    minutes: 5,
-    href: `${LEGACY_SITE}/post/caregiver-burnout-is-not-a-weakness-what-i-want-georgia-families-caring-for-aging-parents-to-know`,
-    tone: "linen",
-  },
-] as const;
+/** Card colors, in the order the articles appear. */
+const postTones = ["sage", "blush", "sand", "linen"] as const;
+
+export const posts = content.posts.map((post, index) => ({ ...post, tone: postTones[index % postTones.length] }));
 
 export const journalUrl = `${LEGACY_SITE}/blog-1`;
 
@@ -353,54 +173,27 @@ export const crisis = {
 } as const;
 
 export const policies = {
-  cancellation: "Please cancel at least 24 hours ahead. Missed appointments without notice may be charged in full.",
   goodFaithEstimate:
     "Under the No Surprises Act, if you do not have insurance or are not using it, you have the right to receive a Good Faith Estimate of the expected cost of your care. Ask us for one before your first session.",
 } as const;
 
+const fillIns: Record<FaqFillIn, string> = {
+  "plan count": String(plans.length),
+  languages: listNames(languages),
+  "billing email": email.billing,
+};
+
 export const faqs = [
-  {
-    question: "What happens in the free consultation?",
-    answer:
-      "It is a relaxed 15-minute phone call with the therapist of your choice. Share a little about what is going on, ask anything about how we work, and see whether it feels like a good fit. There is no cost and no commitment.",
-  },
-  {
-    question: "Do you take my insurance?",
-    answer: `We are in network with ${insurers.length} plans, including Aetna, BlueCross BlueShield, Cigna, Humana, Medicare, UnitedHealthcare, and TRICARE. Self-pay clients are always welcome. For coverage questions, email ${site.email.billing}.`,
-  },
-  {
-    question: "Can I meet online, or do I need to come in?",
-    answer:
-      "Either. Sessions are available in person at our Johns Creek office or online from home, so you can choose whatever feels most comfortable.",
-  },
-  {
-    question: "Who do you work with?",
-    answer:
-      "Children, teens, adults, and older adults, as individuals, couples, families, and groups. Several of our therapists specialize in children and teens.",
-  },
-  {
-    question: "Can I see a therapist who speaks my language or shares my culture?",
-    answer: `Often, yes. Between us, our therapists speak ${languages.slice(0, -1).join(", ")}, and ${languages.at(-1)}. Use the language filter above, or ask during your free call.`,
-  },
-  {
-    question: "Can I bring my faith into therapy?",
-    answer:
-      "Yes. You can bring faith, religion, spirituality, doubt, or spiritual hurt into therapy. You do not have to choose between your beliefs and your healing.",
-  },
-  {
-    question: "Is what I share confidential?",
-    answer:
-      "Yes. What you share stays between you and your therapist, with a few exceptions required by law, such as when someone's safety is at serious risk. Your therapist will walk you through these in your first session.",
-  },
-  {
-    question: "What if I need to cancel?",
-    answer: policies.cancellation,
-  },
+  ...content.faqs.map(({ question, answer }) => ({
+    question,
+    answer: answer.replace(/\{([^{}]*)\}/g, (match, name) => fillIns[name as FaqFillIn] ?? match),
+  })),
+  // Crisis guidance is written here, not in the editor, so it can never be removed or mistyped.
   {
     question: "What if I need help right now?",
     answer: `${site.shortName} is not a crisis service. If you are in danger or thinking about harming yourself, call or text 988, call 911, or call the Georgia Crisis & Access Line at 1-800-715-4225, available 24/7.`,
   },
-] as const;
+];
 
 /** "A", "A and B", or "A, B, and C". */
 export function listNames(names: string[]) {

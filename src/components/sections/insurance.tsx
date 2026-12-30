@@ -1,4 +1,4 @@
-import { PiEnvelopeSimple, PiReceipt } from "react-icons/pi";
+import { PiEnvelopeSimple, PiReceipt, PiShieldCheck } from "react-icons/pi";
 
 import { InsuranceLogo } from "@/components/insurance/insurance-logo";
 import { BlurFade } from "@/components/motion/blur-fade";
@@ -64,7 +64,11 @@ export function Insurance() {
                   className="group flex flex-col items-center justify-between gap-3 rounded-2xl border border-border/70 bg-white px-4 pt-5 pb-3.5 text-center transition-shadow duration-500 hover:shadow-[0_14px_30px_-20px_rgba(29,55,60,0.45)]"
                 >
                   <span className="flex h-14 items-center">
-                    <InsuranceLogo brand={plan.brand} area={2800} maxWidth={132} decorative />
+                    {plan.brand ? (
+                      <InsuranceLogo brand={plan.brand} area={2800} maxWidth={132} decorative />
+                    ) : (
+                      <PiShieldCheck className="size-9 text-ink/50" aria-hidden />
+                    )}
                   </span>
                   <span className="text-[0.82rem] leading-tight text-ink-soft">{plan.name}</span>
                 </li>

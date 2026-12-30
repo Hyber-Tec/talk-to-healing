@@ -20,14 +20,41 @@ npm install
 npm run dev        # http://localhost:3000
 npm run typecheck
 npm run lint
+npm test           # the content pull, against a simulated editor
 npm run format     # Prettier with the Tailwind class sorter
 ```
 
 ## Content
 
-Every fact on the page lives in `src/lib/site.ts`: contact details, services, team, insurance plans, journal posts, and FAQ.
-Change the content there, not in the components.
+What the practice edits itself lives in `src/content/`: `site.json` (contact details, team, insurance plans, FAQ, journal links) and `profiles.json` (bios).
+Once the editor is connected, change those facts there, not in the files: each deploy overwrites them with what is published.
+Everything else, such as services, headlines, and crisis lines, is in `src/lib/site.ts` and the components.
 Team portraits are in `public/photos/` (4:5, named after each person's slug) and insurer logos in `public/insurance/`.
+Languages and insurer logos the editor offers are listed in `src/content/options.ts`.
+
+## Editing
+
+`studio/` is the practice's editor, a [Sanity](https://www.sanity.io) Studio with its own `package.json`.
+Publishing there starts the deploy workflow, which runs `npm run content:pull`, checks every edit against `src/content/schema.ts`, and rebuilds the site.
+If an edit fails its checks, the deploy stops with a list of what to fix and the live site stays as it was.
+Visitors' browsers never contact Sanity.
+
+To connect it the first time:
+
+1. In `studio/`, run `npm install` and `npx sanity login`, then create a project with a public dataset named `production`.
+2. Put the project ID in `src/content/source.ts`.
+   It is public by design, not a secret.
+3. Run `npm run content:seed` at the root, then `npx sanity datasets import seed/content.ndjson production` in `studio/`.
+   This fills the editor with what the site shows today.
+4. Run `npm run content:pull` and check that `git diff` shows no change to the text.
+5. Run `npm run deploy` in `studio/` to put the editor online, and invite the practice as an Editor.
+6. In the Sanity project's settings, add a webhook for create, update, and delete:
+   - URL: `https://api.github.com/repos/Hyber-Tec/talk-to-healing/actions/workflows/deploy-pages.yml/dispatches`, method `POST`
+   - Projection: `{"ref": "main"}`
+   - Header: `Authorization` set to `Bearer` and a fine-grained GitHub token limited to this repository with only "Actions: read and write"
+
+The token lives only in Sanity's webhook settings.
+It expires, so note the date: after that, edits publish in the editor but no longer reach the site.
 
 ## Photography
 
@@ -39,7 +66,7 @@ Team portraits are the practice's own.
 
 - `/`: the landing page.
 - `/team`: every therapist, filterable by language, plus the office team.
-- `/team/[slug]`: one profile per person, built from the bios in `src/lib/team-profiles.ts`.
+- `/team/[slug]`: one profile per person, built from the bios in `src/content/profiles.json`.
 
 ## Booking
 

@@ -9,10 +9,11 @@ import { PiArrowRight, PiArrowUpRight } from "react-icons/pi";
 import { useBooking } from "@/components/booking/booking-context";
 import { BlurFade } from "@/components/motion/blur-fade";
 import { asset, photoOf } from "@/lib/asset";
+import type { Language } from "@/content/options";
 import { clinicians, languages } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const ALL = "All";
+const ALL = "All" as const;
 const filters = [ALL, ...languages.filter((language) => language !== "English")];
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -21,7 +22,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
  * `eagerCount` loads the first cards right away where the grid sits above the fold.
  */
 export function TherapistGrid({ eagerCount = 0 }: { eagerCount?: number }) {
-  const [language, setLanguage] = useState(ALL);
+  const [language, setLanguage] = useState<Language | typeof ALL>(ALL);
   const { openBooking } = useBooking();
   const shown = language === ALL ? clinicians : clinicians.filter((member) => member.languages.includes(language));
 

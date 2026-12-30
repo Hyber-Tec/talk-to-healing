@@ -3,9 +3,7 @@ import { PiArrowRight } from "react-icons/pi";
 
 import { SectionHeading } from "@/components/sections/section-heading";
 import { TherapistGrid } from "@/components/team/therapist-grid";
-import { listNames, team } from "@/lib/site";
-
-const staff = team.filter((member) => !member.clinician);
+import { listNames, staff } from "@/lib/site";
 
 export function Team() {
   return (
@@ -25,9 +23,11 @@ export function Team() {
         <TherapistGrid />
 
         <div className="mt-14 flex flex-col items-start justify-between gap-5 border-t border-ink/10 pt-8 sm:flex-row sm:items-center">
-          <p className="text-ink-soft">
-            Supported by {listNames(staff.map((member) => member.name.split(" ")[0]))}, our office manager and interns.
-          </p>
+          {staff.length > 0 && (
+            <p className="text-ink-soft">
+              Supported behind the scenes by {listNames(staff.map((member) => member.name.split(" ")[0]))}.
+            </p>
+          )}
           <Link
             href="/team"
             className="inline-flex shrink-0 items-center gap-1.5 font-medium text-ink underline decoration-sand decoration-2 underline-offset-[6px] transition-colors hover:text-sand-deep"

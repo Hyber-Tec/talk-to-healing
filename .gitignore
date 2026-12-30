@@ -42,3 +42,9 @@ next-env.d.ts
 
 # local agent setup
 CLAUDE.local.md
+
+# the editor (studio/)
+/studio/node_modules
+/studio/dist
+/studio/.sanity
+/studio/seed

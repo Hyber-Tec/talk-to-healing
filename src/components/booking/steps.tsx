@@ -20,6 +20,7 @@ import {
   type ConsultationRequest,
   type TimeOfDay,
 } from "@/lib/consultation";
+import type { Language } from "@/content/options";
 import { clinicians, findMember, languages } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -33,7 +34,7 @@ const fieldClass = "h-11 rounded-xl bg-white px-3.5 md:text-[0.95rem]";
 /* Step 1: who would you like to talk with? */
 
 export function TherapistStep({ draft, update }: StepProps) {
-  const [language, setLanguage] = useState("All");
+  const [language, setLanguage] = useState<Language | "All">("All");
   const shown = language === "All" ? clinicians : clinicians.filter((m) => m.languages.includes(language));
 
   return (
@@ -53,7 +54,7 @@ export function TherapistStep({ draft, update }: StepProps) {
       </ChoiceCard>
 
       <div className="mt-6 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by language">
-        {["All", ...languages.filter((l) => l !== "English")].map((option) => (
+        {(["All", ...languages.filter((l) => l !== "English")] as const).map((option) => (
           <button
             key={option}
             type="button"

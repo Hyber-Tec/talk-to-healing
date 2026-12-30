@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 import { asset } from "@/lib/asset";
-import { insuranceBrands, type InsuranceBrand } from "@/lib/site";
+import { insuranceBrands, type InsuranceBrand } from "@/content/options";
 import { cn } from "@/lib/utils";
 
 /**

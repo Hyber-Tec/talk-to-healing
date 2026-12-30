@@ -24,7 +24,8 @@ The rules below are strict and apply to every developer and every AI session.
 
 ## Content and honesty
 
-- Every fact comes from the practice and lives in `src/lib/site.ts`.
+- Every fact comes from the practice and lives in `src/content/` (what the practice edits) or `src/lib/site.ts` (the rest).
+- Crisis guidance stays in code, never in the editor.
 - Never invent testimonials, ratings, outcomes, or credentials. Counseling ethics codes restrict soliciting client testimonials.
 - Sample data (like the parked portal report) must be labeled as illustrative on screen.
 - The booking flow records preferences only. Never show invented availability, and never tell a visitor a request was sent when it was not.
