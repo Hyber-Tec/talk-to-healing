@@ -20,7 +20,11 @@
       "credentials": "LCSW",
       "role": "Founder & CEO",
       "focus": "Immigrant families, relationships, trauma, and resilience",
-      "languages": ["English", "Korean", "Japanese"],
+      "languages": [
+        "English",
+        "Korean",
+        "Japanese"
+      ],
       "clinician": true
     },
     {
@@ -29,7 +33,10 @@
       "credentials": "LMSW",
       "role": "Associate Therapist",
       "focus": "Children, teens, and adults; anxiety, trauma, life transitions",
-      "languages": ["English", "Spanish"],
+      "languages": [
+        "English",
+        "Spanish"
+      ],
       "clinician": true
     },
     {
@@ -38,7 +45,9 @@
       "credentials": "MSW",
       "role": "Associate Therapist",
       "focus": "Children, teens, and families; ADHD, autism, anxiety",
-      "languages": ["English"],
+      "languages": [
+        "English"
+      ],
       "clinician": true
     },
     {
@@ -47,7 +56,10 @@
       "credentials": "MSW",
       "role": "Associate Therapist",
       "focus": "Children and teens growing up between two cultures",
-      "languages": ["English", "Korean"],
+      "languages": [
+        "English",
+        "Korean"
+      ],
       "clinician": true
     },
     {
@@ -56,7 +68,10 @@
       "credentials": "MA",
       "role": "Associate Therapist",
       "focus": "Kids 5+, teens, and young adults; ADHD, school stress, men's issues",
-      "languages": ["English", "Indonesian"],
+      "languages": [
+        "English",
+        "Indonesian"
+      ],
       "clinician": true
     },
     {
@@ -65,7 +80,10 @@
       "credentials": "MA",
       "role": "Associate Therapist",
       "focus": "Art therapy, mindfulness, and seasons of change",
-      "languages": ["English", "Hindi"],
+      "languages": [
+        "English",
+        "Hindi"
+      ],
       "clinician": true
     },
     {
@@ -74,7 +92,12 @@
       "credentials": "LAPC",
       "role": "Associate Therapist",
       "focus": "Adults; trauma and EMDR, anxiety, addiction recovery",
-      "languages": ["English", "Tamil", "Malayalam", "Hindi"],
+      "languages": [
+        "English",
+        "Tamil",
+        "Malayalam",
+        "Hindi"
+      ],
       "clinician": true
     },
     {
@@ -83,7 +106,9 @@
       "credentials": "MS, EdS",
       "role": "Associate Therapist",
       "focus": "Children and teens; ten years as a Georgia school counselor",
-      "languages": ["English"],
+      "languages": [
+        "English"
+      ],
       "clinician": true
     },
     {
@@ -92,7 +117,10 @@
       "credentials": "LMSW",
       "role": "Associate Therapist",
       "focus": "Anxiety, trauma and PTSD, grief, ADHD",
-      "languages": ["English", "Korean"],
+      "languages": [
+        "English",
+        "Korean"
+      ],
       "clinician": true
     },
     {
@@ -101,7 +129,9 @@
       "credentials": "APC",
       "role": "Associate Therapist",
       "focus": "Depression, anxiety, OCD; LGBTQ+-affirming care",
-      "languages": ["English"],
+      "languages": [
+        "English"
+      ],
       "clinician": true
     },
     {
@@ -110,28 +140,37 @@
       "credentials": "MA",
       "role": "Associate Therapist",
       "focus": "Relationships, parenthood, grief, and life transitions",
-      "languages": ["English", "Gujarati"],
+      "languages": [
+        "English",
+        "Gujarati"
+      ],
       "clinician": true
     },
     {
       "slug": "madison-reeves",
       "name": "Madison Reeves",
       "role": "UGA MSW Graduate Student Intern",
-      "languages": ["English"],
+      "languages": [
+        "English"
+      ],
       "clinician": false
     },
     {
       "slug": "amani-tanner",
       "name": "Amani Tanner",
       "role": "Office Manager",
-      "languages": ["English"],
+      "languages": [
+        "English"
+      ],
       "clinician": false
     },
     {
       "slug": "leanne-mathews",
       "name": "Leanne Mathews",
       "role": "High School Intern",
-      "languages": ["English"],
+      "languages": [
+        "English"
+      ],
       "clinician": false
     }
   ],

@@ -39,6 +39,9 @@ Publishing there starts the deploy workflow, which runs `npm run content:pull`, 
 If an edit fails its checks, the deploy stops with a list of what to fix and the live site stays as it was.
 Visitors' browsers never contact Sanity.
 
+The editor is at https://talktoheal.sanity.studio.
+Steps 1 to 5 below are done; they are kept for setting up a fresh project.
+
 To connect it the first time:
 
 1. In `studio/`, run `npm install` and `npx sanity login`, then create a project with a public dataset named `production`.

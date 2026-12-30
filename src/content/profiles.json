@@ -34,9 +34,24 @@
       "As a first-generation Mexican American, I understand how meaningful it can be to have someone who understands parts of your experience without needing you to explain everything. Having someone like that to talk to would have made a meaningful difference for me, and I hope to provide that same sense of understanding and connection to my clients.",
       "When I’m not working, I enjoy crafting, painting, going on walks, and spending time with my cats!"
     ],
-    "specialties": ["Anxiety", "Depression", "Trauma", "Relationships", "Life transitions", "Teens"],
-    "approaches": ["CBT", "DBT", "ACT", "Mindfulness", "Play therapy"],
-    "education": ["Master of Social Work, University of Georgia School of Social Work"]
+    "specialties": [
+      "Anxiety",
+      "Depression",
+      "Trauma",
+      "Relationships",
+      "Life transitions",
+      "Teens"
+    ],
+    "approaches": [
+      "CBT",
+      "DBT",
+      "ACT",
+      "Mindfulness",
+      "Play therapy"
+    ],
+    "education": [
+      "Master of Social Work, University of Georgia School of Social Work"
+    ]
   },
   "abby-quinn": {
     "bio": [
@@ -46,8 +61,22 @@
       "Grounded in a strong sense of cultural humility, I prioritize genuine curiosity, empathy, and understanding in every aspect of my work. I draw from evidence-based and collaborative modalities including Cognitive Behavioral Therapy (CBT), Dialectical Behavior Therapy (DBT), Acceptance and Commitment Therapy (ACT), play-based interventions, and mindfulness practices. Each session is tailored to meet the unique needs of you, your child, or family. Together, we will foster resilience, self-discovery, and sustainable growth.",
       "In my free time I love to read, take long walks with my dog, spend time at the beach, and travel to visit family and friends! If you feel we may be a good fit, please reach out!"
     ],
-    "specialties": ["Children & teens", "Families", "ADHD", "Autism", "Anxiety", "Depression", "Life transitions"],
-    "approaches": ["CBT", "DBT", "ACT", "Play-based interventions", "Mindfulness"],
+    "specialties": [
+      "Children & teens",
+      "Families",
+      "ADHD",
+      "Autism",
+      "Anxiety",
+      "Depression",
+      "Life transitions"
+    ],
+    "approaches": [
+      "CBT",
+      "DBT",
+      "ACT",
+      "Play-based interventions",
+      "Mindfulness"
+    ],
     "education": [
       "Master of Social Work, Arizona State University",
       "BA Psychology, University of Rhode Island",
@@ -71,12 +100,20 @@
       "Identity",
       "Life transitions"
     ],
-    "approaches": ["CBT", "Mindfulness", "Trauma-informed care", "Strengths-based"],
+    "approaches": [
+      "CBT",
+      "Mindfulness",
+      "Trauma-informed care",
+      "Strengths-based"
+    ],
     "education": [
       "Master of Social Work, California State University, Los Angeles",
       "Bachelor of Social Work, California State University, Los Angeles"
     ],
-    "credentials": ["Child Abuse General Training", "CANS Certified"]
+    "credentials": [
+      "Child Abuse General Training",
+      "CANS Certified"
+    ]
   },
   "calvin-go": {
     "bio": [
@@ -109,8 +146,16 @@
       "I integrate the use of art in my sessions, as well as mindfulness-based practices, and lean towards a person-centered approach. I do not believe in a “one size fits all” approach, and I plan my sessions based on the current needs of my clients.",
       "In my free time, I can be found spending time with family, reading, painting, dabbling in gardening, or sometimes just vegetating. I love visiting art museums when I travel to other cities."
     ],
-    "specialties": ["Life transitions", "Seasons of change", "Adults"],
-    "approaches": ["Art therapy", "Mindfulness", "Person-centered"],
+    "specialties": [
+      "Life transitions",
+      "Seasons of change",
+      "Adults"
+    ],
+    "approaches": [
+      "Art therapy",
+      "Mindfulness",
+      "Person-centered"
+    ],
     "education": [
       "MA in Counseling, concentration in Art Therapy, Pennsylvania Western University",
       "DNB (Psychiatry), National Board of Examinations, India",
@@ -127,8 +172,21 @@
       "Outside of my work, I enjoy traveling, exploring new places, and unwinding with my family. I also enjoy trail walking, which allows me to slow down, reconnect with nature, and appreciate the little things in life.",
       "You don’t need to have everything figured out to begin. We can start wherever you are and take it one step at a time."
     ],
-    "specialties": ["Adults", "Trauma", "Anxiety", "Depression", "Anger", "Addiction", "Relationships"],
-    "approaches": ["EMDR", "Flash Technique", "CBT", "DBT"],
+    "specialties": [
+      "Adults",
+      "Trauma",
+      "Anxiety",
+      "Depression",
+      "Anger",
+      "Addiction",
+      "Relationships"
+    ],
+    "approaches": [
+      "EMDR",
+      "Flash Technique",
+      "CBT",
+      "DBT"
+    ],
     "education": [
       "Master’s in Clinical Counseling, East Carolina University",
       "M.Phil. in Clinical Counseling, Sri Ramachandra Medical College, India",
@@ -142,8 +200,16 @@
       "Working with the younger population is a passion of mine, and I am committed to providing the assistance they require to facilitate their walk into a healthier, more well-rounded way of approaching life and its challenges.",
       "My theoretical orientation centers on intersectionality and includes a focus on Narrative Therapy and Cognitive Behavioral Therapy. It is my belief that young clients are capable of change through acceptance, empathy, and unconditional positive regard, coupled with appropriate interventions to address their needs."
     ],
-    "specialties": ["Children & teens", "School challenges", "Self-awareness"],
-    "approaches": ["Narrative therapy", "CBT", "Intersectional"],
+    "specialties": [
+      "Children & teens",
+      "School challenges",
+      "Self-awareness"
+    ],
+    "approaches": [
+      "Narrative therapy",
+      "CBT",
+      "Intersectional"
+    ],
     "education": [
       "Specialist of Education, School Counseling, University of Georgia",
       "Master of Science, School Counseling, Mercer University",
@@ -166,8 +232,21 @@
       "삶이 버겁고 어디서부터 풀어나가야 할지 막막할 때가 있습니다. 저는 그런 순간들을 함께 걸어가며, 어려움을 피하기보다는 내면의 힘과 심리적 안정감을 바탕으로 마주할 수 있도록 돕고자 합니다. 상담은 단순히 문제를 해결하는 공간이 아니라, 자신을 깊이 이해하고 성장할 수 있는 소중한 여정이라고 믿습니다.",
       "저는 신경과학 연구 경험과 문화적 민감성을 바탕으로, 각 내담자의 고유한 배경과 필요에 맞춘 따뜻하고 전문적인 상담을 제공합니다. 여러분이 자신을 더욱 이해하고 삶의 균형을 찾아갈 수 있도록, 공감과 전문성을 가지고 함께하겠습니다."
     ],
-    "specialties": ["Anxiety", "Depression", "Trauma & PTSD", "Grief", "ADHD", "Life transitions", "Relationships"],
-    "approaches": ["CBT", "DBT", "ACT", "Mindfulness"],
+    "specialties": [
+      "Anxiety",
+      "Depression",
+      "Trauma & PTSD",
+      "Grief",
+      "ADHD",
+      "Life transitions",
+      "Relationships"
+    ],
+    "approaches": [
+      "CBT",
+      "DBT",
+      "ACT",
+      "Mindfulness"
+    ],
     "education": [
       "Master of Social Work, University of Georgia",
       "Bachelor’s in Psychology and Biology, University of Georgia"
@@ -180,8 +259,21 @@
       "My previous experience includes working with adults in addiction recovery, people diagnosed with mood and personality disorders, and several serious mental illnesses such as schizophrenia and bipolar disorder. I draw from several different approaches including Dialectical Behavioral Therapy (DBT), Cognitive Behavioral Therapy (CBT), and LGBTQ+ affirming CBT, and I am informed in trauma-informed methods like Narrative Therapy and Cognitive Processing Therapy (CPT).",
       "As a second-generation Chinese American, I have lived experience and understanding of the struggles with one’s cultural identity. I understand Cantonese but no longer speak it fluently, so I understand firsthand how difficult it can feel to try to reconnect with one’s heritage. My goal is to meet my clients where they are, to hold space for you without judgement and to meet you where you are at with your own unique perspective, without any bs. All I ask in return is for you to do the same and show up as your authentic self."
     ],
-    "specialties": ["Depression", "Anxiety", "OCD", "Family & relationships", "Life adjustments", "Cultural identity"],
-    "approaches": ["DBT", "CBT", "LGBTQ+ affirming CBT", "Narrative therapy", "CPT"],
+    "specialties": [
+      "Depression",
+      "Anxiety",
+      "OCD",
+      "Family & relationships",
+      "Life adjustments",
+      "Cultural identity"
+    ],
+    "approaches": [
+      "DBT",
+      "CBT",
+      "LGBTQ+ affirming CBT",
+      "Narrative therapy",
+      "CPT"
+    ],
     "education": [
       "Master’s in Clinical Mental Health Counseling, Mercer University",
       "Bachelor of Science in Biochemistry, Kennesaw State University"
@@ -193,13 +285,25 @@
       "I am a master’s-level clinician working towards my full licensure under supervision. My therapeutic approach is two-pronged, evidence-based and humanistic, such as utilizing CBT techniques. I am experienced in psychometry, trauma, and domestic violence advocacy.",
       "Whether you are seeking to improve your romantic relationship, navigate parenthood, or need support as you enter a new phase of life, the process often begins with identifying the right boundaries. My journey has taught me that there’s no one-size-fits-all. I’m here to help you find what works for your life and relationships."
     ],
-    "specialties": ["Relationships", "Parenthood", "Life transitions", "Depression", "Anxiety", "Grief"],
-    "approaches": ["CBT", "Humanistic"],
+    "specialties": [
+      "Relationships",
+      "Parenthood",
+      "Life transitions",
+      "Depression",
+      "Anxiety",
+      "Grief"
+    ],
+    "approaches": [
+      "CBT",
+      "Humanistic"
+    ],
     "education": [
       "Master’s in Counseling Psychology, Western Michigan University",
       "Bachelor of Science in Psychology, Western Michigan University"
     ],
-    "credentials": ["Member, Licensed Professional Counselors Association"],
+    "credentials": [
+      "Member, Licensed Professional Counselors Association"
+    ],
     "note": "Practicing under supervision toward full licensure"
   },
   "madison-reeves": {
@@ -208,9 +312,21 @@
       "I have previous experience working with survivors of sexual assault and houselessness, and as such, I approach mental health from a trauma-informed, client-centered, and humanistic perspective. I am particularly interested in working with topics such as trauma processing and healing, identity development, life transitions (like starting school, a new job, or navigating relationships), and sexual health and wellness.",
       "Beginning therapy can be daunting at first. My goal with each client is to create a warm, accepting environment where you can come as you are, because I believe you are the expert of your own story. I welcome, affirm, and celebrate the LGBTQIA2S+ community, and I aim to maintain a culturally humble perspective that honors the uniqueness of each person’s intersecting identities."
     ],
-    "specialties": ["Trauma", "Identity", "Life transitions", "Sexual health & wellness"],
-    "approaches": ["Trauma-informed", "Client-centered", "Humanistic"],
-    "education": ["MSW candidate, University of Georgia", "Bachelor’s in Psychology, University of Georgia"],
+    "specialties": [
+      "Trauma",
+      "Identity",
+      "Life transitions",
+      "Sexual health & wellness"
+    ],
+    "approaches": [
+      "Trauma-informed",
+      "Client-centered",
+      "Humanistic"
+    ],
+    "education": [
+      "MSW candidate, University of Georgia",
+      "Bachelor’s in Psychology, University of Georgia"
+    ],
     "note": "Graduate student intern"
   },
   "amani-tanner": {
