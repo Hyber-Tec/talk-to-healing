@@ -49,6 +49,3 @@ export function unknownFillIns(text: string) {
     .map((match) => match[1])
     .filter((name) => !(faqFillIns as readonly string[]).includes(name));
 }
-
-/** The home page's journal layout holds one featured article and three more. */
-export const maxPosts = 4;

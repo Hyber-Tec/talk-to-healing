@@ -3,7 +3,7 @@ import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 
 import { source } from "../src/content/source.ts";
-import { pages, schemaTypes, teamMember } from "./schemas/index.ts";
+import { article, pages, schemaTypes, teamMember } from "./schemas/index.ts";
 
 const pageNames = new Set<string>(pages.map((page) => page.name));
 
@@ -14,7 +14,7 @@ export default defineConfig({
   dataset: source.dataset,
   schema: {
     types: schemaTypes,
-    // There is exactly one of each page, so "Create new" offers team members only.
+    // There is exactly one of each page, so "Create new" offers team members and articles only.
     templates: (templates) => templates.filter((template) => !pageNames.has(template.schemaType)),
   },
   document: {
@@ -35,6 +35,13 @@ export default defineConfig({
           .title("Website")
           .items([
             orderableDocumentListDeskItem({ type: teamMember.name, title: "Team", icon: teamMember.icon, S, context }),
+            S.documentTypeListItem(article.name)
+              .title("Journal")
+              .child(
+                S.documentTypeList(article.name)
+                  .title("Journal")
+                  .defaultOrdering([{ field: "date", direction: "desc" }]),
+              ),
             S.divider(),
             ...pages.map((page) =>
               S.listItem()

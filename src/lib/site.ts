@@ -11,8 +11,6 @@ import siteContent from "@/content/site.json";
 const content = siteContent as SiteContent;
 const { phone, fax, email, address } = content.practice;
 
-const LEGACY_SITE = "https://www.talktohealcounseling.com";
-
 export const site = {
   name: "Talk To Heal Counseling Center",
   shortName: "Talk To Heal",
@@ -158,13 +156,6 @@ export const plans = content.plans;
 export const planBrands = [...new Set(plans.flatMap((plan) => plan.brand ?? []))];
 
 export const insurers = plans.map((plan) => plan.name);
-
-/** Card colors, in the order the articles appear. */
-const postTones = ["sage", "blush", "sand", "linen"] as const;
-
-export const posts = content.posts.map((post, index) => ({ ...post, tone: postTones[index % postTones.length] }));
-
-export const journalUrl = `${LEGACY_SITE}/blog-1`;
 
 export const crisis = {
   lifeline: { label: "988 Suicide & Crisis Lifeline", display: "988", href: "tel:988" },

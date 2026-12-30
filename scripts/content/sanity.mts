@@ -1,9 +1,14 @@
 import type { z } from "zod";
 
+import { createImageUrlBuilder } from "@sanity/image-url";
+
 import type { InsuranceBrand } from "../../src/content/options.ts";
 import {
+  articlesSchema,
   profilesSchema,
   siteContentSchema,
+  type Article,
+  type ArticleImage,
   type Profile,
   type SiteContent,
   type TeamMember,
@@ -16,7 +21,9 @@ export const contentQuery = `{
   "contact": *[_id == "contactInfo"][0]{phone, fax, generalEmail, billingEmail, street, city, state, zip},
   "plans": *[_id == "insurance"][0].plans[]{name, logo},
   "faqs": *[_id == "faq"][0].questions[]{question, answer},
-  "posts": *[_id == "journal"][0].articles[]{title, summary, minutes, link},
+  "articles": *[_type == "article" && !(_id in path("drafts.**"))] | order(date desc, _createdAt desc) {
+    title, "slug": slug.current, date, summary, cover, body, "author": author->{name, "slug": slug.current}
+  },
   "team": *[_type == "teamMember" && !(_id in path("drafts.**"))] | order(orderRank asc) {
     name, "slug": slug.current, credentials, role, seesClients, focus, languages, headline, bio, bioKorean,
     specialties, approaches, education, certifications, note, photo{asset, crop, hotspot}
@@ -30,11 +37,20 @@ export type Photo = {
 };
 type Raw = Record<string, unknown>;
 type RawMember = Raw & { name?: string; slug?: string; photo?: Photo };
+type RawImage = Photo & { alt?: string; caption?: string };
+type RawBlock = Raw & { _type: string; _key: string; children?: { text?: string }[] };
+type RawArticle = Raw & {
+  title?: string;
+  slug?: string;
+  cover?: RawImage;
+  body?: RawBlock[];
+  author?: { name?: string; slug?: string };
+};
 export type QueryResult = {
   contact: Raw | null;
   plans: Raw[] | null;
   faqs: Raw[] | null;
-  posts: Raw[] | null;
+  articles: RawArticle[];
   team: RawMember[];
 };
 
@@ -88,8 +104,52 @@ function explain(error: z.ZodError, root: unknown) {
 
 export class ContentError extends Error {}
 
+type Source = { projectId: string; dataset: string };
+
+/** The picture's address and size after the crop chosen in the editor; asset IDs end in its size, "-1200x800-jpg". */
+function toImage(source: Source, image: RawImage | undefined): Partial<ArticleImage> | undefined {
+  const size = image?.asset?._ref.match(/-(\d+)x(\d+)-\w+$/);
+  if (!image || !size) return undefined;
+  const { left = 0, right = 0, top = 0, bottom = 0 } = image.crop ?? {};
+  return compact({
+    src: createImageUrlBuilder(source)
+      .image(image as Parameters<ReturnType<typeof createImageUrlBuilder>["image"]>[0])
+      .url(),
+    width: Math.round(Number(size[1]) * (1 - left - right)),
+    height: Math.round(Number(size[2]) * (1 - top - bottom)),
+    alt: present(image.alt),
+    caption: present(image.caption),
+  });
+}
+
+const blockText = (block: RawBlock) => (block.children ?? []).map((child) => child.text ?? "").join("");
+
+function toArticle(source: Source, raw: RawArticle) {
+  const body = (raw.body ?? [])
+    // An empty line in the editor is spacing, which the page's own layout already gives.
+    .filter((block) => block._type !== "block" || blockText(block).trim())
+    .map((block) => {
+      const { _type, _key } = block;
+      if (_type === "picture") return { _type, _key, ...toImage(source, block as RawImage) };
+      return _type === "divider" ? { _type, _key } : block;
+    });
+  const words = (raw.body ?? []).map(blockText).join(" ").split(/\s+/).filter(Boolean).length;
+  return compact({
+    slug: present(raw.slug) ?? slugify(raw.title ?? ""),
+    title: raw.title,
+    date: raw.date,
+    summary: raw.summary,
+    minutes: Math.max(1, Math.round(words / 220)),
+    author: raw.author?.name
+      ? { name: raw.author.name, slug: present(raw.author.slug) ?? slugify(raw.author.name) }
+      : undefined,
+    cover: toImage(source, raw.cover),
+    body,
+  });
+}
+
 /** Checks everything at once, so one failed build lists every problem. */
-export function toContent(result: QueryResult) {
+export function toContent(result: QueryResult, source: Source) {
   const contact = result.contact ?? {};
   const members = result.team.map((raw) => ({ raw, slug: present(raw.slug) ?? slugify(raw.name ?? "") }));
 
@@ -113,12 +173,6 @@ export function toContent(result: QueryResult) {
     ),
     plans: result.plans?.map((plan) => compact({ name: plan.name, brand: present(plan.logo) })),
     faqs: result.faqs,
-    posts: result.posts?.map((post) => ({
-      title: post.title,
-      excerpt: post.summary,
-      minutes: post.minutes,
-      href: post.link,
-    })),
   });
   const rawProfiles = Object.fromEntries(
     members.map(({ raw, slug }) => [
@@ -136,17 +190,22 @@ export function toContent(result: QueryResult) {
     ]),
   );
   const profiles = profilesSchema.safeParse(rawProfiles);
+  const rawArticles = result.articles.map((article) => toArticle(source, article));
+  const articles = articlesSchema.safeParse(rawArticles);
 
   const problems = [
     ...(site.success ? [] : explain(site.error, { ...result, team: result.team })),
     ...(profiles.success ? [] : explain(profiles.error, rawProfiles)),
+    ...(articles.success ? [] : explain(articles.error, rawArticles)),
     ...members.filter(({ raw }) => !raw.photo?.asset).map(({ raw }) => `- "${raw.name}": needs a photo`),
   ];
-  if (!site.success || !profiles.success || problems.length > 0) throw new ContentError(problems.join("\n"));
+  if (!site.success || !profiles.success || !articles.success || problems.length > 0)
+    throw new ContentError(problems.join("\n"));
 
   return {
     site: site.data,
     profiles: profiles.data,
+    articles: articles.data satisfies Article[],
     photos: members.map(({ raw, slug }) => ({ slug, photo: raw.photo as Photo })),
   };
 }
@@ -215,19 +274,6 @@ export function toDocuments(site: SiteContent, profiles: Record<string, Profile>
       ),
     },
     { _id: "faq", _type: "faq", questions: keyed(site.faqs.map((faq) => ({ _type: "entry", ...faq }))) },
-    {
-      _id: "journal",
-      _type: "journal",
-      articles: keyed(
-        site.posts.map(({ title, excerpt, minutes, href }) => ({
-          _type: "article",
-          title,
-          summary: excerpt,
-          minutes,
-          link: href,
-        })),
-      ),
-    },
     ...site.team.map(member),
   ];
 }

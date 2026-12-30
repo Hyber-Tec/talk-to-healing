@@ -24,7 +24,7 @@ export async function pull({ source = configured, root = repository, fetcher = f
   url.searchParams.set("perspective", "published");
 
   const { result } = await (await download(url, fetcher)).json();
-  const { site, profiles, photos } = toContent(result);
+  const { site, profiles, articles, photos } = toContent(result, { projectId, dataset });
 
   const images = createImageUrlBuilder({ projectId, dataset });
   const files = await Promise.all(
@@ -49,8 +49,9 @@ export async function pull({ source = configured, root = repository, fetcher = f
     ...departed.map((name) => rm(path.join(folder, name))),
     writeFile(path.join(root, "src/content/site.json"), `${JSON.stringify(site, null, 2)}\n`),
     writeFile(path.join(root, "src/content/profiles.json"), `${JSON.stringify(profiles, null, 2)}\n`),
+    writeFile(path.join(root, "src/content/articles.json"), JSON.stringify(articles)),
   ]);
-  return { people: site.team.length, plans: site.plans.length, faqs: site.faqs.length, posts: site.posts.length };
+  return { people: site.team.length, plans: site.plans.length, faqs: site.faqs.length, articles: articles.length };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -58,8 +59,8 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     console.log("No Sanity project is connected yet (src/content/source.ts), so the committed content stays.");
   } else {
     try {
-      const { people, plans, faqs, posts } = await pull();
-      console.log(`Pulled ${people} people, ${plans} plans, ${faqs} questions, and ${posts} articles.`);
+      const { people, plans, faqs, articles } = await pull();
+      console.log(`Pulled ${people} people, ${plans} plans, ${faqs} questions, and ${articles} articles.`);
     } catch (error) {
       if (!(error instanceof ContentError)) throw error;
       console.error(`The published content has problems, so nothing was changed:\n${error.message}`);

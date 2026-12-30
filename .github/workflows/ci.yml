@@ -26,6 +26,9 @@ jobs:
       - name: Lint, typecheck, test, and check formatting
         run: npm run lint && npm run typecheck && npm test && npm run format:check
 
+      - name: Bring in the published content
+        run: npm run content:pull
+
       - name: Build the server target
         run: npm run build
 

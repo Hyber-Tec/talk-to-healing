@@ -48,3 +48,6 @@ CLAUDE.local.md
 /studio/dist
 /studio/.sanity
 /studio/seed
+
+# journal articles, brought in by `npm run content:pull`
+/src/content/articles.json

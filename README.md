@@ -17,6 +17,7 @@ Live preview: https://hyber-tec.github.io/talk-to-healing/
 
 ```bash
 npm install
+npm run content:pull  # the journal and the latest edits; needed once before the first run
 npm run dev        # http://localhost:3000
 npm run typecheck
 npm run lint
@@ -26,8 +27,9 @@ npm run format     # Prettier with the Tailwind class sorter
 
 ## Content
 
-What the practice edits itself lives in `src/content/`: `site.json` (contact details, team, insurance plans, FAQ, journal links) and `profiles.json` (bios).
+What the practice edits itself lives in `src/content/`: `site.json` (contact details, team, insurance plans, FAQ) and `profiles.json` (bios).
 Once the editor is connected, change those facts there, not in the files: each deploy overwrites them with what is published.
+Journal articles are pulled into `src/content/articles.json`, which git ignores because there can be hundreds.
 Everything else, such as services, headlines, and crisis lines, is in `src/lib/site.ts` and the components.
 Team portraits are in `public/photos/` (4:5, named after each person's slug) and insurer logos in `public/insurance/`.
 Languages and insurer logos the editor offers are listed in `src/content/options.ts`.
@@ -37,7 +39,7 @@ Languages and insurer logos the editor offers are listed in `src/content/options
 `studio/` is the practice's editor, a [Sanity](https://www.sanity.io) Studio with its own `package.json`.
 Publishing there starts the deploy workflow, which runs `npm run content:pull`, checks every edit against `src/content/schema.ts`, and rebuilds the site.
 If an edit fails its checks, the deploy stops with a list of what to fix and the live site stays as it was.
-Visitors' browsers never contact Sanity.
+Visitors' browsers contact Sanity only for the pictures in journal articles, which its image servers resize.
 
 The editor is at https://talktoheal.sanity.studio.
 Steps 1 to 5 below are done; they are kept for setting up a fresh project.
@@ -59,6 +61,12 @@ To connect it the first time:
 The token lives only in Sanity's webhook settings.
 It expires, so note the date: after that, edits publish in the editor but no longer reach the site.
 
+### Moving articles from Wix
+
+`node scripts/content/import-wix.mts <address>...` (or `--all`) converts articles to `studio/seed/articles.ndjson`.
+Load them with `npx sanity datasets import seed/articles.ndjson production` in `studio/`; add `--replace` to load the same ones again, which overwrites edits made to them.
+Delete the script once the move is done.
+
 ## Photography
 
 The hero photo is by [Clay Banks on Unsplash](https://unsplash.com/photos/cozy-armchair-by-a-window-with-a-garden-view-CjmHORCoIfw) (Unsplash License: free for commercial use, no attribution required).
@@ -69,6 +77,8 @@ Team portraits are the practice's own.
 
 - `/`: the landing page.
 - `/team`: every therapist, filterable by language, plus the office team.
+- `/journal`, `/journal/2`, ...: every article, newest first.
+- `/post/[slug]`: one article. The address matches the practice's previous Wix site, so old links and search results keep working.
 - `/team/[slug]`: one profile per person, built from the bios in `src/content/profiles.json`.
 
 ## Booking

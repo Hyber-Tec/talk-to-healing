@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { insuranceBrands, languageOptions, maxPosts, unknownFillIns, type InsuranceBrand } from "./options.ts";
+import { insuranceBrands, languageOptions, unknownFillIns, type InsuranceBrand } from "./options.ts";
 
 /**
  * The shape of everything the practice can edit. `npm run content:pull` checks each edit against it before
@@ -52,13 +52,6 @@ export const siteContentSchema = z.strictObject({
     )
     .min(1)
     .refine((faqs) => unique(faqs.map((faq) => faq.question)), "asks the same question twice"),
-  posts: z
-    .array(
-      z.strictObject({ title: text, excerpt: text, minutes: z.int().positive(), href: z.url({ protocol: /^https$/ }) }),
-    )
-    .min(1)
-    .max(maxPosts)
-    .refine((posts) => unique(posts.map((post) => post.href)), "links to the same article twice"),
 });
 
 export const profileSchema = z.strictObject({
@@ -77,6 +70,47 @@ export const profileSchema = z.strictObject({
 
 export const profilesSchema = z.record(z.string(), profileSchema);
 
+const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "needs a web address made of plain letters, like my-article");
+
+/** A picture on Sanity's image servers; pages ask for the width they need. */
+const imageSchema = z.strictObject({
+  src: z.url(),
+  width: z.int().positive(),
+  height: z.int().positive(),
+  alt: text,
+  caption: text.optional(),
+});
+
+/** Text blocks stay as Sanity stores them (Portable Text), which `<ArticleBody>` renders. */
+const blockSchema = z.union([
+  z.looseObject({
+    _type: z.literal("block"),
+    _key: z.string(),
+    children: z.array(z.looseObject({ _type: z.string() })),
+  }),
+  z.strictObject({ _type: z.literal("picture"), _key: z.string(), ...imageSchema.shape }),
+  z.strictObject({ _type: z.literal("divider"), _key: z.string() }),
+]);
+
+export const articleSchema = z.strictObject({
+  slug,
+  title: text,
+  /** YYYY-MM-DD */
+  date: z.iso.date(),
+  summary: text,
+  minutes: z.int().positive(),
+  author: z.strictObject({ name: text, slug }).optional(),
+  cover: imageSchema.optional(),
+  body: z.array(blockSchema).min(1, "has no text yet"),
+});
+
+export const articlesSchema = z
+  .array(articleSchema)
+  .min(1)
+  .refine((articles) => unique(articles.map((article) => article.slug)), "has two articles with the same web address");
+
+export type ArticleImage = z.infer<typeof imageSchema>;
+export type Article = z.infer<typeof articleSchema>;
 export type SiteContent = z.infer<typeof siteContentSchema>;
 export type TeamMember = SiteContent["team"][number];
 export type Profile = z.infer<typeof profileSchema>;

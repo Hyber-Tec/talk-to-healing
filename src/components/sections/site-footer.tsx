@@ -5,11 +5,11 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { BookingButton } from "@/components/booking/booking-button";
 import { SectionLink } from "@/components/section-link";
-import { crisis, journalUrl, nav, site } from "@/lib/site";
+import { crisis, nav, site } from "@/lib/site";
 
 type FooterLink = { label: string; href: string } | { label: string; book: true };
 
-const explore: FooterLink[] = [...nav, { label: "Journal", href: journalUrl }];
+const explore: FooterLink[] = [...nav, { label: "Journal", href: "/journal" }];
 const practice: FooterLink[] = [
   { label: "Book a consultation", book: true },
   { label: "Meet the whole team", href: "/team" },

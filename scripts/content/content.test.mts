@@ -14,16 +14,32 @@ import { ContentError, contentQuery, slugify, toContent, toDocuments, type Query
 
 const site = siteContentSchema.parse(siteJson);
 const profiles = profilesSchema.parse(profilesJson);
+const source = { projectId: "test1234", dataset: "production", apiVersion: "2026-12-01" };
 type Doc = Record<string, unknown> & { _id: string };
 
 /** The seeded documents as Sanity stores them: uploaded photos become asset references. */
 function dataset() {
   const documents = toDocuments(site, profiles, (slug) => `file:///${slug}.jpg`) as unknown as Doc[];
-  return documents.map((doc, index) =>
+  const stored = documents.map((doc, index) =>
     doc._type === "teamMember"
       ? { ...doc, photo: { _type: "image", asset: { _ref: `image-${String(index).padStart(40, "a")}-800x1000-jpg` } } }
       : doc,
   );
+  return [...stored, article("newer", "2026-12-02"), article("older", "2026-11-01")];
+}
+const image = { asset: { _ref: `image-${"b".repeat(40)}-1600x900-png` }, alt: "Two chairs" };
+const line = (text: string, key: string) => ({ _type: "block", _key: key, children: [{ _type: "span", text }] });
+function article(id: string, date: string): Doc {
+  return {
+    _id: id,
+    _type: "article",
+    title: `A ${id} article`,
+    date,
+    summary: "Short.",
+    author: { _ref: "team-elly-jeong" },
+    cover: image,
+    body: [line("word ".repeat(660), "a"), line(" ", "b"), { _type: "picture", _key: "c", ...image }],
+  };
 }
 const member = (documents: Doc[], slug: string) => documents.find((doc) => doc._id === `team-${slug}`)!;
 const page = (documents: Doc[], id: string) => documents.find((doc) => doc._id === id)!;
@@ -32,7 +48,7 @@ const query = async (documents: Doc[]) =>
 const problems = async (documents: Doc[]) => {
   const result = await query(documents);
   try {
-    toContent(result);
+    toContent(result, source);
   } catch (error) {
     assert.ok(error instanceof ContentError, String(error));
     return error.message;
@@ -41,7 +57,7 @@ const problems = async (documents: Doc[]) => {
 };
 
 test("the seeded editor gives back exactly the content on the site", async () => {
-  const content = toContent(await query(dataset().reverse()));
+  const content = toContent(await query(dataset().reverse()), source);
   assert.deepEqual(content.site, site);
   assert.deepEqual(content.profiles, profiles);
 });
@@ -50,7 +66,7 @@ test("drafts stay off the site, and cleared fields count as absent", async () =>
   const documents = dataset();
   Object.assign(member(documents, "elly-jeong"), { credentials: "", focus: null, certifications: [] });
   documents.push({ ...member(documents, "calvin-go"), _id: "drafts.team-calvin-go", name: "Unfinished" });
-  const content = toContent(await query(documents));
+  const content = toContent(await query(documents), source);
   assert.equal(content.site.team.length, site.team.length);
   assert.ok(!content.site.team.some(({ name }) => name === "Unfinished"));
   const elly = content.site.team.find(({ slug }) => slug === "elly-jeong")!;
@@ -67,7 +83,7 @@ test("a new person needs no web address, and paragraphs survive stray blank line
     slug: undefined,
     bio: "One.\n\n\n  Two.  \n",
   });
-  const content = toContent(await query(documents));
+  const content = toContent(await query(documents), source);
   assert.equal(content.site.team.at(-1)?.slug, "renee-oneil");
   assert.deepEqual(content.profiles["renee-oneil"].bio, ["One.", "Two."]);
   assert.equal(slugify("Aria  Minjee Son "), "aria-minjee-son");
@@ -81,6 +97,37 @@ test("bad content is refused, naming every problem", async () => {
   const message = await problems(documents);
   for (const expected of ["phone", '"Calvin Go": needs a photo', "calvin-go > bio", '"Do you take my insurance?"'])
     assert.ok(message.includes(expected), `${expected} missing from:\n${message}`);
+});
+
+test("articles come newest first, with spacing dropped, reading time counted, and crops applied", async () => {
+  const documents = dataset();
+  page(documents, "older").cover = { ...image, crop: { left: 0.25, right: 0.25, top: 0, bottom: 0 } };
+  (page(documents, "older").body as object[]).push({ _type: "divider", _key: "d", line: true });
+  documents.push({ ...page(documents, "older"), _id: "drafts.unfinished" });
+  const { articles } = toContent(await query(documents), source);
+  assert.deepEqual(
+    articles.map(({ slug }) => slug),
+    ["a-newer-article", "a-older-article"],
+  );
+  const [newer, older] = articles;
+  assert.equal(newer.minutes, 3);
+  assert.deepEqual(newer.author, { name: "Elly Jeong", slug: "elly-jeong" });
+  assert.deepEqual(
+    newer.body.map(({ _type }) => _type),
+    ["block", "picture"],
+  );
+  assert.deepEqual(older.body.at(-1), { _type: "divider", _key: "d" });
+  assert.equal(older.cover?.width, 800);
+  assert.match(older.cover!.src, /rect=400,0,800,900/);
+});
+
+test("an article without text, or a picture nobody described, is refused by title", async () => {
+  const documents = dataset();
+  page(documents, "newer").body = [line("  ", "a")];
+  page(documents, "older").cover = { asset: image.asset };
+  const message = await problems(documents);
+  assert.match(message, /"A newer article" > body: has no text yet/);
+  assert.match(message, /"A older article" > cover > alt/);
 });
 
 test("two people cannot share a web address, and a missing page is reported", async () => {
@@ -97,7 +144,6 @@ test("pulling writes content and photos, removes departed people's photos, and c
   await mkdir(path.join(root, "src/content"), { recursive: true });
   await writeFile(path.join(root, "public/photos/departed.jpg"), "old");
 
-  const source = { projectId: "test1234", dataset: "production", apiVersion: "2026-12-01" };
   const requested: URL[] = [];
   let documents = dataset();
   let photosWork = false;
