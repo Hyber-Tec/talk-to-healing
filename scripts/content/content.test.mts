@@ -38,7 +38,12 @@ function article(id: string, date: string): Doc {
     summary: "Short.",
     author: { _ref: "team-elly-jeong" },
     cover: image,
-    body: [line("word ".repeat(660), "a"), line(" ", "b"), { _type: "picture", _key: "c", ...image }],
+    body: [
+      line("word ".repeat(660), "a"),
+      line(" ", "b"),
+      { _type: "picture", _key: "c", ...image },
+      { _type: "picture", _key: "e", alt: "Not uploaded" },
+    ],
   };
 }
 const member = (documents: Doc[], slug: string) => documents.find((doc) => doc._id === `team-${slug}`)!;
@@ -119,6 +124,27 @@ test("articles come newest first, with spacing dropped, reading time counted, an
   assert.deepEqual(older.body.at(-1), { _type: "divider", _key: "d" });
   assert.equal(older.cover?.width, 800);
   assert.match(older.cover!.src, /rect=400,0,800,900/);
+});
+
+test("an article in another language keeps its own letters, and its words are counted", async () => {
+  const documents = dataset();
+  Object.assign(page(documents, "newer"), {
+    title: "마음의 첫걸음: 왜?",
+    body: [line("오늘은 모국어 상담에 대해 이야기합니다. As we say, hello. ".repeat(60), "a")],
+  });
+  Object.assign(page(documents, "older"), {
+    title: "用母语交谈",
+    body: [line("用您的母语交谈非常重要。".repeat(120), "a")],
+  });
+  const { articles } = toContent(await query(documents), source);
+  assert.deepEqual(
+    articles.map(({ slug, lang }) => [slug, lang]),
+    [
+      ["마음의-첫걸음-왜", "ko"],
+      ["用母语交谈", "zh"],
+    ],
+  );
+  assert.ok(articles[1].minutes > 1, "a Chinese article is more than one word long");
 });
 
 test("an article without text, or a picture nobody described, is refused by title", async () => {

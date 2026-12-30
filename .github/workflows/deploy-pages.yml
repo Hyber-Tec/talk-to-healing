@@ -1,4 +1,4 @@
-name: Deploy preview to GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -41,13 +41,14 @@ jobs:
       - name: Bring in the published edits
         run: npm run content:pull
 
-      - name: Build the static preview
+      - name: Build the static site
         run: npm run build
         env:
           STATIC_EXPORT: "1"
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.origin }}
-          NEXT_PUBLIC_PREVIEW: "1"
+          # Hidden from search engines on github.io only; on the practice's own domain this is the real site.
+          NEXT_PUBLIC_PREVIEW: ${{ endsWith(steps.pages.outputs.host, 'github.io') && '1' || '' }}
 
       - name: Upload the site
         uses: actions/upload-pages-artifact@v3

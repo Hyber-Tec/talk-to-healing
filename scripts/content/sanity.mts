@@ -83,6 +83,36 @@ export function slugify(name: string) {
     .replace(/^-|-$/g, "");
 }
 
+/** The same for an article, keeping every alphabet's letters: "첫걸음, 왜?" becomes "첫걸음-왜". */
+const slugifyTitle = (title: string) =>
+  title
+    .normalize("NFC")
+    .toLowerCase()
+    .replace(/['’.]/g, "")
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, "-")
+    .replace(/^-|-$/g, "");
+
+const scripts: [RegExp, string][] = [
+  [/\p{Script=Hangul}/gu, "ko"],
+  [/[\p{Script=Hiragana}\p{Script=Katakana}]/gu, "ja"],
+  [/\p{Script=Han}/gu, "zh"],
+  [/\p{Script=Devanagari}/gu, "hi"],
+  [/\p{Script=Tamil}/gu, "ta"],
+  [/\p{Script=Malayalam}/gu, "ml"],
+  [/\p{Script=Gujarati}/gu, "gu"],
+];
+
+/** Judged by the alphabet most of the text uses, so an English article quoting a Korean phrase stays English. */
+function languageOf(text: string) {
+  const letters = text.match(/\p{L}/gu)?.length ?? 0;
+  return scripts.find(([script]) => (text.match(script)?.length ?? 0) > letters * 0.2)?.[1] ?? "en";
+}
+
+const segmenter = new Intl.Segmenter("en", { granularity: "word" });
+
+/** Counts words in languages that write without spaces, too. */
+const wordCount = (text: string) => [...segmenter.segment(text)].filter(({ isWordLike }) => isWordLike).length;
+
 /** Drops absent keys, so optional facts are missing rather than undefined. */
 function compact<T extends object>(value: T) {
   return Object.fromEntries(Object.entries(value).filter(([, entry]) => entry !== undefined)) as T;
@@ -126,20 +156,24 @@ const blockText = (block: RawBlock) => (block.children ?? []).map((child) => chi
 
 function toArticle(source: Source, raw: RawArticle) {
   const body = (raw.body ?? [])
-    // An empty line in the editor is spacing, which the page's own layout already gives.
-    .filter((block) => block._type !== "block" || blockText(block).trim())
+    // An empty line in the editor is spacing, which the page's own layout already gives, and a picture
+    // frame nobody filled has nothing to show.
+    .filter((block) =>
+      block._type === "block" ? blockText(block).trim() : block._type !== "picture" || (block as RawImage).asset,
+    )
     .map((block) => {
       const { _type, _key } = block;
       if (_type === "picture") return { _type, _key, ...toImage(source, block as RawImage) };
       return _type === "divider" ? { _type, _key } : block;
     });
-  const words = (raw.body ?? []).map(blockText).join(" ").split(/\s+/).filter(Boolean).length;
+  const text = (raw.body ?? []).map(blockText).join(" ");
   return compact({
-    slug: present(raw.slug) ?? slugify(raw.title ?? ""),
+    slug: present(raw.slug) ?? slugifyTitle(raw.title ?? ""),
     title: raw.title,
+    lang: languageOf(text),
     date: raw.date,
     summary: raw.summary,
-    minutes: Math.max(1, Math.round(words / 220)),
+    minutes: Math.max(1, Math.round(wordCount(text) / 220)),
     author: raw.author?.name
       ? { name: raw.author.name, slug: present(raw.author.slug) ?? slugify(raw.author.name) }
       : undefined,

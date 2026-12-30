@@ -39,6 +39,12 @@ export const greetings = {
 export type Language = keyof typeof greetings;
 export const languageOptions = Object.keys(greetings) as Language[];
 
+/**
+ * An article's web address. Any alphabet, since the practice also writes in Korean, Chinese, and more;
+ * only characters that mean something else in an address are out.
+ */
+export const articleSlugPattern = /^[^\s/\\?#%&"'<>]+$/u;
+
 /** Words in curly braces that fill themselves in inside FAQ answers. */
 export const faqFillIns = ["plan count", "languages", "billing email"] as const;
 export type FaqFillIn = (typeof faqFillIns)[number];

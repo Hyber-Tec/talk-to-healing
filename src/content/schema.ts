@@ -1,6 +1,12 @@
 import { z } from "zod";
 
-import { insuranceBrands, languageOptions, unknownFillIns, type InsuranceBrand } from "./options.ts";
+import {
+  articleSlugPattern,
+  insuranceBrands,
+  languageOptions,
+  unknownFillIns,
+  type InsuranceBrand,
+} from "./options.ts";
 
 /**
  * The shape of everything the practice can edit. `npm run content:pull` checks each edit against it before
@@ -70,7 +76,9 @@ export const profileSchema = z.strictObject({
 
 export const profilesSchema = z.record(z.string(), profileSchema);
 
-const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "needs a web address made of plain letters, like my-article");
+const articleSlug = z
+  .string()
+  .regex(articleSlugPattern, "needs a web address without spaces or symbols, like my-article");
 
 /** A picture on Sanity's image servers; pages ask for the width they need. */
 const imageSchema = z.strictObject({
@@ -82,7 +90,7 @@ const imageSchema = z.strictObject({
 });
 
 /** Text blocks stay as Sanity stores them (Portable Text), which `<ArticleBody>` renders. */
-const blockSchema = z.union([
+const blockSchema = z.discriminatedUnion("_type", [
   z.looseObject({
     _type: z.literal("block"),
     _key: z.string(),
@@ -93,13 +101,15 @@ const blockSchema = z.union([
 ]);
 
 export const articleSchema = z.strictObject({
-  slug,
+  slug: articleSlug,
   title: text,
+  /** The language it is written in, such as "en" or "ko", for screen readers and fonts. */
+  lang: z.string(),
   /** YYYY-MM-DD */
   date: z.iso.date(),
   summary: text,
   minutes: z.int().positive(),
-  author: z.strictObject({ name: text, slug }).optional(),
+  author: z.strictObject({ name: text, slug: memberSchema.shape.slug }).optional(),
   cover: imageSchema.optional(),
   body: z.array(blockSchema).min(1, "has no text yet"),
 });

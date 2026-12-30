@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 import type { Article, ArticleImage } from "@/content/schema";
-import { site } from "@/lib/site";
+import { findMember, site } from "@/lib/site";
 
 /**
  * The journal, newest first. Read from disk while building, and only by server components, so the
@@ -16,11 +16,17 @@ export const articlesPerPage = 12;
 export const journalPages = Math.ceil(articles.length / articlesPerPage);
 
 const bySlug = new Map(articles.map((article) => [article.slug, article]));
-export const findArticle = (slug: string) => bySlug.get(slug);
+/** Addresses arrive percent-encoded when they use another alphabet. */
+export const findArticle = (slug: string) => bySlug.get(decodeURIComponent(slug));
 
 /** Articles keep the address they had on the practice's previous site, so old links and search results still work. */
 export const articleHref = (slug: string) => `/post/${slug}`;
 export const journalHref = (page: number) => (page === 1 ? "/journal" : `/journal/${page}`);
+
+/** What a list shows for an article: its cover, or else the first picture in it. */
+export function thumbnailOf({ cover, body }: Article): ArticleImage | undefined {
+  return cover ?? body.find((block) => block._type === "picture");
+}
 
 /** Card colors, repeating in the order the articles appear. */
 export const tones = ["bg-sage", "bg-blush", "bg-sand-soft", "bg-linen"] as const;
@@ -41,18 +47,24 @@ const siteHost = new URL(site.url).hostname.replace(/^www\./, "");
 
 /** Pages of the previous site that articles link to, and where they live now. */
 const movedPages: [RegExp, string][] = [
-  [/^\/(book-online|service-page|booking-calendar)(\/|$)/, "/#contact"],
-  [/^\/(about|team)(-|\/|$)/, "/team"],
-  [/^\/blog(-|\/|$)/, "/journal"],
-  [/^\/?$/, "/"],
+  [/^\/(book|service-page)/, "/#contact"],
+  [/^\/(about|team|blank)-/, "/team"],
+  [/^\/(blog|post)/, "/journal"],
 ];
 
-/** Turns links to the practice's own domain into links within this site; others stay as written. */
+/**
+ * Turns links to the practice's own domain into links within this site; others stay as written.
+ * An address nothing here answers to belongs to the previous site, so it goes to the closest page, never a dead end.
+ */
 export function resolveHref(href: string) {
   if (!URL.canParse(href)) return href;
-  const { hostname, pathname } = new URL(href);
+  const { hostname, pathname, hash } = new URL(href);
   if (hostname.replace(/^www\./, "") !== siteHost) return href;
-  const slug = pathname.match(/^\/post\/([^/]+)\/?$/)?.[1];
-  if (slug) return findArticle(slug) ? articleHref(slug) : href;
-  return movedPages.find(([pattern]) => pattern.test(pathname))?.[1] ?? href;
+  const [section = "", slug = ""] = pathname.split("/").filter(Boolean);
+  const exists =
+    slug === ""
+      ? ["", "team", "journal"].includes(section)
+      : (section === "post" && findArticle(slug)) || (section === "team" && findMember(slug));
+  if (exists) return `${pathname.replace(/\/$/, "") || "/"}${hash}`;
+  return movedPages.find(([pattern]) => pattern.test(pathname))?.[1] ?? "/";
 }

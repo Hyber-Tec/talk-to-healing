@@ -17,7 +17,7 @@ export const site = {
   tagline: "Your safe healing place",
   description:
     "Compassionate, culturally sensitive talk therapy for individuals, couples, families, and teens in Johns Creek, Georgia. Book a free 15-minute consultation.",
-  url: "https://www.talktohealcounseling.com",
+  url: "https://talktohealcounseling.com",
   phone: { display: phone, href: `tel:+1${phone.replace(/\D/g, "")}` },
   fax,
   email,

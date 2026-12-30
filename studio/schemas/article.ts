@@ -1,6 +1,8 @@
 import { PiArticle, PiImage, PiMinus } from "react-icons/pi";
 import { defineArrayMember, defineField, defineType } from "sanity";
 
+import { articleSlugPattern } from "../../src/content/options.ts";
+
 const alt = defineField({
   name: "alt",
   title: "Describe the picture",
@@ -96,7 +98,8 @@ export const article = defineType({
       name: "cover",
       title: "Cover picture (optional)",
       type: "image",
-      description: "A wide picture for the top of the article and the journal list. Without one, a soft color is used.",
+      description:
+        "A wide picture for the top of the article and the journal list. Without one, lists use the article's first picture.",
       options: { hotspot: true, accept: "image/*" },
       fields: [alt],
     }),
@@ -126,9 +129,9 @@ export const article = defineType({
       options: { source: "title", maxLength: 200 },
       validation: (rule) =>
         rule.custom((slug) =>
-          !slug?.current || /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug.current)
+          !slug?.current || articleSlugPattern.test(slug.current)
             ? true
-            : "Use lowercase letters, numbers, and dashes only.",
+            : "Leave out spaces and symbols. Dashes are fine.",
         ),
     }),
   ],

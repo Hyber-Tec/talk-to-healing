@@ -65,6 +65,7 @@ function PostCard({ article, tone, featured }: { article: Article; tone: string;
         <PiClock className="size-4" aria-hidden /> {article.minutes} min read
       </p>
       <h3
+        lang={article.lang}
         className={cn(
           "mt-4 font-serif leading-snug text-pretty text-ink",
           featured ? "text-[1.75rem] sm:text-[2.1rem] sm:leading-[1.2]" : "text-xl",

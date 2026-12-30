@@ -3,7 +3,7 @@
 The marketing landing page for Talk To Heal Counseling Center, a psychotherapy group practice in Johns Creek, Georgia.
 Built by HyberTec.
 
-Live preview: https://hyber-tec.github.io/talk-to-healing/
+Live site: https://talktohealcounseling.com (GitHub Pages, with the domain registered at Wix)
 
 ## Stack
 
@@ -79,6 +79,7 @@ Team portraits are the practice's own.
 - `/team`: every therapist, filterable by language, plus the office team.
 - `/journal`, `/journal/2`, ...: every article, newest first.
 - `/post/[slug]`: one article. The address matches the practice's previous Wix site, so old links and search results keep working.
+- Addresses from the previous Wix site, such as `/book-online`, send visitors to the page that replaced them (`src/app/[...moved]`).
 - `/team/[slug]`: one profile per person, built from the bios in `src/content/profiles.json`.
 
 ## Booking
@@ -87,7 +88,7 @@ Every "book a free consultation" button opens an in-site request dialog (`src/co
 It collects preferences (therapist, preferred day and time of day, contact details); the practice confirms the time by calling back, as its current booking page does.
 Requests go to `NEXT_PUBLIC_CONSULTATION_ENDPOINT`.
 That endpoint must be a HIPAA-ready intake service that signs a business associate agreement.
-Without one (as on the GitHub Pages preview), the dialog says plainly that nothing was sent and offers the phone number instead.
+Without one, the live site's booking buttons ask visitors to call or email instead, and a github.io preview shows the form but says plainly that nothing was sent.
 
 ## Parked work
 
@@ -103,10 +104,10 @@ There are two build targets from one codebase.
 | Server (production hosting)   | `npm run build`                                                        | A Next.js app with on-demand image optimization |
 | Static preview (GitHub Pages) | `STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/talk-to-healing npm run build` | Plain files in `out/`                           |
 
-The preview build also sets `NEXT_PUBLIC_PREVIEW=1`, which marks the page `noindex` so search engines never list the preview as a copy of the practice's real site.
+On a github.io address the deploy also sets `NEXT_PUBLIC_PREVIEW=1`, which marks every page `noindex` so search engines never list a preview as a copy of the real site.
 Files in `public/` are referenced through `asset()` from `src/lib/asset.ts`, so they resolve under any base path.
 
-Every push to `main` deploys the preview through `.github/workflows/deploy-pages.yml`.
+Every push to `main` deploys the site through `.github/workflows/deploy-pages.yml`.
 
 ## Accessibility and motion
 

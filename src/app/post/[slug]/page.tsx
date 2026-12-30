@@ -73,7 +73,10 @@ export default async function ArticlePage({ params }: PageProps<"/post/[slug]">)
               <PiArrowLeft aria-hidden /> Our journal
             </Link>
             <BlurFade offset={10} blur="4px" duration={0.7}>
-              <h1 className="mt-8 font-serif text-[2.2rem] leading-[1.12] tracking-[-0.02em] text-balance text-ink sm:text-5xl">
+              <h1
+                lang={article.lang}
+                className="mt-8 font-serif text-[2.2rem] leading-[1.12] tracking-[-0.02em] text-balance text-ink sm:text-5xl"
+              >
                 {article.title}
               </h1>
               <div className="mt-8 flex items-center gap-4 border-b border-border/70 pb-8">
@@ -113,7 +116,7 @@ export default async function ArticlePage({ params }: PageProps<"/post/[slug]">)
                 className="mt-10 aspect-[16/9] w-full rounded-[1.75rem] bg-linen object-cover"
               />
             )}
-            <div className="mt-10">
+            <div lang={article.lang} className="mt-10">
               <ArticleBody body={article.body} />
             </div>
           </div>

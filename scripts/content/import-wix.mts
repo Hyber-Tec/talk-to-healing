@@ -1,21 +1,45 @@
 /**
  * Moves articles from the practice's previous Wix site into the editor's format.
  *   node scripts/content/import-wix.mts <article address>...   or   --all
- * Writes studio/seed/articles.ndjson for `sanity datasets import`. Delete this script once the move is done.
+ * Writes studio/seed/articles.ndjson for `sanity datasets import`. Pages are kept in studio/seed/wix/, so a run
+ * that stops partway picks up where it left off. Delete this script once the move is done.
  */
 import { createHash } from "node:crypto";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { setTimeout as sleep } from "node:timers/promises";
 
 import { parse, type HTMLElement, type Node } from "node-html-parser";
 
 const target = path.resolve(import.meta.dirname, "../../studio/seed/articles.ndjson");
 const sitemap = "https://www.talktohealcounseling.com/blog-posts-sitemap.xml";
 
+const cache = path.resolve(import.meta.dirname, "../../studio/seed/wix");
+let resumeAt = 0;
+let lostPictures = 0;
+
+/** One page, waiting as long as the live site asks when it says "too many requests". */
 async function get(url: string) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(40_000) });
-  if (!response.ok) throw new Error(`${response.status} for ${url}`);
-  return response.text();
+  for (let attempt = 0; ; attempt++) {
+    await sleep(Math.max(0, resumeAt - Date.now()));
+    const response = await fetch(url, { signal: AbortSignal.timeout(40_000) });
+    if (response.ok) return response.text();
+    if (response.status !== 429 || attempt === 8) throw new Error(`${response.status} for ${url}`);
+    const seconds = Number(response.headers.get("retry-after")) || Math.min(60, 5 * 2 ** attempt);
+    resumeAt = Math.max(resumeAt, Date.now() + seconds * 1000);
+  }
+}
+
+async function getCached(url: string) {
+  const file = path.join(cache, `${createHash("sha1").update(url).digest("hex")}.html`);
+  try {
+    return await readFile(file, "utf8");
+  } catch {
+    const html = await get(url);
+    await writeFile(file, html);
+    await sleep(600);
+    return html;
+  }
 }
 
 type Span = { _type: "span"; _key: string; text: string; marks: string[] };
@@ -103,6 +127,17 @@ function convert(description: HTMLElement) {
   return blocks;
 }
 
+/** Whether an address still serves a picture. Many old posts borrowed theirs from other sites, and some are gone. */
+async function isAlive(url: string) {
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(40_000) });
+    await response.body?.cancel();
+    return response.ok && (response.headers.get("content-type") ?? "").startsWith("image/");
+  } catch {
+    return false;
+  }
+}
+
 /** Whole sentences from the opening, up to about two lines. */
 function summarize(blocks: Block[]) {
   const opening = blocks
@@ -120,7 +155,7 @@ function summarize(blocks: Block[]) {
 }
 
 async function toDocument(url: string) {
-  const page = parse(await get(url));
+  const page = parse(await getCached(url));
   const posting = page
     .querySelectorAll('script[type="application/ld+json"]')
     .map((script) => JSON.parse(script.text))
@@ -128,11 +163,17 @@ async function toDocument(url: string) {
   const description = page.querySelector('[data-hook="post-description"]');
   if (!posting || !description) throw new Error(`No article found at ${url}`);
   const slug = decodeURIComponent(new URL(url).pathname.split("/").at(-1)!);
-  const body = convert(description);
+  const blocks = convert(description);
+  const alive = await Promise.all(
+    blocks.map(({ _type, _sanityAsset }) => _type !== "picture" || isAlive(String(_sanityAsset).replace("image@", ""))),
+  );
+  const body = blocks.filter((_, index) => alive[index]);
+  lostPictures += blocks.length - body.length;
   return {
     _id: `wix-${createHash("sha1").update(slug).digest("hex").slice(0, 16)}`,
     _type: "article",
-    title: posting.headline.trim(),
+    // Not the headline in the page's data, which Wix cuts at 110 characters.
+    title: (page.querySelector("h1")?.text ?? posting.headline).replace(/\s+/g, " ").trim(),
     slug: { _type: "slug", current: slug },
     date: posting.datePublished.slice(0, 10),
     summary: summarize(body),
@@ -141,6 +182,7 @@ async function toDocument(url: string) {
   };
 }
 
+await mkdir(cache, { recursive: true });
 const args = process.argv.slice(2);
 const urls = args.includes("--all")
   ? [...(await get(sitemap)).matchAll(/<loc>([^<]+\/post\/[^<]+)<\/loc>/g)].map((match) => match[1])
@@ -150,7 +192,7 @@ const failures: string[] = [];
 const queue = [...urls];
 // A few at a time, to go easy on the live site.
 await Promise.all(
-  Array.from({ length: 5 }, async () => {
+  Array.from({ length: 2 }, async () => {
     for (let url = queue.shift(); url; url = queue.shift()) {
       try {
         documents.push(await toDocument(url));
@@ -160,9 +202,10 @@ await Promise.all(
     }
   }),
 );
-await mkdir(path.dirname(target), { recursive: true });
 await writeFile(target, documents.map((document) => `${JSON.stringify(document)}\n`).join(""));
-console.log(`Converted ${documents.length} of ${urls.length} articles.`);
+console.log(
+  `Converted ${documents.length} of ${urls.length} articles, leaving out ${lostPictures} pictures that no longer load.`,
+);
 if (failures.length > 0) {
   console.error(failures.join("\n"));
   process.exitCode = 1;
