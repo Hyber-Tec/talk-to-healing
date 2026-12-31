@@ -1,26 +1,9 @@
-import type { IconType } from "react-icons";
-import {
-  PiArrowUpRight,
-  PiCirclesThree,
-  PiGlobeHemisphereWest,
-  PiHeart,
-  PiLeaf,
-  PiStudent,
-  PiUsersThree,
-} from "react-icons/pi";
+import { PiArrowUpRight } from "react-icons/pi";
 
 import { BookingTrigger } from "@/components/booking/booking-button";
+import { ServiceScene } from "@/components/sea/service-scene";
 import { SectionHeading } from "@/components/sections/section-heading";
-import { services, type ServiceKey } from "@/lib/site";
-
-const icons: Record<ServiceKey, IconType> = {
-  individual: PiLeaf,
-  couples: PiHeart,
-  family: PiUsersThree,
-  teens: PiStudent,
-  groups: PiCirclesThree,
-  immigration: PiGlobeHemisphereWest,
-};
+import { services } from "@/lib/site";
 
 export function Services() {
   return (
@@ -44,20 +27,15 @@ export function Services() {
         </div>
 
         <ul className="mt-9 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-          {services.map((service) => {
-            const Icon = icons[service.key];
-            return (
-              <li key={service.key} className="flex gap-4 rounded-[1.5rem] card-raised p-5 sm:p-6">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-ink text-sand">
-                  <Icon className="size-5.5" aria-hidden />
-                </span>
-                <div>
-                  <h3 className="font-serif text-xl leading-tight text-ink">{service.title}</h3>
-                  <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">{service.body}</p>
-                </div>
-              </li>
-            );
-          })}
+          {services.map((service) => (
+            <li key={service.key} className="overflow-hidden rounded-[1.5rem] card-raised">
+              <ServiceScene service={service.key} />
+              <div className="p-5 sm:p-6">
+                <h3 className="font-serif text-xl leading-tight text-ink">{service.title}</h3>
+                <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">{service.body}</p>
+              </div>
+            </li>
+          ))}
         </ul>
 
         <BookingTrigger className="group mt-4 flex w-full items-center justify-between gap-5 rounded-[1.5rem] bg-ink px-5 py-5 text-left transition-colors hover:bg-ink-deep sm:px-7">
