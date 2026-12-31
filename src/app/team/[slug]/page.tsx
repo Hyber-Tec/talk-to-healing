@@ -13,7 +13,6 @@ import {
   PiTranslate,
 } from "react-icons/pi";
 
-import { BookingButton } from "@/components/booking/booking-button";
 import { BlurFade } from "@/components/motion/blur-fade";
 import { ContactCta } from "@/components/sections/contact-cta";
 import { SiteFooter } from "@/components/sections/site-footer";
@@ -145,15 +144,7 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
                   </BlurFade>
 
                   <BlurFade offset={10} blur="4px" duration={0.7} delay={0.2}>
-                    <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                      <BookingButton
-                        therapist={member.clinician ? member.slug : undefined}
-                        size="lg"
-                        className="h-13 rounded-full px-7 text-base shadow-[0_10px_30px_-10px_rgba(41,75,82,0.55)]"
-                      >
-                        Book a free consultation
-                        <PiArrowRight className="size-4.5" aria-hidden />
-                      </BookingButton>
+                    <div className="mt-9 flex">
                       <Button
                         asChild
                         size="lg"
@@ -165,7 +156,6 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
                         </a>
                       </Button>
                     </div>
-                    <p className="mt-4 text-sm text-ink-soft">Free 15-minute phone call. No pressure, no commitment.</p>
                   </BlurFade>
                 </div>
               </div>
@@ -238,11 +228,6 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
                       </div>
                     );
                   })}
-                  {member.clinician && (
-                    <BookingButton therapist={member.slug} className="mt-7 h-11 w-full rounded-full text-[0.95rem]">
-                      Book a free consultation
-                    </BookingButton>
-                  )}
                 </div>
               </aside>
             </div>
