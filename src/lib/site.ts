@@ -106,8 +106,8 @@ export const focusAreas: { key: FocusKey; title: string; body: string }[] = [
 export const steps = [
   {
     title: "Reach out",
-    body: "Book a free 15-minute consultation online, or call us. Tell us a little about what is on your mind. There is no pressure and no commitment.",
-    note: `Book online, or call ${site.phone.display}.`,
+    body: "Call or email us to set up a free 15-minute consultation. Tell us a little about what is on your mind. There is no pressure and no commitment.",
+    note: `Call ${site.phone.display}, or email us.`,
   },
   {
     title: "Find your fit",
