@@ -70,7 +70,7 @@ test("the seeded editor gives back exactly the content on the site", async () =>
 test("drafts stay off the site, and cleared fields count as absent", async () => {
   const documents = dataset();
   Object.assign(member(documents, "elly-jeong"), { credentials: "", focus: null, certifications: [] });
-  documents.push({ ...member(documents, "calvin-go"), _id: "drafts.team-calvin-go", name: "Unfinished" });
+  documents.push({ ...member(documents, "jasmin-mata"), _id: "drafts.team-jasmin-mata", name: "Unfinished" });
   const content = toContent(await query(documents), source);
   assert.equal(content.site.team.length, site.team.length);
   assert.ok(!content.site.team.some(({ name }) => name === "Unfinished"));
@@ -81,7 +81,7 @@ test("drafts stay off the site, and cleared fields count as absent", async () =>
 test("a new person needs no web address, and paragraphs survive stray blank lines", async () => {
   const documents = dataset();
   documents.push({
-    ...member(documents, "calvin-go"),
+    ...member(documents, "jasmin-mata"),
     _id: "new",
     orderRank: "0|zzzzzz:",
     name: "Renée O'Neil",
@@ -97,10 +97,10 @@ test("a new person needs no web address, and paragraphs survive stray blank line
 test("bad content is refused, naming every problem", async () => {
   const documents = dataset();
   Object.assign(page(documents, "contactInfo"), { phone: "call us" });
-  Object.assign(member(documents, "calvin-go"), { photo: undefined, bio: " " });
+  Object.assign(member(documents, "jasmin-mata"), { photo: undefined, bio: " " });
   (page(documents, "faq").questions as { answer: string }[])[1].answer = "We take {plan cuont} plans.";
   const message = await problems(documents);
-  for (const expected of ["phone", '"Calvin Go": needs a photo', "calvin-go > bio", '"Do you take my insurance?"'])
+  for (const expected of ["phone", '"Jasmin Mata": needs a photo', "jasmin-mata > bio", '"Do you take my insurance?"'])
     assert.ok(message.includes(expected), `${expected} missing from:\n${message}`);
 });
 
@@ -158,7 +158,7 @@ test("an article without text, or a picture nobody described, is refused by titl
 
 test("two people cannot share a web address, and a missing page is reported", async () => {
   const documents = dataset();
-  documents.push({ ...member(documents, "calvin-go"), _id: "twin" });
+  documents.push({ ...member(documents, "jasmin-mata"), _id: "twin" });
   assert.match(await problems(documents), /same web address/);
   assert.match(await problems(dataset().filter((doc) => doc._id !== "insurance")), /plans/);
 });
@@ -185,11 +185,11 @@ test("pulling writes content and photos, removes departed people's photos, and c
   assert.deepEqual(await readdir(path.join(root, "src/content")), []);
 
   photosWork = true;
-  documents = documents.filter((doc) => doc._id !== "team-calvin-go");
+  documents = documents.filter((doc) => doc._id !== "team-jasmin-mata");
   await pull({ source, root, fetcher });
   const photos = await readdir(path.join(root, "public/photos"));
   assert.equal(photos.length, site.team.length - 1);
-  assert.ok(!photos.includes("departed.jpg") && !photos.includes("calvin-go.jpg"));
+  assert.ok(!photos.includes("departed.jpg") && !photos.includes("jasmin-mata.jpg"));
   const written = JSON.parse(await readFile(path.join(root, "src/content/site.json"), "utf8"));
   assert.equal(written.team.length, site.team.length - 1);
   assert.equal(requested[0].searchParams.get("perspective"), "published");

@@ -28,6 +28,17 @@
       "clinician": true
     },
     {
+      "slug": "rakiya-williams",
+      "name": "RaKiya Williams",
+      "credentials": "LPC",
+      "role": "Therapist & Clinical Supervisor",
+      "focus": "Anxiety, trauma, and identity; geeks, creatives, neurodivergent and LGBTQ+ clients",
+      "languages": [
+        "English"
+      ],
+      "clinician": true
+    },
+    {
       "slug": "jasmin-mata",
       "name": "Jasmin Mata",
       "credentials": "LMSW",
@@ -42,7 +53,7 @@
     {
       "slug": "abby-quinn",
       "name": "Abby Quinn",
-      "credentials": "MSW",
+      "credentials": "LMSW",
       "role": "Associate Therapist",
       "focus": "Children, teens, and families; ADHD, autism, anxiety",
       "languages": [
@@ -53,24 +64,12 @@
     {
       "slug": "sarah-pak",
       "name": "Sarah Pak",
-      "credentials": "MSW",
+      "credentials": "LMSW",
       "role": "Associate Therapist",
       "focus": "Children and teens growing up between two cultures",
       "languages": [
         "English",
         "Korean"
-      ],
-      "clinician": true
-    },
-    {
-      "slug": "calvin-go",
-      "name": "Calvin Go",
-      "credentials": "MA",
-      "role": "Associate Therapist",
-      "focus": "Kids 5+, teens, and young adults; ADHD, school stress, men's issues",
-      "languages": [
-        "English",
-        "Indonesian"
       ],
       "clinician": true
     },
@@ -124,20 +123,9 @@
       "clinician": true
     },
     {
-      "slug": "connie-wei",
-      "name": "Connie Wei",
-      "credentials": "APC",
-      "role": "Associate Therapist",
-      "focus": "Depression, anxiety, OCD; LGBTQ+-affirming care",
-      "languages": [
-        "English"
-      ],
-      "clinician": true
-    },
-    {
       "slug": "seema-sharma",
       "name": "Seema Sharma",
-      "credentials": "MA",
+      "credentials": "LAPC",
       "role": "Associate Therapist",
       "focus": "Relationships, parenthood, grief, and life transitions",
       "languages": [
