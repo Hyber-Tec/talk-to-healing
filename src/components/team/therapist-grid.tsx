@@ -75,7 +75,10 @@ export function TherapistGrid({ eagerCount = 0, preview = false }: { eagerCount?
       </p>
 
       {/* Each card spans two shared rows, the text and the languages, so languages line up however long the text is. */}
-      <motion.ul layout className="mt-8 -mb-6 grid grid-cols-2 gap-x-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+      <motion.ul
+        layout
+        className="mt-8 -mb-10 grid grid-cols-2 gap-x-4 sm:grid-cols-3 md:grid-cols-4 lg:-mb-12 lg:grid-cols-5"
+      >
         <AnimatePresence mode="popLayout" initial={false}>
           {shown.map((member, index) => (
             <motion.li
@@ -86,7 +89,7 @@ export function TherapistGrid({ eagerCount = 0, preview = false }: { eagerCount?
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.45, ease }}
               className={cn(
-                "row-span-2 grid grid-rows-subgrid pb-6",
+                "row-span-2 grid grid-rows-subgrid pb-10 lg:pb-12",
                 collapsed && index >= previewCount && "max-sm:hidden",
               )}
             >
@@ -114,16 +117,12 @@ export function TherapistGrid({ eagerCount = 0, preview = false }: { eagerCount?
                     {member.focus && <p className="mt-1.5 text-[0.86rem] leading-snug text-ink-soft">{member.focus}</p>}
                   </div>
                 </div>
-                <p className="flex flex-wrap content-start gap-1.5 px-1 pt-3">
-                  {member.languages.map((spoken) => (
-                    <span
-                      key={spoken}
-                      className={cn(
-                        "rounded-full px-2.5 py-0.5 text-[0.72rem] font-medium",
-                        spoken === language ? "bg-sand text-ink-deep" : "bg-white/80 text-ink/85",
-                      )}
-                    >
-                      {spoken}
+                <p className="mx-1 mt-3 border-t border-ink/12 pt-2.5 text-[0.84rem] leading-snug font-medium text-ink/85">
+                  <span className="sr-only">Speaks </span>
+                  {member.languages.map((spoken, position) => (
+                    <span key={spoken}>
+                      {position > 0 && ", "}
+                      <span className={cn(spoken === language && "font-semibold text-sand-deep")}>{spoken}</span>
                     </span>
                   ))}
                 </p>
@@ -143,7 +142,7 @@ export function TherapistGrid({ eagerCount = 0, preview = false }: { eagerCount?
               } as React.CSSProperties
             }
             className={cn(
-              "[grid-column:span_var(--base)] row-span-2 pb-6 sm:[grid-column:span_var(--sm)] md:[grid-column:span_var(--md)] lg:[grid-column:span_var(--lg)]",
+              "[grid-column:span_var(--base)] row-span-2 pb-10 sm:[grid-column:span_var(--sm)] md:[grid-column:span_var(--md)] lg:[grid-column:span_var(--lg)] lg:pb-12",
               (collapsed || open(shown.length, columns.base) === 0) && "max-sm:hidden",
               open(shown.length, columns.sm) === 0 && "sm:max-md:hidden",
               open(shown.length, columns.md) === 0 && "md:max-lg:hidden",
