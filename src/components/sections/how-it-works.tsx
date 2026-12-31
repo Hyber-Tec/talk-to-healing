@@ -1,10 +1,11 @@
 import type { IconType } from "react-icons";
-import { PiCalendarCheck, PiChatsCircle, PiHandHeart, PiTrendUp } from "react-icons/pi";
+import { PiCalendarCheck, PiChatsCircle, PiHandHeart } from "react-icons/pi";
 
+import { HeartArrow } from "@/components/icons/heart-arrow";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { steps } from "@/lib/site";
 
-const stepIcons: IconType[] = [PiChatsCircle, PiHandHeart, PiCalendarCheck, PiTrendUp];
+const stepIcons: IconType[] = [PiChatsCircle, PiHandHeart, PiCalendarCheck, HeartArrow];
 
 export function HowItWorks() {
   return (
@@ -25,7 +26,11 @@ export function HowItWorks() {
           {steps.map((step, index) => {
             const Icon = stepIcons[index];
             return (
-              <li key={step.title} className="flex flex-col rounded-[1.5rem] card-raised p-5 sm:p-6">
+              // The four parts share their rows with the cards beside them, so titles and dividers line up.
+              <li
+                key={step.title}
+                className="flex flex-col rounded-[1.5rem] card-raised p-5 sm:row-span-4 sm:grid sm:grid-rows-subgrid sm:gap-y-0 sm:p-6"
+              >
                 <p className="flex items-center justify-between">
                   <span className="flex size-9 items-center justify-center rounded-full bg-ink font-serif text-sm text-cream">
                     {index + 1}
@@ -34,7 +39,7 @@ export function HowItWorks() {
                 </p>
                 <h3 className="mt-4 font-serif text-xl leading-tight text-ink">{step.title}</h3>
                 <p className="mt-2 mb-4 text-[0.95rem] leading-relaxed text-ink-soft">{step.body}</p>
-                <p className="mt-auto border-t border-border pt-3 text-sm font-medium text-ink">{step.note}</p>
+                <p className="mt-auto border-t border-border pt-3 text-sm font-medium text-ink sm:mt-0">{step.note}</p>
               </li>
             );
           })}

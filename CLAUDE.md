@@ -19,6 +19,7 @@ The rules below are strict and apply to every developer and every AI session.
 ## UI
 
 - shadcn/ui components, with icons from react-icons only (swap any `lucide-react` import a shadcn component brings in).
+  The one exception is `src/components/icons/heart-arrow.tsx`, drawn from the owner's sketch for the last of the first steps.
 - Brand colors are the logo's own: ink `#294B52` and sand `#DBBC90`, on cream. They are defined once in `src/app/globals.css`.
 - Never redraw, recolor, or retype the logo. Use the files in `public/brand/`.
 - Every animation must respect reduced motion.
