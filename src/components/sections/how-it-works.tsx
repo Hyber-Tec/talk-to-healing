@@ -25,19 +25,16 @@ export function HowItWorks() {
           {steps.map((step, index) => {
             const Icon = stepIcons[index];
             return (
-              <li
-                key={step.title}
-                className="flex flex-col rounded-[1.5rem] border border-border/80 bg-card/80 p-5 sm:p-6"
-              >
+              <li key={step.title} className="flex flex-col rounded-[1.5rem] card-raised p-5 sm:p-6">
                 <p className="flex items-center justify-between">
-                  <span className="flex size-9 items-center justify-center rounded-full border border-sand/70 bg-sand-soft font-serif text-sm text-ink">
+                  <span className="flex size-9 items-center justify-center rounded-full bg-ink font-serif text-sm text-cream">
                     {index + 1}
                   </span>
                   <Icon className="size-6 text-sand-deep" aria-hidden />
                 </p>
                 <h3 className="mt-4 font-serif text-xl leading-tight text-ink">{step.title}</h3>
                 <p className="mt-2 mb-4 text-[0.95rem] leading-relaxed text-ink-soft">{step.body}</p>
-                <p className="mt-auto border-t border-border/80 pt-3 text-sm font-medium text-ink">{step.note}</p>
+                <p className="mt-auto border-t border-border pt-3 text-sm font-medium text-ink">{step.note}</p>
               </li>
             );
           })}

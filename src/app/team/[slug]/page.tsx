@@ -175,7 +175,7 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
               {/* Labeled icon rows after ShadcnStore's "Team Profile Grid" (https://21st.dev/@shadcnstore/components/team-1, MIT). */}
               <aside className="lg:sticky lg:top-28 lg:self-start">
                 {/* Two columns on tablets, where the card is wide; one beside the bio and on phones. */}
-                <div className="rounded-[1.75rem] border border-border/80 bg-card/80 p-6 sm:p-7 sm:max-lg:grid sm:max-lg:grid-cols-2 sm:max-lg:gap-x-10 sm:max-lg:gap-y-9">
+                <div className="rounded-[1.75rem] card-raised p-6 sm:p-7 sm:max-lg:grid sm:max-lg:grid-cols-2 sm:max-lg:gap-x-10 sm:max-lg:gap-y-9">
                   {details.map((group, index) => {
                     const Icon = group.icon;
                     return (
@@ -208,7 +208,7 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
             </div>
           </section>
 
-          <section aria-labelledby="related-title" className="bg-linen/70 py-14 sm:py-18">
+          <section aria-labelledby="related-title" className="bg-linen py-14 sm:py-18">
             <div className="mx-auto max-w-6xl px-5 sm:px-8">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <h2 id="related-title" className="font-serif text-3xl leading-tight text-ink sm:text-4xl">

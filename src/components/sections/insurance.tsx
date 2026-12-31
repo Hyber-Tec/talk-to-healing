@@ -51,13 +51,13 @@ export function Insurance() {
         </div>
 
         <div>
-          <div className="mt-8 rounded-[1.75rem] border border-border/80 bg-card/80 p-3 sm:p-4">
+          <div className="mt-8 rounded-[1.75rem] card-raised p-3 sm:p-4">
             {/* Tiles grow to fill their row, so the edges stay even however many plans there are. */}
             <ul className="flex flex-wrap gap-2">
               {planTiles.map(({ brand, names }) => (
                 <li
                   key={names[0]}
-                  className="group flex grow basis-[8.5rem] flex-col items-center justify-between gap-2 rounded-2xl border border-border/70 bg-white px-3 pt-4 pb-3 text-center"
+                  className="group flex grow basis-[8.5rem] flex-col items-center justify-between gap-2 rounded-2xl border border-border bg-white px-3 pt-4 pb-3 text-center"
                 >
                   <span className="flex h-10 items-center">
                     {brand ? (

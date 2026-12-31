@@ -36,7 +36,7 @@ export default function NotFound() {
             <li key={href}>
               <Link
                 href={href}
-                className="flex h-full items-center justify-between gap-3 rounded-2xl border border-border/80 bg-card/80 px-5 py-4 font-medium text-ink transition-colors hover:bg-white"
+                className="flex h-full items-center justify-between gap-3 rounded-2xl card-raised px-5 py-4 font-medium text-ink transition-colors hover:bg-white"
               >
                 {label} <PiArrowRight className="size-4 shrink-0" aria-hidden />
               </Link>

@@ -43,7 +43,7 @@ export default function TeamPage() {
         </section>
 
         {staff.length > 0 && (
-          <section aria-labelledby="staff-title" className="bg-linen/70 py-14 sm:py-18">
+          <section aria-labelledby="staff-title" className="bg-linen py-14 sm:py-18">
             <div className="mx-auto max-w-6xl px-5 sm:px-8">
               <SectionHeading
                 id="staff-title"
@@ -60,7 +60,7 @@ export default function TeamPage() {
                     <div className="h-full">
                       <Link
                         href={`/team/${member.slug}`}
-                        className="group flex h-full items-center gap-4 rounded-[1.5rem] border border-white/80 bg-white/60 p-4 transition-colors duration-500 hover:bg-white"
+                        className="group flex h-full items-center gap-4 rounded-[1.5rem] card-raised p-4 transition-colors duration-500 hover:bg-white"
                       >
                         <Image
                           src={photoOf(member.slug)}

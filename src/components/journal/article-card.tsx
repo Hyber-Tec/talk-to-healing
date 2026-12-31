@@ -22,7 +22,7 @@ export function ArticleCard({
   return (
     <Link
       href={articleHref(article.slug)}
-      className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border/70 bg-card/80 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_50px_-28px_rgba(29,55,60,0.35)]"
+      className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] card-raised transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_50px_-28px_rgba(29,55,60,0.35)]"
     >
       <span className={cn("relative block aspect-[16/9] shrink-0 overflow-hidden", tone)}>
         {thumbnail ? (

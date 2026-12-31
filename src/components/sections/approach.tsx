@@ -34,13 +34,13 @@ export function Approach() {
     <section
       id="approach"
       aria-labelledby="approach-title"
-      className="relative overflow-hidden bg-linen/70 py-12 sm:py-16 lg:py-18"
+      className="relative overflow-hidden bg-linen py-12 sm:py-16 lg:py-18"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid gap-10 md:grid-cols-[0.75fr_1.25fr] md:items-center lg:gap-16">
           {founder && (
             <div className="arch-container relative mx-auto w-full max-w-[17rem] md:max-w-none">
-              <div className="absolute inset-0 translate-x-3 translate-y-3 arch bg-sand-soft" aria-hidden />
+              <div className="absolute inset-0 translate-x-3 translate-y-3 arch bg-sand/70" aria-hidden />
               <div className="relative overflow-hidden arch bg-linen ring-1 ring-ink/5">
                 <Portrait
                   slug={founder.slug}
