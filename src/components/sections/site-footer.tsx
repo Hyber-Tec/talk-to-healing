@@ -21,7 +21,7 @@ export function SiteFooter() {
   return (
     <footer className="relative pt-12 pb-28 sm:pb-10">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-[1.3fr_0.7fr_0.8fr_1.4fr]">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[17rem_auto_auto_20rem] lg:justify-between lg:gap-x-8">
           <div className="col-span-2 lg:col-span-1">
             <Logo />
             <p className="mt-5 max-w-xs leading-relaxed text-ink-soft">

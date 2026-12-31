@@ -118,7 +118,8 @@ export function Approach() {
               {modalities.map((modality) => (
                 <li
                   key={modality}
-                  className="rounded-full border border-ink/10 bg-cream px-3.5 py-1.5 text-sm text-ink/80"
+                  // Rows fill the width, so the right edge is even whatever the labels are.
+                  className="grow rounded-full border border-ink/10 bg-cream px-3.5 py-1.5 text-center text-sm text-ink/80"
                 >
                   {modality}
                 </li>
