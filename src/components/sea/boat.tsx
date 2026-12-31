@@ -20,11 +20,18 @@ export function Boat({ hull = "var(--color-ink)", lantern = false }: { hull?: st
 export function PaperBoat() {
   return (
     <>
-      <path d="M0 -31 L-13 -9 H0 Z" fill="var(--color-cream)" />
-      <path d="M0 -31 L13 -9 H0 Z" fill="var(--color-sand-soft)" />
+      {/* The peak runs down behind the hull's folded edge, so no sky shows between them. */}
+      <path d="M0 -31 L-16.5 -3 H0 Z" fill="var(--color-cream)" />
+      <path d="M0 -31 L16.5 -3 H0 Z" fill="#e2cba6" />
       <path d="M-29 -13 L0 -7 V8 H-16 Z" fill="var(--color-cream)" />
-      <path d="M29 -13 L0 -7 V8 H16 Z" fill="var(--color-sand-soft)" />
-      <path d="M-29 -13 L0 -7 L29 -13 M0 -7 V8" fill="none" stroke="var(--color-ink)" strokeOpacity="0.28" />
+      <path d="M29 -13 L0 -7 V8 H16 Z" fill="#e2cba6" />
+      <path
+        d="M-28.4 -12.7 L0 -6.8 L28.4 -12.7 M0 -6.8 V8"
+        fill="none"
+        stroke="var(--color-ink)"
+        strokeOpacity="0.22"
+        strokeWidth="0.7"
+      />
     </>
   );
 }
