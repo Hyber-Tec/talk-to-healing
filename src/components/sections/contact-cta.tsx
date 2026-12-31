@@ -80,7 +80,8 @@ export function ContactCta() {
           <DuskWater />
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {details.map(({ icon: Icon, label, lines }) => (
-              <div key={label}>
+              // Alone on the second row of a tablet, the email addresses get the whole width.
+              <div key={label} className="sm:last:col-span-2 lg:last:col-span-1">
                 <div className="flex gap-3 sm:gap-4">
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white/8 text-sand">
                     <Icon className="size-5" aria-hidden />
