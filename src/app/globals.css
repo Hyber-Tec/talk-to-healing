@@ -15,10 +15,10 @@
   --color-ink-soft: #56696b;
   --color-sand: #dbbc90;
   --color-sand-soft: #efe0c9;
-  --color-sand-deep: #8c6a3e;
-  --color-sand-bright: #a9824f;
+  --color-sand-deep: #7a5a32;
+  --color-sand-bright: #96703c;
   --color-cream: #fbf7f0;
-  --color-linen: #f4ede2;
+  --color-linen: #f2e9db;
   --color-sage: #e3eae0;
   --color-sage-deep: #7e9886;
   --color-blush: #f2e3dc;
@@ -115,7 +115,7 @@
 :root {
   --background: #fbf7f0;
   --foreground: #22393e;
-  --card: #fffdf9;
+  --card: #ffffff;
   --card-foreground: #22393e;
   --popover: #fffdf9;
   --popover-foreground: #22393e;
@@ -128,7 +128,7 @@
   --accent: #e3eae0;
   --accent-foreground: #294b52;
   --destructive: #a5452f;
-  --border: #e7ddcf;
+  --border: #dfd2be;
   --input: #e7ddcf;
   --ring: #a9824f;
   --chart-1: #294b52;
@@ -230,4 +230,27 @@ html.lenis body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* A card that stands off the page: white, a visible edge, and a soft shadow. */
+@utility card-raised {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 1px 2px rgb(29 55 60 / 0.05),
+    0 14px 30px -18px rgb(29 55 60 / 0.28);
+}
+
+/*
+ * A tinted section that melts into its neighbors instead of starting at a hard line.
+ * --tint is its color; --above and --below are what it meets, the page's cream unless set.
+ */
+@utility section-blend {
+  background-image: linear-gradient(
+    in oklab to bottom,
+    var(--above, var(--color-cream)),
+    var(--tint) 9rem,
+    var(--tint) calc(100% - 9rem),
+    var(--below, var(--color-cream))
+  );
 }

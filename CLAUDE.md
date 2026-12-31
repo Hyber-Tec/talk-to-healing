@@ -22,6 +22,9 @@ The rules below are strict and apply to every developer and every AI session.
 - Brand colors are the logo's own: ink `#294B52` and sand `#DBBC90`, on cream. They are defined once in `src/app/globals.css`.
 - Never redraw, recolor, or retype the logo. Use the files in `public/brand/`.
 - Every animation must respect reduced motion.
+- Content never fades in on load or on scroll. People who scroll quickly saw empty space, and slow phones showed a blank screen.
+  The one exception is the "Whatever you are carrying" statement, whose words darken as you scroll. The owner likes it: keep its look and movement.
+- Keep the home page tight: about 11 laptop screens, 130 to 160 px between sections on a laptop, and never more than about 2 laptop screens without a real photo.
 
 ## Every screen size, pixel perfect
 
@@ -42,6 +45,7 @@ The rules below are strict and apply to every developer and every AI session.
   Edits made only in `src/content/` are overwritten by the next deploy.
 - Never name a team member in a component. Read them from the team list, so nobody who has left stays on the site.
 - The practice suggests the therapist; clients do not choose one. Never write copy or buttons that say otherwise.
+- Do not show prices or fees. The practice does not want them on the site.
 - Do not offer online booking until requests reach the practice. Until then, buttons ask people to call or email.
 - Never invent testimonials, ratings, outcomes, or credentials. Counseling ethics codes restrict soliciting client testimonials.
 - Sample data (like the parked portal report) must be labeled as illustrative on screen.

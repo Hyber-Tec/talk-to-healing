@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { PiArrowLeft, PiArrowRight } from "react-icons/pi";
 
 import { ArticleCard } from "@/components/journal/article-card";
-import { BlurFade } from "@/components/motion/blur-fade";
 import { ContactCta } from "@/components/sections/contact-cta";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { SiteFooter } from "@/components/sections/site-footer";
@@ -43,7 +42,7 @@ export default async function JournalPage({ params }: PageProps<"/journal/[[...p
     <>
       <SiteHeader />
       <main id="main">
-        <section aria-labelledby="journal-title" className="relative overflow-hidden pt-36 pb-24 sm:pt-44 sm:pb-32">
+        <section aria-labelledby="journal-title" className="relative overflow-hidden pt-32 pb-14 sm:pt-40 sm:pb-18">
           <div
             aria-hidden
             className="pointer-events-none absolute -top-40 -right-40 -z-10 size-[44rem] rounded-full bg-[radial-gradient(closest-side,rgba(227,234,224,0.9),transparent)]"
@@ -63,9 +62,9 @@ export default async function JournalPage({ params }: PageProps<"/journal/[[...p
             <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {articles.slice(start, start + articlesPerPage).map((article, index) => (
                 <li key={article.slug}>
-                  <BlurFade inView offset={12} blur="4px" duration={0.6} delay={0.05 * (index % 3)} className="h-full">
+                  <div className="h-full">
                     <ArticleCard article={article} tone={tones[index % tones.length]} />
-                  </BlurFade>
+                  </div>
                 </li>
               ))}
             </ul>

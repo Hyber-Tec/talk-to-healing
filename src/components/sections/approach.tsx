@@ -1,12 +1,10 @@
-import Image from "next/image";
 import type { IconType } from "react-icons";
 import { PiFlowerLotus, PiGlobe, PiHandHeart, PiQuotes, PiRainbow, PiSunHorizon } from "react-icons/pi";
 
-import { BlurFade } from "@/components/motion/blur-fade";
 import { SectionHeading } from "@/components/sections/section-heading";
-import { Greetings } from "@/components/sections/greetings";
+import { Portrait } from "@/components/team/portrait";
+import { greetings } from "@/content/options";
 import { focusAreas, founder, languages, type FocusKey } from "@/lib/site";
-import { faceOf } from "@/lib/asset";
 
 const icons: Record<FocusKey, IconType> = {
   lgbtq: PiRainbow,
@@ -36,101 +34,117 @@ export function Approach() {
     <section
       id="approach"
       aria-labelledby="approach-title"
-      className="relative overflow-hidden bg-linen/70 py-24 sm:py-32"
+      className="relative overflow-hidden section-blend py-12 [--tint:var(--color-linen)] sm:py-16 lg:py-18"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading
-          id="approach-title"
-          eyebrow="Our approach"
-          title={
-            <>
-              Care that sees <span className="text-sand-bright italic">all of you</span>
-            </>
-          }
-          description="Your culture, your family, your faith, and your identity are not side notes. They are part of how healing happens."
-        />
-
-        <div className="mt-16 grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-          <BlurFade inView offset={16} blur="4px" duration={0.8}>
-            <Greetings />
-          </BlurFade>
-
+        <div className="grid gap-10 md:grid-cols-[0.75fr_1.25fr] md:items-center lg:gap-16">
+          {founder && (
+            <div className="arch-container relative mx-auto w-full max-w-[17rem] md:max-w-none">
+              <div className="absolute inset-0 translate-x-3 translate-y-3 arch bg-sand/70" aria-hidden />
+              <div className="relative overflow-hidden arch bg-linen ring-1 ring-ink/5">
+                <Portrait
+                  slug={founder.slug}
+                  alt={`${founder.name}, ${founder.role}`}
+                  sizes="(min-width: 1024px) 24rem, (min-width: 768px) 16rem, 17rem"
+                  className="aspect-[4/5] w-full object-cover"
+                />
+              </div>
+            </div>
+          )}
           <div>
+            <SectionHeading
+              id="approach-title"
+              eyebrow="Our approach"
+              title={
+                <>
+                  Care that sees <span className="text-sand-bright italic">all of you</span>
+                </>
+              }
+              description="Your culture, your family, your faith, and your identity are not side notes. They are part of how healing happens."
+            />
             {founder && (
-              <BlurFade inView offset={12} blur="4px" duration={0.8} delay={0.1}>
-                <figure>
-                  <PiQuotes className="size-10 text-sand" aria-hidden />
-                  <blockquote className="mt-4 font-serif text-[1.6rem] leading-[1.35] text-pretty text-ink sm:text-[1.9rem]">
-                    My goal is not to &lsquo;fix&rsquo; your problems but to help you overcome life&rsquo;s hardships
-                    without a significant crisis. I try my sincere best to be a safe place for you to share your life
-                    stories and support your journey.
-                  </blockquote>
-                  <figcaption className="mt-8 flex items-center gap-4">
-                    <Image
-                      src={faceOf(founder.slug)}
-                      alt=""
-                      width={56}
-                      height={56}
-                      className="size-14 shrink-0 rounded-full object-cover ring-4 ring-white"
-                    />
-                    <span>
-                      <span className="block font-serif text-lg leading-tight text-ink">
-                        {founder.name}, {founder.credentials}
-                      </span>
-                      <span className="mt-0.5 block text-sm text-ink-soft">
-                        Founder & CEO · Columbia University MSW
-                      </span>
-                    </span>
-                  </figcaption>
-                </figure>
-              </BlurFade>
+              <figure className="mt-7">
+                <PiQuotes className="size-8 text-sand" aria-hidden />
+                <blockquote className="mt-2 font-serif text-[1.3rem] leading-[1.4] text-pretty text-ink sm:text-[1.5rem]">
+                  My goal is not to &lsquo;fix&rsquo; your problems but to help you overcome life&rsquo;s hardships
+                  without a significant crisis. I try my sincere best to be a safe place for you to share your life
+                  stories and support your journey.
+                </blockquote>
+                <figcaption className="mt-4">
+                  <span className="font-serif text-lg text-ink">
+                    {founder.name}
+                    {founder.credentials && `, ${founder.credentials}`}
+                  </span>
+                  <span className="block text-sm text-ink-soft">{founder.role} · Columbia University MSW</span>
+                </figcaption>
+              </figure>
             )}
-            <BlurFade inView offset={12} blur="4px" duration={0.8} delay={0.18}>
-              <p className="mt-8 leading-relaxed text-ink-soft">
-                Elly founded Talk To Heal with a special heart for second-generation immigrant teens and adults, and for
-                families bridging cultures and generations. Today our clinicians share that care in {languages.length}{" "}
-                languages.
-              </p>
-            </BlurFade>
           </div>
         </div>
 
-        <div className="mt-24 grid gap-12 border-t border-ink/10 pt-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-          <BlurFade inView offset={10} blur="4px" duration={0.7}>
-            <h3 className="font-serif text-3xl leading-tight text-balance text-ink sm:text-[2.25rem]">
+        <div className="mt-12 rounded-[1.75rem] bg-ink p-5 text-cream sm:p-7">
+          <h3 className="font-serif text-2xl">
+            Therapy in <span className="text-sand italic">{languages.length} languages</span>
+          </h3>
+          <ul className="mt-5 grid grid-cols-2 gap-2 md:grid-cols-4">
+            {languages.map((language) => {
+              const { hello, native, code } = greetings[language];
+              return (
+                <li key={language} className="rounded-2xl bg-white/8 px-4 py-3.5">
+                  <span lang={code} className="block font-serif text-[1.35rem] leading-snug sm:text-2xl">
+                    {hello}
+                  </span>
+                  <span className="mt-0.5 block text-[0.82rem] text-cream/80">
+                    {language}
+                    {native !== language && (
+                      <>
+                        {" · "}
+                        <span lang={code}>{native}</span>
+                      </>
+                    )}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        <div className="mt-10 grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+          <div>
+            <h3 className="font-serif text-[1.75rem] leading-tight text-balance text-ink sm:text-3xl">
               Wherever you are coming from, <span className="text-sand-bright italic">you belong here.</span>
             </h3>
-            <p className="mt-8 text-[0.78rem] font-semibold tracking-[0.2em] text-ink-soft uppercase">
-              Evidence-based approaches
-            </p>
-            <ul className="mt-4 flex flex-wrap gap-2">
+            {/* Even columns of plain text: labels this different in length look ragged or stretched as pills. */}
+            <ul
+              className="mt-5 columns-2 gap-x-3 sm:columns-3 sm:gap-x-6 lg:columns-2"
+              aria-label="Approaches our therapists use"
+            >
               {modalities.map((modality) => (
                 <li
                   key={modality}
-                  className="rounded-full border border-ink/10 bg-cream px-3.5 py-1.5 text-sm text-ink/80"
+                  className="flex break-inside-avoid items-baseline gap-2 py-1.5 text-[0.95rem] text-ink/85"
                 >
+                  <span className="size-1.5 shrink-0 -translate-y-0.5 rounded-full bg-sand-bright" aria-hidden />
                   {modality}
                 </li>
               ))}
             </ul>
-          </BlurFade>
-
-          <div className="-mt-6">
-            {focusAreas.map((area, index) => {
+          </div>
+          {/* One per line, so five of them never leave one on its own. */}
+          <ul className="divide-y divide-ink/10 border-y border-ink/10">
+            {focusAreas.map((area) => {
               const Icon = icons[area.key];
               return (
-                <BlurFade key={area.key} inView offset={10} blur="4px" duration={0.6} delay={0.06 * index}>
-                  <div className="group grid grid-cols-[auto_1fr] gap-x-5 gap-y-1 border-b border-ink/10 py-6 sm:grid-cols-[auto_13rem_1fr] sm:items-center">
-                    <span className="row-span-2 flex size-12 items-center justify-center rounded-full bg-white/70 text-sand-deep transition-colors duration-500 group-hover:bg-sand-soft sm:row-span-1">
-                      <Icon className="size-6" aria-hidden />
-                    </span>
-                    <h4 className="font-serif text-xl leading-tight text-ink">{area.title}</h4>
-                    <p className="text-[0.95rem] leading-relaxed text-ink-soft">{area.body}</p>
+                <li key={area.key} className="flex gap-4 py-3.5 sm:items-center">
+                  <Icon className="size-6 shrink-0 text-sand-deep" aria-hidden />
+                  <div className="grid flex-1 gap-x-6 gap-y-1 sm:grid-cols-[12.5rem_1fr] sm:items-center">
+                    <h4 className="font-serif text-lg leading-tight text-ink">{area.title}</h4>
+                    <p className="text-[0.95rem] leading-snug text-ink-soft">{area.body}</p>
                   </div>
-                </BlurFade>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </div>
       </div>
     </section>

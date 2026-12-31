@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
 
 import { BookingDialog } from "@/components/booking/booking-dialog";
 import { CallDialog } from "@/components/booking/call-dialog";
@@ -19,7 +19,10 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
   // A new key per opening gives every request a fresh form.
   const [session, setSession] = useState(0);
 
+  const openedFrom = useRef<HTMLElement | null>(null);
+
   const openBooking = useCallback((slug?: string) => {
+    openedFrom.current = document.activeElement as HTMLElement | null;
     setTherapist(slug);
     setSession((value) => value + 1);
     setOpen(true);
@@ -33,7 +36,7 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
       {takesOnlineRequests ? (
         <BookingDialog key={session} open={open} onOpenChange={setOpen} initialTherapist={therapist} />
       ) : (
-        <CallDialog open={open} onOpenChange={setOpen} />
+        <CallDialog open={open} onOpenChange={setOpen} onClosed={() => openedFrom.current?.focus()} />
       )}
     </BookingContext.Provider>
   );

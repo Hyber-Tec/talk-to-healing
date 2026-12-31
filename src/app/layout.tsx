@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Figtree, Fraunces } from "next/font/google";
 
 import { BookingProvider } from "@/components/booking/booking-context";
+import { ContactBar } from "@/components/contact-bar";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { faqs, site } from "@/lib/site";
@@ -32,6 +33,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
   title,
   description: site.description,
+  // Relative to each page, so every page names its own address as the one to list.
+  alternates: { canonical: "./" },
   applicationName: site.name,
   keywords: [
     "therapy Johns Creek",
@@ -62,7 +65,7 @@ export const viewport: Viewport = {
 const structuredData = [
   {
     "@context": "https://schema.org",
-    "@type": "MedicalClinic",
+    "@type": "MedicalBusiness",
     name: site.name,
     slogan: site.tagline,
     description: site.description,
@@ -79,7 +82,6 @@ const structuredData = [
       addressCountry: "US",
     },
     areaServed: { "@type": "State", name: "Georgia" },
-    medicalSpecialty: "Psychiatric",
   },
   {
     "@context": "https://schema.org",
@@ -104,7 +106,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <MotionProvider>
           <TooltipProvider>
-            <BookingProvider>{children}</BookingProvider>
+            <BookingProvider>
+              {children}
+              <ContactBar />
+            </BookingProvider>
           </TooltipProvider>
         </MotionProvider>
         <script

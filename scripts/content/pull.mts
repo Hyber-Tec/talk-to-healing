@@ -41,6 +41,13 @@ export async function pull({ source = configured, root = repository, fetcher = f
         .format("jpg")
         .quality(88)
         .url();
+      const small = images
+        .image(photo as Parameters<typeof images.image>[0])
+        .width(400)
+        .height(500)
+        .format("webp")
+        .quality(82)
+        .url();
       // A close-up for small round pictures, sharp on high-density screens.
       const { left, top, side } = faceSquare(photo);
       const face = images
@@ -51,15 +58,15 @@ export async function pull({ source = configured, root = repository, fetcher = f
         .format("jpg")
         .quality(90)
         .url();
-      return [save(`${slug}.jpg`, portrait), save(`faces/${slug}.jpg`, face)];
+      return [save(`${slug}.jpg`, portrait), save(`small/${slug}.webp`, small), save(`faces/${slug}.jpg`, face)];
     }),
   );
 
   const folder = path.join(root, "public/photos");
   const current = new Set(files.map((file) => file.name));
-  await mkdir(path.join(folder, "faces"), { recursive: true });
+  await Promise.all(["faces", "small"].map((name) => mkdir(path.join(folder, name), { recursive: true })));
   const departed = (await readdir(folder, { recursive: true })).filter(
-    (name) => name.endsWith(".jpg") && !current.has(name),
+    (name) => /\.(jpg|webp)$/.test(name) && !current.has(name),
   );
   await Promise.all([
     ...files.map((file) => writeFile(path.join(folder, file.name), file.bytes)),

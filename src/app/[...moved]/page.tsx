@@ -5,8 +5,14 @@ import { resolveHref } from "@/lib/articles";
 import { asset } from "@/lib/asset";
 import { site } from "@/lib/site";
 
-/** Pages of the practice's previous site, so bookmarks and search results lead to the page that replaced them. */
+/** Likely guesses and pages of the practice's previous site, so bookmarks and search results lead to the page that replaced them. */
 const moved = [
+  "contact",
+  "services",
+  "insurance",
+  "faq",
+  "about",
+  "blog",
   "book-online",
   "service-page/free-consultation",
   "booking-calendar/free-consultation",

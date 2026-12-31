@@ -20,13 +20,13 @@ export default function Home() {
         <Hero />
         <InsuranceStrip />
         <Empathy />
-        <Services />
-        <Approach />
-        <HowItWorks />
         <Team />
+        <Services />
+        <HowItWorks />
+        <Approach />
         <Insurance />
-        <Journal />
         <Faq />
+        <Journal />
         <ContactCta />
       </main>
       <SiteFooter />

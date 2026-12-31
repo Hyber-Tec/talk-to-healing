@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { PiArrowRight } from "react-icons/pi";
 
-import { BlurFade } from "@/components/motion/blur-fade";
 import { ContactCta } from "@/components/sections/contact-cta";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { SiteFooter } from "@/components/sections/site-footer";
@@ -22,7 +21,7 @@ export default function TeamPage() {
     <>
       <SiteHeader />
       <main id="main">
-        <section aria-labelledby="team-title" className="relative overflow-hidden pt-36 pb-24 sm:pt-44 sm:pb-32">
+        <section aria-labelledby="team-title" className="relative overflow-hidden pt-32 pb-14 sm:pt-40 sm:pb-18">
           <div
             aria-hidden
             className="pointer-events-none absolute -top-40 -right-40 -z-10 size-[44rem] rounded-full bg-[radial-gradient(closest-side,rgba(227,234,224,0.9),transparent)]"
@@ -39,12 +38,12 @@ export default function TeamPage() {
               }
               description={`${clinicians.length} therapists who speak ${languages.length} languages between them, supported by a small, caring office team. Get to know them here, and we will suggest who fits you best.`}
             />
-            <TherapistGrid eagerCount={4} />
+            <TherapistGrid eagerCount={5} />
           </div>
         </section>
 
         {staff.length > 0 && (
-          <section aria-labelledby="staff-title" className="bg-linen/70 py-24 sm:py-28">
+          <section aria-labelledby="staff-title" className="section-blend py-14 [--tint:var(--color-linen)] sm:py-18">
             <div className="mx-auto max-w-6xl px-5 sm:px-8">
               <SectionHeading
                 id="staff-title"
@@ -56,12 +55,12 @@ export default function TeamPage() {
                 }
               />
               <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {staff.map((member, index) => (
+                {staff.map((member) => (
                   <li key={member.slug}>
-                    <BlurFade inView offset={12} blur="4px" duration={0.6} delay={0.06 * index} className="h-full">
+                    <div className="h-full">
                       <Link
                         href={`/team/${member.slug}`}
-                        className="group flex h-full items-center gap-4 rounded-[1.5rem] border border-white/80 bg-white/60 p-4 transition-colors duration-500 hover:bg-white"
+                        className="group flex h-full items-center gap-4 rounded-[1.5rem] card-raised p-4 transition-colors duration-500 hover:bg-white"
                       >
                         <Image
                           src={photoOf(member.slug)}
@@ -79,7 +78,7 @@ export default function TeamPage() {
                           aria-hidden
                         />
                       </Link>
-                    </BlurFade>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -87,7 +86,7 @@ export default function TeamPage() {
           </section>
         )}
 
-        <div className="pt-16">
+        <div className="pt-10">
           <ContactCta />
         </div>
       </main>

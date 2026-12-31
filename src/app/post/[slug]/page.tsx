@@ -7,7 +7,6 @@ import { PiArrowLeft, PiArrowRight } from "react-icons/pi";
 import { ArticleBody } from "@/components/journal/article-body";
 import { ArticleCard } from "@/components/journal/article-card";
 import { ArticleImage } from "@/components/journal/article-image";
-import { BlurFade } from "@/components/motion/blur-fade";
 import { ContactCta } from "@/components/sections/contact-cta";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { SiteHeader } from "@/components/sections/site-header";
@@ -60,7 +59,7 @@ export default async function ArticlePage({ params }: PageProps<"/post/[slug]">)
     <>
       <SiteHeader />
       <main id="main">
-        <article className="relative isolate overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
+        <article className="relative isolate overflow-hidden pt-32 pb-14 sm:pt-38 sm:pb-18">
           <div
             aria-hidden
             className="pointer-events-none absolute -top-48 -left-40 -z-10 size-[46rem] rounded-full bg-[radial-gradient(closest-side,rgba(227,234,224,0.95),transparent)]"
@@ -72,7 +71,7 @@ export default async function ArticlePage({ params }: PageProps<"/post/[slug]">)
             >
               <PiArrowLeft aria-hidden /> Our journal
             </Link>
-            <BlurFade offset={10} blur="4px" duration={0.7}>
+            <div>
               <h1
                 lang={article.lang}
                 className="mt-8 font-serif text-[2.2rem] leading-[1.12] tracking-[-0.02em] text-balance text-ink sm:text-5xl"
@@ -107,7 +106,7 @@ export default async function ArticlePage({ params }: PageProps<"/post/[slug]">)
                   </p>
                 </div>
               </div>
-            </BlurFade>
+            </div>
             {article.cover && (
               <ArticleImage
                 image={article.cover}
@@ -123,7 +122,7 @@ export default async function ArticlePage({ params }: PageProps<"/post/[slug]">)
         </article>
 
         {more.length > 0 && (
-          <section aria-labelledby="more-title" className="bg-linen/70 py-20 sm:py-24">
+          <section aria-labelledby="more-title" className="section-blend py-14 [--tint:var(--color-linen)] sm:py-18">
             <div className="mx-auto max-w-6xl px-5 sm:px-8">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <h2 id="more-title" className="font-serif text-3xl leading-tight text-ink sm:text-4xl">
@@ -147,7 +146,7 @@ export default async function ArticlePage({ params }: PageProps<"/post/[slug]">)
           </section>
         )}
 
-        <div className="pt-16">
+        <div className="pt-10">
           <ContactCta />
         </div>
       </main>

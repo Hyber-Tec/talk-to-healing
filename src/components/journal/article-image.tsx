@@ -32,7 +32,7 @@ export function ArticleImage({
       alt={decorative ? "" : image.alt}
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : undefined}
-      decoding="async"
+      decoding="sync"
       className={className}
     />
   );

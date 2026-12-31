@@ -1,4 +1,4 @@
-import type { FaqFillIn, Language } from "@/content/options";
+import type { FaqFillIn, InsuranceBrand, Language } from "@/content/options";
 import type { SiteContent, TeamMember } from "@/content/schema";
 import siteContent from "@/content/site.json";
 
@@ -30,10 +30,13 @@ export const site = {
   legalName: "Talk To Heal Counseling Center LLC",
 } as const;
 
+/** The one action every page leads to. It opens ways to call or email, so it does not promise online booking. */
+export const callToAction = "Start with a free call";
+
 export const nav = [
+  { label: "Our team", href: "#team" },
   { label: "Services", href: "#services" },
   { label: "Approach", href: "#approach" },
-  { label: "Our team", href: "#team" },
   { label: "Insurance", href: "#insurance" },
   { label: "FAQ", href: "#faq" },
 ] as const;
@@ -154,6 +157,18 @@ export const plans = content.plans;
 
 /** Each accepted plan's logo once, for plans we have a logo for. */
 export const planBrands = [...new Set(plans.flatMap((plan) => plan.brand ?? []))];
+
+/** One tile per company, with every plan of theirs we take, so no logo repeats. */
+export const planTiles = (() => {
+  const tiles = new Map<string, { brand?: InsuranceBrand; names: string[] }>();
+  for (const { name, brand } of plans) {
+    const tile = tiles.get(brand ?? name);
+    // "Cigna" then "Cigna EAP" reads as "Cigna + EAP".
+    if (tile) tile.names.push(name.replace(`${tile.names[0]} `, ""));
+    else tiles.set(brand ?? name, { brand, names: [name] });
+  }
+  return [...tiles.values()];
+})();
 
 export const insurers = plans.map((plan) => plan.name);
 

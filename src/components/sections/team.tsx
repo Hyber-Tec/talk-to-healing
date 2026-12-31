@@ -7,22 +7,26 @@ import { listNames, staff } from "@/lib/site";
 
 export function Team() {
   return (
-    <section id="team" aria-labelledby="team-title" className="relative bg-linen/70 py-24 sm:py-32">
+    <section
+      id="team"
+      aria-labelledby="team-title"
+      className="relative section-blend py-12 [--below:color-mix(in_oklab,var(--color-linen),var(--color-sage))] [--tint:var(--color-linen)] sm:py-16 lg:py-18"
+    >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           id="team-title"
           eyebrow="Meet our therapists"
           title={
             <>
-              Find someone who <span className="text-sand-bright italic">understands</span>
+              People who <span className="text-sand-bright italic">understand</span>
             </>
           }
-          description="Every therapist here was chosen for their warmth as much as their training. Many share the cultures and languages of the families they serve."
+          description="Many share the cultures and languages of the families they serve. Tell us what you need, and we will suggest who fits."
         />
 
-        <TherapistGrid />
+        <TherapistGrid preview />
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-5 border-t border-ink/10 pt-8 sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-start justify-between gap-5 border-t border-ink/10 pt-6 sm:flex-row sm:items-center">
           {staff.length > 0 && (
             <p className="text-ink-soft">
               Supported behind the scenes by {listNames(staff.map((member) => member.name.split(" ")[0]))}.

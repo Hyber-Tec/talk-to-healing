@@ -45,10 +45,13 @@ export function imageAt(image: ArticleImage, width: number) {
 
 const siteHost = new URL(site.url).hostname.replace(/^www\./, "");
 
-/** Pages of the previous site that articles link to, and where they live now. */
+/** Pages of the previous site, and addresses people are likely to try, with the page that answers them now. */
 const movedPages: [RegExp, string][] = [
-  [/^\/(book|service-page)/, "/#contact"],
-  [/^\/(about|team|blank)-/, "/team"],
+  [/^\/(book|service-page|contact)/, "/#contact"],
+  [/^\/services/, "/#services"],
+  [/^\/insurance/, "/#insurance"],
+  [/^\/faq/, "/#faq"],
+  [/^\/(about|team|blank)(-|\/|$)/, "/team"],
   [/^\/(blog|post)/, "/journal"],
 ];
 

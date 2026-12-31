@@ -5,13 +5,13 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { BookingButton } from "@/components/booking/booking-button";
 import { SectionLink } from "@/components/section-link";
-import { crisis, nav, site } from "@/lib/site";
+import { callToAction, crisis, nav, site } from "@/lib/site";
 
 type FooterLink = { label: string; href: string } | { label: string; book: true };
 
 const explore: FooterLink[] = [...nav, { label: "Journal", href: "/journal" }];
 const practice: FooterLink[] = [
-  { label: "Book a consultation", book: true },
+  { label: callToAction, book: true },
   { label: "Meet the whole team", href: "/team" },
   { label: "Billing questions", href: `mailto:${site.email.billing}` },
   { label: "Get directions", href: site.address.mapUrl },
@@ -19,9 +19,9 @@ const practice: FooterLink[] = [
 
 export function SiteFooter() {
   return (
-    <footer className="relative pt-16 pb-10">
+    <footer className="relative pt-12 pb-28 sm:pb-10">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.3fr_0.7fr_0.8fr_1.4fr]">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[17rem_auto_auto_20rem] lg:justify-between lg:gap-x-8">
           <div className="col-span-2 lg:col-span-1">
             <Logo />
             <p className="mt-5 max-w-xs leading-relaxed text-ink-soft">
@@ -72,7 +72,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-border pt-8 text-sm text-ink-soft md:flex-row md:items-center md:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-border pt-8 text-sm text-ink-soft md:flex-row md:items-center md:justify-between">
           <p>
             © {process.env.BUILD_YEAR} {site.legalName}. All rights reserved.
           </p>

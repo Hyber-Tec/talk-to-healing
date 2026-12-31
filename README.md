@@ -11,7 +11,7 @@ Live site: https://talktohealcounseling.com (GitHub Pages, with the domain regis
 - Tailwind CSS 4 with shadcn/ui components and icons from react-icons
 - Motion for animation and Lenis for smooth scrolling
 - 21st.dev community components, adapted to the brand (each file credits its source):
-  Timeline, Text Reveal, Text Effect, Blur Fade, Infinite Slider, Progressive Blur, and Container Scroll Animation (parked, see below)
+  Text Reveal, Infinite Slider, Progressive Blur, and Container Scroll Animation (parked, see below)
 
 ## Develop
 
@@ -31,7 +31,7 @@ What the practice edits itself lives in `src/content/`: `site.json` (contact det
 Once the editor is connected, change those facts there, not in the files: each deploy overwrites them with what is published.
 Journal articles are pulled into `src/content/articles.json`, which git ignores because there can be hundreds.
 Everything else, such as services, headlines, and crisis lines, is in `src/lib/site.ts` and the components.
-Team portraits are in `public/photos/` (4:5, named after each person's slug) and insurer logos in `public/insurance/`.
+Team portraits are in `public/photos/` (4:5, named after each person's slug, with a small copy for cards and a close-up of the face, all made by the content pull) and insurer logos in `public/insurance/`.
 Languages and insurer logos the editor offers are listed in `src/content/options.ts`.
 
 ## Editing
@@ -111,5 +111,6 @@ Every push to `main` deploys the site through `.github/workflows/deploy-pages.ym
 
 ## Accessibility and motion
 
-All animation respects the visitor's reduced-motion setting: the scroll-revealed statement appears whole, the hero holds still, and the insurance marquee becomes a still list.
+Nothing fades in on load or on scroll, apart from the home page statement whose words darken as you scroll: text and pictures are there as soon as the page is, even without scripts.
+The motion that remains respects the visitor's reduced-motion setting: the hero holds still, and the insurance marquee becomes a still list.
 Colors are the logo's own ink and sand, checked for WCAG AA contrast on the cream background.

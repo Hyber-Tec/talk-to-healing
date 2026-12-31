@@ -1,11 +1,10 @@
 import { Fragment } from "react";
 import { PiChatsCircle } from "react-icons/pi";
 
-import { BlurFade } from "@/components/motion/blur-fade";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { BookingButton } from "@/components/booking/booking-button";
-import { faqs, site } from "@/lib/site";
+import { callToAction, faqs, site } from "@/lib/site";
 
 /** Turns email addresses and phone numbers inside plain-text answers into links. */
 function linkify(text: string) {
@@ -29,7 +28,11 @@ function linkify(text: string) {
 
 export function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="relative bg-linen/70 py-24 sm:py-32">
+    <section
+      id="faq"
+      aria-labelledby="faq-title"
+      className="relative section-blend py-12 [--tint:var(--color-linen)] sm:py-16 lg:py-18"
+    >
       <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <SectionHeading
@@ -42,8 +45,8 @@ export function Faq() {
             }
             description="Starting therapy brings up a lot of questions. Here are the ones we hear most."
           />
-          <BlurFade inView offset={10} blur="4px" duration={0.7} delay={0.2}>
-            <div className="mt-8 rounded-[1.75rem] bg-white/70 p-6">
+          <div>
+            <div className="mt-6 rounded-[1.75rem] card-raised p-6">
               <PiChatsCircle className="size-8 text-sand-deep" aria-hidden />
               <p className="mt-4 font-serif text-xl text-ink">Still wondering about something?</p>
               <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">
@@ -56,30 +59,30 @@ export function Faq() {
                 </a>
                 .
               </p>
-              <BookingButton className="mt-5 h-11 rounded-full px-5">Book a free consultation</BookingButton>
+              <BookingButton className="mt-5 h-11 rounded-full px-5">{callToAction}</BookingButton>
             </div>
-          </BlurFade>
+          </div>
         </div>
 
-        <BlurFade inView offset={14} blur="4px" duration={0.7} delay={0.1}>
+        <div>
           <Accordion
             // "multiple": opening one answer never collapses another above it, which made the page jump.
             type="multiple"
             defaultValue={["faq-0"]}
-            className="rounded-[1.75rem] bg-cream/70 px-6 sm:px-8"
+            className="rounded-[1.75rem] card-raised px-6 sm:px-8"
           >
             {faqs.map((faq, index) => (
-              <AccordionItem key={faq.question} value={`faq-${index}`} className="border-border/80">
-                <AccordionTrigger className="py-6 font-serif text-[1.2rem] leading-snug font-normal text-ink hover:no-underline **:data-[slot=accordion-trigger-icon]:mt-1 **:data-[slot=accordion-trigger-icon]:size-5 **:data-[slot=accordion-trigger-icon]:text-sand-deep sm:text-[1.3rem]">
+              <AccordionItem key={faq.question} value={`faq-${index}`} className="border-border">
+                <AccordionTrigger className="py-4.5 font-serif text-[1.2rem] leading-snug font-normal text-ink hover:no-underline **:data-[slot=accordion-trigger-icon]:mt-1 **:data-[slot=accordion-trigger-icon]:size-5 **:data-[slot=accordion-trigger-icon]:text-sand-deep sm:text-[1.3rem]">
                   {faq.question}
                 </AccordionTrigger>
-                <AccordionContent className="pr-8 pb-6 text-base leading-relaxed text-ink-soft">
+                <AccordionContent className="pr-8 pb-5 text-base leading-relaxed text-ink-soft">
                   {linkify(faq.answer)}
                 </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
-        </BlurFade>
+        </div>
       </div>
     </section>
   );

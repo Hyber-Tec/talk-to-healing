@@ -9,17 +9,32 @@ import { asset } from "@/lib/asset";
 import { site } from "@/lib/site";
 
 /** How to book while no online intake service is connected: a call, or an email. */
-export function CallDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+export function CallDialog({
+  open,
+  onOpenChange,
+  onClosed,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  /** Runs once it has closed, to give the keyboard its place on the page back. */
+  onClosed: () => void;
+}) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="gap-0 rounded-[2rem] bg-cream p-7 sm:max-w-md sm:p-9">
+      <DialogContent
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          onClosed();
+        }}
+        className="gap-0 rounded-[2rem] bg-cream p-7 sm:max-w-md sm:p-9"
+      >
         <Image src={asset("/brand/logo-mark.svg")} alt="" width={48} height={44} unoptimized className="h-11 w-auto" />
         <DialogTitle className="mt-5 pr-6 font-serif text-[1.7rem] leading-tight font-normal text-ink">
-          Book your free consultation
+          Start with a free call
         </DialogTitle>
         <DialogDescription className="mt-3 text-base leading-relaxed text-ink-soft">
-          Call us to set up a free 15-minute phone call. We will suggest the therapist who fits you best. No cost, no
-          commitment.
+          Call or email us to set up a free 15-minute phone call. We will suggest the therapist who fits you best. No
+          cost, no commitment.
         </DialogDescription>
         <div className="mt-7 flex flex-col gap-3">
           <Button asChild size="lg" className="h-13 rounded-full text-base">
