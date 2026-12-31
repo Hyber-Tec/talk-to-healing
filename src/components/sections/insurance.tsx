@@ -9,7 +9,8 @@ export function Insurance() {
   return (
     <section id="insurance" aria-labelledby="insurance-title" className="relative py-12 sm:py-16 lg:py-18">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
+        {/* On phones the plans come right after the heading, and the notice after them. */}
+        <div className="grid gap-x-16 gap-y-6 sm:gap-y-8 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <SectionHeading
               id="insurance-title"
@@ -39,25 +40,14 @@ export function Insurance() {
               </div>
             </div>
           </div>
-          <div>
-            <p className="flex gap-3 rounded-2xl bg-linen/80 p-5 text-sm leading-relaxed text-ink-soft">
-              <PiReceipt className="mt-0.5 size-5 shrink-0 text-sand-deep" aria-hidden />
-              <span>
-                <span className="font-semibold text-ink">Good Faith Estimate. </span>
-                {policies.goodFaithEstimate}
-              </span>
-            </p>
-          </div>
-        </div>
 
-        <div>
-          <div className="mt-8 rounded-[1.75rem] card-raised p-3 sm:p-4">
-            {/* Tiles grow to fill their row, so the edges stay even however many plans there are. */}
-            <ul className="flex flex-wrap gap-2">
+          <div className="rounded-[1.75rem] card-raised p-3 sm:p-4 lg:col-span-2">
+            {/* Every tile is the same size, and a shorter last row sits in the middle. */}
+            <ul className="flex flex-wrap justify-center gap-2">
               {planTiles.map(({ brand, names }) => (
                 <li
                   key={names[0]}
-                  className="group flex grow basis-[8.5rem] flex-col items-center justify-between gap-2 rounded-2xl border border-border bg-white px-3 pt-4 pb-3 text-center"
+                  className="group flex w-[calc(50%-0.25rem)] flex-col items-center justify-between gap-2 rounded-2xl border border-border bg-white px-3 pt-4 pb-3 text-center sm:w-[calc(25%-0.375rem)] lg:w-[calc(100%/7-0.4286rem)]"
                 >
                   <span className="flex h-10 items-center">
                     {brand ? (
@@ -74,6 +64,15 @@ export function Insurance() {
               Plans change. Please confirm your coverage with us before your first session.
             </p>
           </div>
+
+          {/* Level with the heading on large screens. */}
+          <p className="flex gap-3 self-start rounded-2xl bg-linen p-5 text-sm leading-relaxed text-ink-soft lg:col-start-2 lg:row-start-1 lg:mt-9">
+            <PiReceipt className="mt-0.5 size-5 shrink-0 text-sand-deep" aria-hidden />
+            <span>
+              <span className="font-semibold text-ink">Good Faith Estimate. </span>
+              {policies.goodFaithEstimate}
+            </span>
+          </p>
         </div>
       </div>
     </section>
