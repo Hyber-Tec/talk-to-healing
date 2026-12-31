@@ -31,7 +31,7 @@ What the practice edits itself lives in `src/content/`: `site.json` (contact det
 Once the editor is connected, change those facts there, not in the files: each deploy overwrites them with what is published.
 Journal articles are pulled into `src/content/articles.json`, which git ignores because there can be hundreds.
 Everything else, such as services, headlines, and crisis lines, is in `src/lib/site.ts` and the components.
-Team portraits are in `public/photos/` (4:5, named after each person's slug, with a small copy for cards and a close-up of the face, all made by the content pull) and insurer logos in `public/insurance/`.
+Team portraits are in `public/photos/` (4:5, named after each person's slug, with a small copy for cards, a large one for dense screens, and a close-up of the face, all made by the content pull; add photos at least 1,200 px wide) and insurer logos in `public/insurance/`.
 Languages and insurer logos the editor offers are listed in `src/content/options.ts`.
 
 ## Editing
