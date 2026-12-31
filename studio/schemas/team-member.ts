@@ -39,7 +39,8 @@ export const teamMember = defineType({
       title: "Photo",
       type: "image",
       group: "basics",
-      description: "A tall photo works best. Use the crop button to choose what stays in view.",
+      description:
+        "A tall photo works best. Use the crop button to choose what stays in view, and put the circle on the face: small round pictures are cut from it.",
       options: { hotspot: true, accept: "image/*" },
       validation: (rule) => rule.required().assetRequired(),
     }),

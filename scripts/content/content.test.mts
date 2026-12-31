@@ -10,7 +10,15 @@ import siteJson from "../../src/content/site.json" with { type: "json" };
 import profilesJson from "../../src/content/profiles.json" with { type: "json" };
 import { profilesSchema, siteContentSchema } from "../../src/content/schema.ts";
 import { pull } from "./pull.mts";
-import { ContentError, contentQuery, slugify, toContent, toDocuments, type QueryResult } from "./sanity.mts";
+import {
+  ContentError,
+  contentQuery,
+  faceSquare,
+  slugify,
+  toContent,
+  toDocuments,
+  type QueryResult,
+} from "./sanity.mts";
 
 const site = siteContentSchema.parse(siteJson);
 const profiles = profilesSchema.parse(profilesJson);
@@ -156,6 +164,15 @@ test("an article without text, or a picture nobody described, is refused by titl
   assert.match(message, /"A older article" > cover > alt/);
 });
 
+test("a small round picture is cut around the face, and never outside the photo", () => {
+  const asset = { _ref: `image-${"c".repeat(40)}-900x1200-jpg` };
+  const near = faceSquare({ asset, hotspot: { x: 0.5, y: 0.5, width: 0.3, height: 0.225 } });
+  assert.deepEqual(near, { left: 214, top: 345, side: 473 });
+  const corner = faceSquare({ asset, hotspot: { x: 0.95, y: 0.02, width: 0.3, height: 0.2 } });
+  assert.deepEqual([corner.left + corner.side, corner.top], [900, 0]);
+  assert.ok(faceSquare({ asset, hotspot: { x: 0.5, y: 0.5, width: 1, height: 1 } }).side <= 900);
+});
+
 test("two people cannot share a web address, and a missing page is reported", async () => {
   const documents = dataset();
   documents.push({ ...member(documents, "jasmin-mata"), _id: "twin" });
@@ -187,11 +204,14 @@ test("pulling writes content and photos, removes departed people's photos, and c
   photosWork = true;
   documents = documents.filter((doc) => doc._id !== "team-jasmin-mata");
   await pull({ source, root, fetcher });
-  const photos = await readdir(path.join(root, "public/photos"));
+  const photos = (await readdir(path.join(root, "public/photos"))).filter((name) => name.endsWith(".jpg"));
   assert.equal(photos.length, site.team.length - 1);
+  assert.deepEqual((await readdir(path.join(root, "public/photos/faces"))).sort(), photos.sort());
   assert.ok(!photos.includes("departed.jpg") && !photos.includes("jasmin-mata.jpg"));
   const written = JSON.parse(await readFile(path.join(root, "src/content/site.json"), "utf8"));
   assert.equal(written.team.length, site.team.length - 1);
   assert.equal(requested[0].searchParams.get("perspective"), "published");
-  assert.match(String(requested.at(-1)), /^https:\/\/cdn\.sanity\.io\/images\/test1234\/production\/.*w=800&h=1000/);
+  const pictures = requested.filter(({ hostname }) => hostname === "cdn.sanity.io").map(String);
+  assert.ok(pictures.some((url) => /\/images\/test1234\/production\/.*w=800&h=1000/.test(url)));
+  assert.ok(pictures.some((url) => /rect=.*w=192&h=192/.test(url)));
 });

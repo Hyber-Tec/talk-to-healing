@@ -152,6 +152,25 @@ function toImage(source: Source, image: RawImage | undefined): Partial<ArticleIm
   });
 }
 
+/**
+ * The square to cut for someone's small round picture: their face, from the focus point set in the editor,
+ * with room for hair and shoulders. Without one, where a face usually is in a portrait.
+ */
+export function faceSquare({ asset, hotspot }: Photo) {
+  const [width, height] = asset!._ref
+    .match(/-(\d+)x(\d+)-\w+$/)!
+    .slice(1)
+    .map(Number);
+  const { x, y, width: w, height: h } = hotspot ?? { x: 0.5, y: 0.4, width: 0.34, height: 0.25 };
+  const side = Math.round(Math.min(width, height, Math.max(w * width, h * height) * 1.75));
+  const within = (start: number, room: number) => Math.round(Math.min(Math.max(start, 0), room));
+  return {
+    left: within(x * width - side / 2, width - side),
+    top: within(y * height - side * 0.54, height - side),
+    side,
+  };
+}
+
 const blockText = (block: RawBlock) => (block.children ?? []).map((child) => child.text ?? "").join("");
 
 function toArticle(source: Source, raw: RawArticle) {

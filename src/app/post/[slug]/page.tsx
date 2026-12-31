@@ -12,7 +12,7 @@ import { ContactCta } from "@/components/sections/contact-cta";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { SiteHeader } from "@/components/sections/site-header";
 import { articleHref, articles, findArticle, formatDate, imageAt, tones } from "@/lib/articles";
-import { photoOf } from "@/lib/asset";
+import { faceOf } from "@/lib/asset";
 import { findMember, site } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -82,11 +82,11 @@ export default async function ArticlePage({ params }: PageProps<"/post/[slug]">)
               <div className="mt-8 flex items-center gap-4 border-b border-border/70 pb-8">
                 {author?.member && (
                   <Image
-                    src={photoOf(author.member.slug)}
+                    src={faceOf(author.member.slug)}
                     alt=""
                     width={48}
                     height={48}
-                    className="size-12 shrink-0 rounded-full object-cover object-[50%_20%] ring-4 ring-white"
+                    className="size-12 shrink-0 rounded-full object-cover ring-4 ring-white"
                   />
                 )}
                 <div className="text-sm leading-relaxed text-ink-soft">

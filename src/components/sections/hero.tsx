@@ -9,7 +9,7 @@ import { TextEffect } from "@/components/motion/text-effect";
 import { BookingButton } from "@/components/booking/booking-button";
 import { Button } from "@/components/ui/button";
 import { clinicians, languages } from "@/lib/site";
-import { asset, photoOf } from "@/lib/asset";
+import { asset, faceOf } from "@/lib/asset";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -186,18 +186,18 @@ export function Hero() {
               transition={{ duration: 0.9, delay: 0.9, ease }}
             >
               <div className="animate-float rounded-3xl border border-white/80 bg-white/95 p-4 shadow-[0_18px_40px_-18px_rgba(29,55,60,0.35)] backdrop-blur-md [animation-delay:-3.5s]">
-                <div className="flex -space-x-2.5">
+                <div className="flex -space-x-3">
                   {stack.map((slug) => (
                     <Image
                       key={slug}
-                      src={photoOf(slug)}
+                      src={faceOf(slug)}
                       alt=""
-                      width={40}
-                      height={40}
-                      className="size-10 shrink-0 rounded-full object-cover object-top ring-2 ring-white"
+                      width={48}
+                      height={48}
+                      className="size-12 shrink-0 rounded-full object-cover ring-2 ring-white"
                     />
                   ))}
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-semibold text-cream ring-2 ring-white">
+                  <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink text-[0.8rem] font-semibold text-cream ring-2 ring-white">
                     +{clinicians.length - stack.length}
                   </span>
                 </div>
