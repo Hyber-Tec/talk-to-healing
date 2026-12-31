@@ -29,6 +29,13 @@
   --animate-drift-2: drift-2 32s ease-in-out infinite;
   --animate-drift-3: drift-3 38s ease-in-out infinite;
   --animate-float: float 7s ease-in-out infinite;
+  --animate-tide: tide 14s linear infinite;
+  --animate-tide-slow: tide 23s linear infinite;
+  --animate-ride: ride 14s infinite;
+  --animate-shimmer: shimmer 5s ease-in-out infinite;
+  --animate-draw: draw 4.5s cubic-bezier(0.45, 0.05, 0.4, 1) both;
+  --animate-bloom: bloom 1.6s ease-out both;
+  --animate-settle: settle 2.5s ease-in-out 5.5s both;
 
   @keyframes drift-1 {
     0%,
@@ -57,6 +64,70 @@
       transform: translate3d(4%, -8%, 0) scale(1.1);
     }
   }
+  /* One wavelength (src/components/sea/waves.ts), so the loop has no seam. */
+  @keyframes tide {
+    to {
+      transform: translateX(-160px);
+    }
+  }
+  /*
+   * Up and over one wave, tilting with its slope. The curves are the exact halves of the waves' own arcs,
+   * so with the timing from `ride` (src/components/sea/waves.ts) a boat never leaves the water.
+   */
+  @keyframes ride {
+    0%,
+    100% {
+      transform: rotate(-3deg);
+      animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1);
+    }
+    25% {
+      transform: translateY(calc(var(--ride) * -1)) rotate(0deg);
+      animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333);
+    }
+    50% {
+      transform: rotate(3deg);
+      animation-timing-function: cubic-bezier(0.333, 0.667, 0.667, 1);
+    }
+    75% {
+      transform: translateY(var(--ride)) rotate(0deg);
+      animation-timing-function: cubic-bezier(0.333, 0, 0.667, 0.333);
+    }
+  }
+  /* A boat's crossing: --waves whole wavelengths, one per tide, so it stays in step with the water. */
+  @keyframes voyage {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(var(--waves) * 160px));
+    }
+  }
+  /* A line drawing itself; the path needs pathLength={1} and a dash of 1. */
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  /* Clear while something is drawn, then back to its own opacity so words over it stay easy to read. */
+  @keyframes settle {
+    from {
+      opacity: 0.36;
+    }
+  }
+  @keyframes bloom {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes shimmer {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
   @keyframes float {
     0%,
     100% {
@@ -69,6 +140,8 @@
 }
 
 @theme inline {
+  /* Inline, so --waves is read from the boat itself and not from the page. */
+  --animate-voyage: voyage calc(var(--waves) * 14s) linear -14s infinite;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-figtree);

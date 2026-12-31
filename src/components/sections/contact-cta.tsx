@@ -1,11 +1,10 @@
-import Image from "next/image";
 import type { IconType } from "react-icons";
 import { PiArrowRight, PiEnvelopeSimple, PiMapPin, PiPhone } from "react-icons/pi";
 
 import { BookingButton } from "@/components/booking/booking-button";
+import { DuskSky, DuskWater } from "@/components/sea/dusk";
 import { Button } from "@/components/ui/button";
 import { callToAction, site } from "@/lib/site";
-import { asset } from "@/lib/asset";
 
 const details: { icon: IconType; label: string; lines: { text: string; href?: string }[] }[] = [
   {
@@ -40,62 +39,49 @@ export function ContactCta() {
       aria-labelledby="contact-title"
       className="relative mx-auto max-w-6xl px-5 pb-3 sm:px-8 sm:pb-5"
     >
-      <div className="relative isolate overflow-hidden rounded-[2rem] bg-ink px-6 py-10 text-cream sm:px-10 sm:py-14 lg:px-14">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute -top-40 -left-40 size-[36rem] animate-drift-1 rounded-full bg-[radial-gradient(closest-side,rgba(219,188,144,0.22),transparent)]" />
-          <div className="absolute -right-40 -bottom-56 size-[40rem] animate-drift-2 rounded-full bg-[radial-gradient(closest-side,rgba(126,152,134,0.3),transparent)]" />
-          <Image
-            src={asset("/brand/logo-mark-light.svg")}
-            alt=""
-            width={520}
-            height={482}
-            unoptimized
-            className="absolute -right-24 -bottom-24 w-[30rem] opacity-[0.05] sm:w-[34rem]"
-          />
+      <div className="overflow-hidden rounded-[2rem] bg-ink text-cream">
+        <div className="relative isolate px-5 pt-10 pb-44 sm:px-10 sm:pt-14 sm:pb-36 lg:px-14">
+          <DuskSky />
+          <h2
+            id="contact-title"
+            className="max-w-3xl font-serif text-[2.3rem] leading-[1.08] tracking-[-0.02em] text-balance sm:text-5xl lg:text-6xl"
+          >
+            Your safe healing place is <span className="text-sand italic">one conversation away.</span>
+          </h2>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-cream/75">
+            Start with a free 15-minute call. We will listen, answer your questions, suggest a therapist who fits, and
+            help you take the next step at your own pace.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <BookingButton
+              size="lg"
+              className="group h-13 rounded-full bg-sand px-7 text-base text-ink-deep hover:bg-sand/90"
+            >
+              {callToAction}
+              <PiArrowRight
+                className="size-4.5 transition-transform duration-300 group-hover:translate-x-0.5"
+                aria-hidden
+              />
+            </BookingButton>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="h-13 rounded-full border-white/25 bg-transparent px-7 text-base text-cream hover:bg-white/10 hover:text-cream"
+            >
+              <a href={site.phone.href}>
+                <PiPhone aria-hidden /> {site.phone.display}
+              </a>
+            </Button>
+          </div>
         </div>
 
-        <div>
-          <div>
-            <h2
-              id="contact-title"
-              className="max-w-3xl font-serif text-[2.3rem] leading-[1.08] tracking-[-0.02em] text-balance sm:text-5xl lg:text-6xl"
-            >
-              Your safe healing place is <span className="text-sand italic">one conversation away.</span>
-            </h2>
-          </div>
-          <div>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-cream/75">
-              Start with a free 15-minute call. We will listen, answer your questions, suggest a therapist who fits, and
-              help you take the next step at your own pace.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <BookingButton
-                size="lg"
-                className="group h-13 rounded-full bg-sand px-7 text-base text-ink-deep hover:bg-sand/90"
-              >
-                {callToAction}
-                <PiArrowRight
-                  className="size-4.5 transition-transform duration-300 group-hover:translate-x-0.5"
-                  aria-hidden
-                />
-              </BookingButton>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="h-13 rounded-full border-white/25 bg-transparent px-7 text-base text-cream hover:bg-white/10 hover:text-cream"
-              >
-                <a href={site.phone.href}>
-                  <PiPhone aria-hidden /> {site.phone.display}
-                </a>
-              </Button>
-            </div>
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 gap-8 border-t border-white/12 pt-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="relative isolate px-5 pt-24 pb-10 sm:px-10 sm:pb-14 lg:px-14">
+          <DuskWater />
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {details.map(({ icon: Icon, label, lines }) => (
               <div key={label}>
-                <div className="flex gap-4">
+                <div className="flex gap-3 sm:gap-4">
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white/8 text-sand">
                     <Icon className="size-5" aria-hidden />
                   </span>
