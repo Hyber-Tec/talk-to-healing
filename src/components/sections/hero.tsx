@@ -19,7 +19,8 @@ const proof = [
   { icon: PiTranslate, label: `${languages.length} languages spoken` },
 ];
 
-const stack = ["sarah-pak", "calvin-go", "jasmin-mata", "ayswarya-thampi"];
+/** The first therapists in the order the practice keeps its team, so no one who has left is ever shown. */
+const stack = clinicians.slice(0, 4).map((member) => member.slug);
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
