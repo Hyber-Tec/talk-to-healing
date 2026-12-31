@@ -177,13 +177,18 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
 
               {/* Labeled icon rows after ShadcnStore's "Team Profile Grid" (https://21st.dev/@shadcnstore/components/team-1, MIT). */}
               <aside className="lg:sticky lg:top-28 lg:self-start">
-                <div className="rounded-[1.75rem] border border-border/80 bg-card/80 p-6 sm:p-7">
+                {/* Two columns on tablets, where the card is wide; one beside the bio and on phones. */}
+                <div className="rounded-[1.75rem] border border-border/80 bg-card/80 p-6 sm:p-7 sm:max-lg:grid sm:max-lg:grid-cols-2 sm:max-lg:gap-x-10 sm:max-lg:gap-y-9">
                   {details.map((group, index) => {
                     const Icon = group.icon;
                     return (
                       <div
                         key={group.title}
-                        className={cn("flex items-start gap-3.5", index > 0 && "mt-6 border-t border-border/70 pt-6")}
+                        className={cn(
+                          "flex items-start gap-3.5",
+                          index > 0 &&
+                            "mt-6 border-t border-border/70 pt-6 sm:max-lg:mt-0 sm:max-lg:border-t-0 sm:max-lg:pt-0",
+                        )}
                       >
                         <Icon className="size-9 shrink-0 rounded-full bg-linen p-2 text-ink/70" aria-hidden />
                         <div className="min-w-0 flex-1">
@@ -193,7 +198,11 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
                           {group.chips ? (
                             <ul className="mt-3 flex flex-wrap gap-1.5">
                               {group.items.map((item) => (
-                                <li key={item} className="rounded-full bg-linen px-3 py-1 text-[0.85rem] text-ink/80">
+                                <li
+                                  key={item}
+                                  // Rows fill the width, so the right edge is even whatever the labels are.
+                                  className="grow rounded-full bg-linen px-3 py-1 text-center text-[0.85rem] text-ink/80"
+                                >
                                   {item}
                                 </li>
                               ))}
