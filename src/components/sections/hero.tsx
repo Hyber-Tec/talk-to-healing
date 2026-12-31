@@ -170,7 +170,7 @@ export function Hero() {
                   <p className="text-sm leading-tight font-semibold text-ink">Free 15-min call</p>
                 </div>
                 <p className="mt-2 text-[0.82rem] leading-snug text-ink-soft">
-                  Choose any therapist. We will call you.
+                  We call you and suggest the right therapist.
                 </p>
               </div>
             </motion.div>

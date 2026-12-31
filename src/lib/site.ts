@@ -111,8 +111,8 @@ export const steps = [
   },
   {
     title: "Find your fit",
-    body: "We match you with the therapist whose experience, style, and background fit what you need. The right relationship matters most.",
-    note: "Choose any therapist, or let us suggest one.",
+    body: "We suggest the therapist whose experience, style, and background fit what you need. The right relationship matters most.",
+    note: "You tell us what you need, and we suggest who fits.",
   },
   {
     title: "Begin at your pace",

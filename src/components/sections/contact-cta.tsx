@@ -62,8 +62,8 @@ export function ContactCta() {
           </BlurFade>
           <BlurFade inView offset={12} blur="4px" duration={0.8} delay={0.1}>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-cream/75">
-              Book a free 15-minute call with any of our therapists. We will listen, answer your questions, and help you
-              take the next step at your own pace.
+              Book a free 15-minute call. We will listen, answer your questions, suggest a therapist who fits, and help
+              you take the next step at your own pace.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <BookingButton

@@ -33,7 +33,7 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
       {takesOnlineRequests ? (
         <BookingDialog key={session} open={open} onOpenChange={setOpen} initialTherapist={therapist} />
       ) : (
-        <CallDialog open={open} onOpenChange={setOpen} therapist={therapist} />
+        <CallDialog open={open} onOpenChange={setOpen} />
       )}
     </BookingContext.Provider>
   );

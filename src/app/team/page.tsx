@@ -37,7 +37,7 @@ export default function TeamPage() {
                   The people who will <span className="text-sand-bright italic">listen</span>
                 </>
               }
-              description={`${clinicians.length} therapists who speak ${languages.length} languages between them, supported by a small, caring office team. Choose someone whose story resonates, or let us help you find the right fit.`}
+              description={`${clinicians.length} therapists who speak ${languages.length} languages between them, supported by a small, caring office team. Get to know them here, and we will suggest who fits you best.`}
             />
             <TherapistGrid eagerCount={4} />
           </div>

@@ -132,7 +132,7 @@ export function TherapistGrid({ eagerCount = 0 }: { eagerCount?: number }) {
               <span className="flex size-11 items-center justify-center rounded-full bg-white/10 text-sand transition-transform duration-500 group-hover:rotate-45">
                 <PiArrowUpRight className="size-5" aria-hidden />
               </span>
-              <span className="mt-auto pt-10 font-serif text-2xl leading-tight">Not sure who to choose?</span>
+              <span className="mt-auto pt-10 font-serif text-2xl leading-tight">We will help you find your fit</span>
               <span className="mt-3 text-[0.95rem] leading-relaxed text-cream/75">
                 Tell us a little about yourself on a free call, and we will suggest the therapist who fits you best.
               </span>
