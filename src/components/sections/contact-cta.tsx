@@ -89,7 +89,7 @@ export function ContactCta() {
             </div>
           </BlurFade>
 
-          <div className="mt-20 grid gap-8 border-t border-white/12 pt-10 sm:grid-cols-3">
+          <div className="mt-20 grid grid-cols-1 gap-8 border-t border-white/12 pt-10 sm:grid-cols-2 lg:grid-cols-3">
             {details.map(({ icon: Icon, label, lines }, index) => (
               <BlurFade key={label} inView offset={10} blur="4px" duration={0.6} delay={0.06 * index}>
                 <div className="flex gap-4">
@@ -107,7 +107,7 @@ export function ContactCta() {
                           rel={line.href.startsWith("http") ? "noopener noreferrer" : undefined}
                           className="mt-1.5 block break-words whitespace-pre-line text-cream/90 transition-colors hover:text-sand"
                         >
-                          {line.text}
+                          <Breakable text={line.text} />
                         </a>
                       ) : (
                         <p key={line.text} className="mt-1.5 text-cream/60">
@@ -123,5 +123,18 @@ export function ContactCta() {
         </div>
       </div>
     </section>
+  );
+}
+
+/** Lets an email address wrap after its @ when space is tight, never in the middle of a word. */
+function Breakable({ text }: { text: string }) {
+  const at = text.indexOf("@") + 1;
+  if (at === 0) return text;
+  return (
+    <>
+      {text.slice(0, at)}
+      <wbr />
+      {text.slice(at)}
+    </>
   );
 }

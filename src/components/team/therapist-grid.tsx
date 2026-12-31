@@ -65,7 +65,8 @@ export function TherapistGrid({ eagerCount = 0 }: { eagerCount?: number }) {
         {language === ALL ? "" : ` who speak ${language}`}.
       </p>
 
-      <motion.ul layout className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4">
+      {/* Each card spans two shared rows, the text and the languages, so languages line up however long the text is. */}
+      <motion.ul layout className="mt-10 -mb-8 grid grid-cols-2 gap-x-4 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4">
         <AnimatePresence mode="popLayout" initial={false}>
           {shown.map((member, index) => (
             <motion.li
@@ -75,47 +76,50 @@ export function TherapistGrid({ eagerCount = 0 }: { eagerCount?: number }) {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.45, ease }}
+              className="row-span-2 grid grid-rows-subgrid pb-8"
             >
-              <Link href={`/team/${member.slug}`} className="group block rounded-[1.5rem]">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-cream">
-                  <Image
-                    src={photoOf(member.slug)}
-                    alt={`${member.name}${member.credentials ? `, ${member.credentials}` : ""}`}
-                    fill
-                    loading={index < eagerCount ? "eager" : "lazy"}
-                    sizes="(min-width: 1024px) 270px, (min-width: 768px) 30vw, 46vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink-deep/45 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                  <span className="absolute right-3 bottom-3 flex h-10 translate-y-2 items-center gap-1.5 rounded-full bg-cream px-4 text-sm font-medium text-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                    Profile <PiArrowRight className="size-4" aria-hidden />
-                  </span>
+              <Link href={`/team/${member.slug}`} className="group row-span-2 grid grid-rows-subgrid rounded-[1.5rem]">
+                <div>
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-cream">
+                    <Image
+                      src={photoOf(member.slug)}
+                      alt={`${member.name}${member.credentials ? `, ${member.credentials}` : ""}`}
+                      fill
+                      loading={index < eagerCount ? "eager" : "lazy"}
+                      sizes="(min-width: 1024px) 270px, (min-width: 768px) 30vw, 46vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ink-deep/45 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                    <span className="absolute right-3 bottom-3 flex h-10 translate-y-2 items-center gap-1.5 rounded-full bg-cream px-4 text-sm font-medium text-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                      Profile <PiArrowRight className="size-4" aria-hidden />
+                    </span>
+                  </div>
+                  <div className="mt-4 px-1">
+                    <h3 className="font-serif text-[1.2rem] leading-snug text-ink">
+                      {member.name}
+                      {member.credentials && <span className="text-ink-soft">, {member.credentials}</span>}
+                    </h3>
+                    <p className="mt-0.5 text-[0.82rem] font-medium text-sand-deep">{member.role}</p>
+                    {member.focus && <p className="mt-2 text-[0.9rem] leading-snug text-ink-soft">{member.focus}</p>}
+                  </div>
                 </div>
-                <div className="mt-4 px-1">
-                  <h3 className="font-serif text-[1.2rem] leading-snug text-ink">
-                    {member.name}
-                    {member.credentials && <span className="text-ink-soft">, {member.credentials}</span>}
-                  </h3>
-                  <p className="mt-0.5 text-[0.82rem] font-medium text-sand-deep">{member.role}</p>
-                  {member.focus && <p className="mt-2 text-[0.9rem] leading-snug text-ink-soft">{member.focus}</p>}
-                  <p className="mt-3 flex flex-wrap gap-1.5">
-                    {member.languages.map((spoken) => (
-                      <span
-                        key={spoken}
-                        className={cn(
-                          "rounded-full px-2.5 py-0.5 text-[0.72rem] font-medium",
-                          spoken === language ? "bg-sand text-ink-deep" : "bg-white/80 text-ink/70",
-                        )}
-                      >
-                        {spoken}
-                      </span>
-                    ))}
-                  </p>
-                </div>
+                <p className="flex flex-wrap content-start gap-1.5 px-1 pt-3">
+                  {member.languages.map((spoken) => (
+                    <span
+                      key={spoken}
+                      className={cn(
+                        "rounded-full px-2.5 py-0.5 text-[0.72rem] font-medium",
+                        spoken === language ? "bg-sand text-ink-deep" : "bg-white/80 text-ink/70",
+                      )}
+                    >
+                      {spoken}
+                    </span>
+                  ))}
+                </p>
               </Link>
             </motion.li>
           ))}
-          <motion.li key="match" layout transition={{ duration: 0.45, ease }}>
+          <motion.li key="match" layout transition={{ duration: 0.45, ease }} className="row-span-2 pb-8">
             <button
               type="button"
               onClick={() => openBooking()}
@@ -132,7 +136,9 @@ export function TherapistGrid({ eagerCount = 0 }: { eagerCount?: number }) {
               <span className="flex size-11 items-center justify-center rounded-full bg-white/10 text-sand transition-transform duration-500 group-hover:rotate-45">
                 <PiArrowUpRight className="size-5" aria-hidden />
               </span>
-              <span className="mt-auto pt-10 font-serif text-2xl leading-tight">We will help you find your fit</span>
+              <span className="mt-auto pt-10 font-serif text-2xl leading-tight text-balance">
+                We will help you find your fit
+              </span>
               <span className="mt-3 text-[0.95rem] leading-relaxed text-cream/75">
                 Tell us a little about yourself on a free call, and we will suggest the therapist who fits you best.
               </span>
