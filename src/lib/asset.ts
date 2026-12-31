@@ -11,3 +11,8 @@ export function asset(path: `/${string}`) {
 export function photoOf(slug: string) {
   return asset(`/photos/${slug}.jpg`);
 }
+
+/** A close-up of their face, for small round pictures. */
+export function faceOf(slug: string) {
+  return asset(`/photos/faces/${slug}.jpg`);
+}

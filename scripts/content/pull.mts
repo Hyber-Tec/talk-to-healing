@@ -1,12 +1,12 @@
 /** Brings the practice's published edits into src/content/ and public/photos/, ready for a build. */
-import { readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 import { createImageUrlBuilder } from "@sanity/image-url";
 
 import { source as configured } from "../../src/content/source.ts";
-import { ContentError, contentQuery, toContent } from "./sanity.mts";
+import { ContentError, contentQuery, faceSquare, toContent } from "./sanity.mts";
 
 const repository = path.resolve(import.meta.dirname, "../..");
 
@@ -27,23 +27,40 @@ export async function pull({ source = configured, root = repository, fetcher = f
   const { site, profiles, articles, photos } = toContent(result, { projectId, dataset });
 
   const images = createImageUrlBuilder({ projectId, dataset });
+  const save = async (name: string, src: string) => ({
+    name,
+    bytes: new Uint8Array(await (await download(src, fetcher)).arrayBuffer()),
+  });
   const files = await Promise.all(
-    photos.map(async ({ slug, photo }) => {
+    photos.flatMap(({ slug, photo }) => {
       // 4:5 at the size the site's portraits use, honoring the crop and focus point set in the editor.
-      const src = images
+      const portrait = images
         .image(photo as Parameters<typeof images.image>[0])
         .width(800)
         .height(1000)
         .format("jpg")
         .quality(88)
         .url();
-      return { name: `${slug}.jpg`, bytes: new Uint8Array(await (await download(src, fetcher)).arrayBuffer()) };
+      // A close-up for small round pictures, sharp on high-density screens.
+      const { left, top, side } = faceSquare(photo);
+      const face = images
+        .image({ asset: photo.asset! })
+        .rect(left, top, side, side)
+        .width(192)
+        .height(192)
+        .format("jpg")
+        .quality(90)
+        .url();
+      return [save(`${slug}.jpg`, portrait), save(`faces/${slug}.jpg`, face)];
     }),
   );
 
   const folder = path.join(root, "public/photos");
   const current = new Set(files.map((file) => file.name));
-  const departed = (await readdir(folder)).filter((name) => name.endsWith(".jpg") && !current.has(name));
+  await mkdir(path.join(folder, "faces"), { recursive: true });
+  const departed = (await readdir(folder, { recursive: true })).filter(
+    (name) => name.endsWith(".jpg") && !current.has(name),
+  );
   await Promise.all([
     ...files.map((file) => writeFile(path.join(folder, file.name), file.bytes)),
     ...departed.map((name) => rm(path.join(folder, name))),

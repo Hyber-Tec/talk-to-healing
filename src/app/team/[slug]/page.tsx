@@ -8,17 +8,14 @@ import {
   PiCertificate,
   PiGraduationCap,
   PiPath,
-  PiPhone,
   PiSparkle,
   PiTranslate,
 } from "react-icons/pi";
 
-import { BookingButton } from "@/components/booking/booking-button";
 import { BlurFade } from "@/components/motion/blur-fade";
 import { ContactCta } from "@/components/sections/contact-cta";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { SiteHeader } from "@/components/sections/site-header";
-import { Button } from "@/components/ui/button";
 import { photoOf } from "@/lib/asset";
 import { clinicians, findMember, site, team, type TeamMember } from "@/lib/site";
 import { profiles } from "@/lib/team-profiles";
@@ -143,30 +140,6 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
                       ))}
                     </p>
                   </BlurFade>
-
-                  <BlurFade offset={10} blur="4px" duration={0.7} delay={0.2}>
-                    <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                      <BookingButton
-                        therapist={member.clinician ? member.slug : undefined}
-                        size="lg"
-                        className="h-13 rounded-full px-7 text-base shadow-[0_10px_30px_-10px_rgba(41,75,82,0.55)]"
-                      >
-                        Book a free consultation
-                        <PiArrowRight className="size-4.5" aria-hidden />
-                      </BookingButton>
-                      <Button
-                        asChild
-                        size="lg"
-                        variant="outline"
-                        className="h-13 rounded-full border-ink/15 bg-white/50 px-7 text-base text-ink backdrop-blur hover:bg-white/80"
-                      >
-                        <a href={site.phone.href}>
-                          <PiPhone aria-hidden /> {site.phone.display}
-                        </a>
-                      </Button>
-                    </div>
-                    <p className="mt-4 text-sm text-ink-soft">Free 15-minute phone call. No pressure, no commitment.</p>
-                  </BlurFade>
                 </div>
               </div>
             </div>
@@ -204,13 +177,18 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
 
               {/* Labeled icon rows after ShadcnStore's "Team Profile Grid" (https://21st.dev/@shadcnstore/components/team-1, MIT). */}
               <aside className="lg:sticky lg:top-28 lg:self-start">
-                <div className="rounded-[1.75rem] border border-border/80 bg-card/80 p-6 sm:p-7">
+                {/* Two columns on tablets, where the card is wide; one beside the bio and on phones. */}
+                <div className="rounded-[1.75rem] border border-border/80 bg-card/80 p-6 sm:p-7 sm:max-lg:grid sm:max-lg:grid-cols-2 sm:max-lg:gap-x-10 sm:max-lg:gap-y-9">
                   {details.map((group, index) => {
                     const Icon = group.icon;
                     return (
                       <div
                         key={group.title}
-                        className={cn("flex items-start gap-3.5", index > 0 && "mt-6 border-t border-border/70 pt-6")}
+                        className={cn(
+                          "flex items-start gap-3.5",
+                          index > 0 &&
+                            "mt-6 border-t border-border/70 pt-6 sm:max-lg:mt-0 sm:max-lg:border-t-0 sm:max-lg:pt-0",
+                        )}
                       >
                         <Icon className="size-9 shrink-0 rounded-full bg-linen p-2 text-ink/70" aria-hidden />
                         <div className="min-w-0 flex-1">
@@ -220,7 +198,11 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
                           {group.chips ? (
                             <ul className="mt-3 flex flex-wrap gap-1.5">
                               {group.items.map((item) => (
-                                <li key={item} className="rounded-full bg-linen px-3 py-1 text-[0.85rem] text-ink/80">
+                                <li
+                                  key={item}
+                                  // Rows fill the width, so the right edge is even whatever the labels are.
+                                  className="grow rounded-full bg-linen px-3 py-1 text-center text-[0.85rem] text-ink/80"
+                                >
                                   {item}
                                 </li>
                               ))}
@@ -238,11 +220,6 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
                       </div>
                     );
                   })}
-                  {member.clinician && (
-                    <BookingButton therapist={member.slug} className="mt-7 h-11 w-full rounded-full text-[0.95rem]">
-                      Book a free consultation
-                    </BookingButton>
-                  )}
                 </div>
               </aside>
             </div>

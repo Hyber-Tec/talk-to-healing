@@ -6,6 +6,7 @@ The rules below are strict and apply to every developer and every AI session.
 ## Branches and pull requests
 
 - `main` is reached only through a pull request with CI green.
+- Merging to `main` deploys to the practice's real site, https://talktohealcounseling.com. Treat every merge as live.
 - A session works on a branch, opens the pull request, and says so.
 - It never pushes to `main` and never merges unless the owner asks for exactly that.
 
@@ -22,10 +23,26 @@ The rules below are strict and apply to every developer and every AI session.
 - Never redraw, recolor, or retype the logo. Use the files in `public/brand/`.
 - Every animation must respect reduced motion.
 
+## Every screen size, pixel perfect
+
+- Before opening a pull request that changes how anything looks, check it in a real browser at 320, 375, 430, 768, 1024, 1280, and 1920 px wide.
+  Look at the screenshots yourself; a passing build says nothing about layout.
+- Check every kind of page the change touches (home, team, a therapist, journal, an article), plus the menu and the booking popup.
+- Nothing runs off the screen, gets cut off, overlaps, or scrolls sideways. No word or email address splits in the middle.
+- Things in a row line up with each other, even when one has longer text than the rest. Fix the layout, not the one item.
+- Pictures are sharp at the size they are shown, including on high-density screens. No picture is missing, stretched, or blank.
+- Try real content at its longest and shortest: a long name, a three-line description, four languages, Korean text.
+- If something nearby looks off, fix it too, even if the change did not cause it.
+
 ## Content and honesty
 
 - Every fact comes from the practice and lives in `src/content/` (what the practice edits) or `src/lib/site.ts` (the rest).
 - Crisis guidance stays in code, never in the editor.
+- Make changes to the team, contact details, insurance, FAQ, and articles in the editor (https://talktoheal.sanity.studio), then run `npm run content:pull`.
+  Edits made only in `src/content/` are overwritten by the next deploy.
+- Never name a team member in a component. Read them from the team list, so nobody who has left stays on the site.
+- The practice suggests the therapist; clients do not choose one. Never write copy or buttons that say otherwise.
+- Do not offer online booking until requests reach the practice. Until then, buttons ask people to call or email.
 - Never invent testimonials, ratings, outcomes, or credentials. Counseling ethics codes restrict soliciting client testimonials.
 - Sample data (like the parked portal report) must be labeled as illustrative on screen.
 - The booking flow records preferences only. Never show invented availability, and never tell a visitor a request was sent when it was not.
