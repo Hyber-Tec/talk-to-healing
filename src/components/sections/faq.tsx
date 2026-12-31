@@ -28,7 +28,11 @@ function linkify(text: string) {
 
 export function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="relative bg-linen py-12 sm:py-16 lg:py-18">
+    <section
+      id="faq"
+      aria-labelledby="faq-title"
+      className="relative section-blend py-12 [--tint:var(--color-linen)] sm:py-16 lg:py-18"
+    >
       <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <SectionHeading

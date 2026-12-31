@@ -24,7 +24,11 @@ const icons: Record<ServiceKey, IconType> = {
 
 export function Services() {
   return (
-    <section id="services" aria-labelledby="services-title" className="relative bg-sage py-12 sm:py-16 lg:py-18">
+    <section
+      id="services"
+      aria-labelledby="services-title"
+      className="relative section-blend py-12 [--above:color-mix(in_oklab,var(--color-linen),var(--color-sage))] [--tint:var(--color-sage)] sm:py-16 lg:py-18"
+    >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading

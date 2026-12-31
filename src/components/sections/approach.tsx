@@ -34,7 +34,7 @@ export function Approach() {
     <section
       id="approach"
       aria-labelledby="approach-title"
-      className="relative overflow-hidden bg-linen py-12 sm:py-16 lg:py-18"
+      className="relative overflow-hidden section-blend py-12 [--tint:var(--color-linen)] sm:py-16 lg:py-18"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid gap-10 md:grid-cols-[0.75fr_1.25fr] md:items-center lg:gap-16">

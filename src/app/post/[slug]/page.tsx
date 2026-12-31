@@ -122,7 +122,7 @@ export default async function ArticlePage({ params }: PageProps<"/post/[slug]">)
         </article>
 
         {more.length > 0 && (
-          <section aria-labelledby="more-title" className="bg-linen py-14 sm:py-18">
+          <section aria-labelledby="more-title" className="section-blend py-14 [--tint:var(--color-linen)] sm:py-18">
             <div className="mx-auto max-w-6xl px-5 sm:px-8">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <h2 id="more-title" className="font-serif text-3xl leading-tight text-ink sm:text-4xl">

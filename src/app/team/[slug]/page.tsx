@@ -208,7 +208,7 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
             </div>
           </section>
 
-          <section aria-labelledby="related-title" className="bg-linen py-14 sm:py-18">
+          <section aria-labelledby="related-title" className="section-blend py-14 [--tint:var(--color-linen)] sm:py-18">
             <div className="mx-auto max-w-6xl px-5 sm:px-8">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <h2 id="related-title" className="font-serif text-3xl leading-tight text-ink sm:text-4xl">

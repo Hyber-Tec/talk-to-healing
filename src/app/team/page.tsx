@@ -43,7 +43,7 @@ export default function TeamPage() {
         </section>
 
         {staff.length > 0 && (
-          <section aria-labelledby="staff-title" className="bg-linen py-14 sm:py-18">
+          <section aria-labelledby="staff-title" className="section-blend py-14 [--tint:var(--color-linen)] sm:py-18">
             <div className="mx-auto max-w-6xl px-5 sm:px-8">
               <SectionHeading
                 id="staff-title"

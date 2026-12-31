@@ -240,3 +240,17 @@ html.lenis body {
     0 1px 2px rgb(29 55 60 / 0.05),
     0 14px 30px -18px rgb(29 55 60 / 0.28);
 }
+
+/*
+ * A tinted section that melts into its neighbors instead of starting at a hard line.
+ * --tint is its color; --above and --below are what it meets, the page's cream unless set.
+ */
+@utility section-blend {
+  background-image: linear-gradient(
+    in oklab to bottom,
+    var(--above, var(--color-cream)),
+    var(--tint) 9rem,
+    var(--tint) calc(100% - 9rem),
+    var(--below, var(--color-cream))
+  );
+}

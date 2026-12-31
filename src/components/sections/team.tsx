@@ -7,7 +7,11 @@ import { listNames, staff } from "@/lib/site";
 
 export function Team() {
   return (
-    <section id="team" aria-labelledby="team-title" className="relative bg-linen py-12 sm:py-16 lg:py-18">
+    <section
+      id="team"
+      aria-labelledby="team-title"
+      className="relative section-blend py-12 [--below:color-mix(in_oklab,var(--color-linen),var(--color-sage))] [--tint:var(--color-linen)] sm:py-16 lg:py-18"
+    >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           id="team-title"
