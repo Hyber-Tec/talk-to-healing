@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The editor in studio/ is its own package; these are its build outputs.
+    "studio/dist/**",
+    "studio/.sanity/**",
   ]),
 ]);
 

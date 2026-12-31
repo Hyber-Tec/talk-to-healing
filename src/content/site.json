@@ -1,0 +1,265 @@
+{
+  "practice": {
+    "phone": "404-369-3838",
+    "fax": "470-780-4882",
+    "email": {
+      "general": "info@talktohealcounseling.com",
+      "billing": "Billing@talktohealcounseling.com"
+    },
+    "address": {
+      "street": "11340 Lakefield Dr #240",
+      "city": "Johns Creek",
+      "region": "GA",
+      "postalCode": "30097"
+    }
+  },
+  "team": [
+    {
+      "slug": "elly-jeong",
+      "name": "Elly Jeong",
+      "credentials": "LCSW",
+      "role": "Founder & CEO",
+      "focus": "Immigrant families, relationships, trauma, and resilience",
+      "languages": [
+        "English",
+        "Korean",
+        "Japanese"
+      ],
+      "clinician": true
+    },
+    {
+      "slug": "rakiya-williams",
+      "name": "RaKiya Williams",
+      "credentials": "LPC",
+      "role": "Therapist & Clinical Supervisor",
+      "focus": "Anxiety, trauma, and identity; geeks, creatives, neurodivergent and LGBTQ+ clients",
+      "languages": [
+        "English"
+      ],
+      "clinician": true
+    },
+    {
+      "slug": "jasmin-mata",
+      "name": "Jasmin Mata",
+      "credentials": "LMSW",
+      "role": "Associate Therapist",
+      "focus": "Children, teens, and adults; anxiety, trauma, life transitions",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "clinician": true
+    },
+    {
+      "slug": "abby-quinn",
+      "name": "Abby Quinn",
+      "credentials": "LMSW",
+      "role": "Associate Therapist",
+      "focus": "Children, teens, and families; ADHD, autism, anxiety",
+      "languages": [
+        "English"
+      ],
+      "clinician": true
+    },
+    {
+      "slug": "sarah-pak",
+      "name": "Sarah Pak",
+      "credentials": "LMSW",
+      "role": "Associate Therapist",
+      "focus": "Children and teens growing up between two cultures",
+      "languages": [
+        "English",
+        "Korean"
+      ],
+      "clinician": true
+    },
+    {
+      "slug": "mridula-priyadarshini",
+      "name": "Mridula Priyadarshini",
+      "credentials": "MA",
+      "role": "Associate Therapist",
+      "focus": "Art therapy, mindfulness, and seasons of change",
+      "languages": [
+        "English",
+        "Hindi"
+      ],
+      "clinician": true
+    },
+    {
+      "slug": "ayswarya-thampi",
+      "name": "Ayswarya Thampi",
+      "credentials": "LAPC",
+      "role": "Associate Therapist",
+      "focus": "Adults; trauma and EMDR, anxiety, addiction recovery",
+      "languages": [
+        "English",
+        "Tamil",
+        "Malayalam",
+        "Hindi"
+      ],
+      "clinician": true
+    },
+    {
+      "slug": "summer-perry",
+      "name": "Summer Perry",
+      "credentials": "MS, EdS",
+      "role": "Associate Therapist",
+      "focus": "Children and teens; ten years as a Georgia school counselor",
+      "languages": [
+        "English"
+      ],
+      "clinician": true
+    },
+    {
+      "slug": "aria-son",
+      "name": "Aria Minjee Son",
+      "credentials": "LMSW",
+      "role": "Associate Therapist",
+      "focus": "Anxiety, trauma and PTSD, grief, ADHD",
+      "languages": [
+        "English",
+        "Korean"
+      ],
+      "clinician": true
+    },
+    {
+      "slug": "seema-sharma",
+      "name": "Seema Sharma",
+      "credentials": "LAPC",
+      "role": "Associate Therapist",
+      "focus": "Relationships, parenthood, grief, and life transitions",
+      "languages": [
+        "English",
+        "Gujarati"
+      ],
+      "clinician": true
+    },
+    {
+      "slug": "madison-reeves",
+      "name": "Madison Reeves",
+      "role": "UGA MSW Graduate Student Intern",
+      "languages": [
+        "English"
+      ],
+      "clinician": false
+    },
+    {
+      "slug": "amani-tanner",
+      "name": "Amani Tanner",
+      "role": "Office Manager",
+      "languages": [
+        "English"
+      ],
+      "clinician": false
+    },
+    {
+      "slug": "leanne-mathews",
+      "name": "Leanne Mathews",
+      "role": "High School Intern",
+      "languages": [
+        "English"
+      ],
+      "clinician": false
+    }
+  ],
+  "plans": [
+    {
+      "name": "Aetna",
+      "brand": "aetna"
+    },
+    {
+      "name": "Aetna Resources for Living",
+      "brand": "aetna"
+    },
+    {
+      "name": "BlueCross BlueShield",
+      "brand": "bcbs"
+    },
+    {
+      "name": "Carelon Behavioral Health",
+      "brand": "carelon"
+    },
+    {
+      "name": "CHAMPVA",
+      "brand": "champva"
+    },
+    {
+      "name": "Cigna",
+      "brand": "cigna"
+    },
+    {
+      "name": "Cigna EAP",
+      "brand": "cigna"
+    },
+    {
+      "name": "Curative",
+      "brand": "curative"
+    },
+    {
+      "name": "Evernorth",
+      "brand": "evernorth"
+    },
+    {
+      "name": "Humana",
+      "brand": "humana"
+    },
+    {
+      "name": "Kaiser Permanente",
+      "brand": "kaiser"
+    },
+    {
+      "name": "Lyra Health",
+      "brand": "lyra"
+    },
+    {
+      "name": "Medicare",
+      "brand": "medicare"
+    },
+    {
+      "name": "Oscar",
+      "brand": "oscar"
+    },
+    {
+      "name": "TRICARE",
+      "brand": "tricare"
+    },
+    {
+      "name": "UnitedHealthcare",
+      "brand": "uhc"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What happens in the free consultation?",
+      "answer": "It is a relaxed 15-minute phone call with the therapist of your choice. Share a little about what is going on, ask anything about how we work, and see whether it feels like a good fit. There is no cost and no commitment."
+    },
+    {
+      "question": "Do you take my insurance?",
+      "answer": "We are in network with {plan count} plans, including Aetna, BlueCross BlueShield, Cigna, Humana, Medicare, UnitedHealthcare, and TRICARE. Self-pay clients are always welcome. For coverage questions, email {billing email}."
+    },
+    {
+      "question": "Can I meet online, or do I need to come in?",
+      "answer": "Either. Sessions are available in person at our Johns Creek office or online from home, so you can choose whatever feels most comfortable."
+    },
+    {
+      "question": "Who do you work with?",
+      "answer": "Children, teens, adults, and older adults, as individuals, couples, families, and groups. Several of our therapists specialize in children and teens."
+    },
+    {
+      "question": "Can I see a therapist who speaks my language or shares my culture?",
+      "answer": "Often, yes. Between us, our therapists speak {languages}. Use the language filter above, or ask during your free call."
+    },
+    {
+      "question": "Can I bring my faith into therapy?",
+      "answer": "Yes. You can bring faith, religion, spirituality, doubt, or spiritual hurt into therapy. You do not have to choose between your beliefs and your healing."
+    },
+    {
+      "question": "Is what I share confidential?",
+      "answer": "Yes. What you share stays between you and your therapist, with a few exceptions required by law, such as when someone's safety is at serious risk. Your therapist will walk you through these in your first session."
+    },
+    {
+      "question": "What if I need to cancel?",
+      "answer": "Please cancel at least 24 hours ahead. Missed appointments without notice may be charged in full."
+    }
+  ]
+}

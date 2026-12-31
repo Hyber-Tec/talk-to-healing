@@ -46,6 +46,13 @@ export type ContactMethod = (typeof contactMethods)[number]["value"];
 
 export const coverageOptions = [...insurers, "Self-pay", "Not sure yet"] as const;
 
+/**
+ * False on the live site until an intake service is connected. Visitors are then asked to call or email,
+ * rather than led through a form that goes nowhere. The preview still shows the form.
+ */
+export const takesOnlineRequests =
+  Boolean(process.env.NEXT_PUBLIC_CONSULTATION_ENDPOINT) || process.env.NEXT_PUBLIC_PREVIEW === "1";
+
 export type SubmitResult =
   | { status: "sent" }
   /** No endpoint is configured (for example on the GitHub Pages preview), so nothing left the browser. */

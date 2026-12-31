@@ -3,26 +3,12 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
+import { greetings, type Language } from "@/content/options";
 import { clinicians, languages, listNames } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-/** "Hello" in each language the clinical team speaks, with the language's own name. */
-const greetings: Record<string, { hello: string; native: string; code: string }> = {
-  English: { hello: "Hello", native: "English", code: "en" },
-  Korean: { hello: "안녕하세요", native: "한국어", code: "ko" },
-  Japanese: { hello: "こんにちは", native: "日本語", code: "ja" },
-  Spanish: { hello: "Hola", native: "Español", code: "es" },
-  Hindi: { hello: "नमस्ते", native: "हिन्दी", code: "hi" },
-  Tamil: { hello: "வணக்கம்", native: "தமிழ்", code: "ta" },
-  Malayalam: { hello: "നമസ്കാരം", native: "മലയാളം", code: "ml" },
-  Gujarati: { hello: "નમસ્તે", native: "ગુજરાતી", code: "gu" },
-  Indonesian: { hello: "Halo", native: "Bahasa Indonesia", code: "id" },
-};
-
-const spoken = languages.filter((language) => greetings[language]);
-
 /** "Spoken by all 11 therapists" or, for smaller groups, their first names. */
-function speakers(language: string) {
+function speakers(language: Language) {
   const names = clinicians
     .filter((member) => member.languages.includes(language))
     .map((member) => member.name.split(" ")[0]);
@@ -36,11 +22,11 @@ export function Greetings() {
 
   useEffect(() => {
     if (paused) return;
-    const timer = window.setInterval(() => setActive((index) => (index + 1) % spoken.length), 2600);
+    const timer = window.setInterval(() => setActive((index) => (index + 1) % languages.length), 2600);
     return () => window.clearInterval(timer);
   }, [paused]);
 
-  const language = spoken[active];
+  const language = languages[active];
   const greeting = greetings[language];
 
   return (
@@ -77,7 +63,7 @@ export function Greetings() {
       </div>
 
       <ul className="relative mt-6 flex flex-wrap gap-2" aria-label="Languages our therapists speak">
-        {spoken.map((name, index) => (
+        {languages.map((name, index) => (
           <li key={name}>
             <button
               type="button"

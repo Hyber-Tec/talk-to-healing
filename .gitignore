@@ -42,3 +42,12 @@ next-env.d.ts
 
 # local agent setup
 CLAUDE.local.md
+
+# the editor (studio/)
+/studio/node_modules
+/studio/dist
+/studio/.sanity
+/studio/seed
+
+# journal articles, brought in by `npm run content:pull`
+/src/content/articles.json

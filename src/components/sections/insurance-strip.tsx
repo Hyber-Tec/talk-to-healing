@@ -7,9 +7,7 @@ import { InsuranceLogo } from "@/components/insurance/insurance-logo";
 import { InfiniteSlider } from "@/components/motion/infinite-slider";
 import { ProgressiveBlur } from "@/components/motion/progressive-blur";
 import { SectionLink } from "@/components/section-link";
-import { insuranceBrands, plans, type InsuranceBrand } from "@/lib/site";
-
-const brands = Object.keys(insuranceBrands) as InsuranceBrand[];
+import { planBrands, plans } from "@/lib/site";
 
 export function InsuranceStrip() {
   return (
@@ -37,7 +35,7 @@ export function InsuranceStrip() {
           aria-hidden
           className="hidden flex-wrap items-center justify-center gap-x-10 gap-y-5 motion-reduce:flex md:justify-start"
         >
-          {brands.map((brand) => (
+          {planBrands.map((brand) => (
             <span key={brand} className="group">
               <InsuranceLogo brand={brand} area={1900} decorative />
             </span>
@@ -45,7 +43,7 @@ export function InsuranceStrip() {
         </div>
         <div aria-hidden className="relative w-full min-w-0 overflow-hidden motion-reduce:hidden">
           <InfiniteSlider gap={56} speed={34} speedOnHover={12} className="py-1">
-            {brands.map((brand) => (
+            {planBrands.map((brand) => (
               <span key={brand} className="group flex h-12 items-center">
                 <InsuranceLogo brand={brand} area={2100} decorative />
               </span>

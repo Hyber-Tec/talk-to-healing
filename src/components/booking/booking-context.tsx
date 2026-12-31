@@ -3,6 +3,8 @@
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 
 import { BookingDialog } from "@/components/booking/booking-dialog";
+import { CallDialog } from "@/components/booking/call-dialog";
+import { takesOnlineRequests } from "@/lib/consultation";
 
 type BookingContextValue = {
   /** Opens the free-consultation request, optionally with a therapist already chosen. */
@@ -28,7 +30,11 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
   return (
     <BookingContext.Provider value={value}>
       {children}
-      <BookingDialog key={session} open={open} onOpenChange={setOpen} initialTherapist={therapist} />
+      {takesOnlineRequests ? (
+        <BookingDialog key={session} open={open} onOpenChange={setOpen} initialTherapist={therapist} />
+      ) : (
+        <CallDialog open={open} onOpenChange={setOpen} therapist={therapist} />
+      )}
     </BookingContext.Provider>
   );
 }

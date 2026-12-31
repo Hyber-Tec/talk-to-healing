@@ -5,7 +5,7 @@ import { PiFlowerLotus, PiGlobe, PiHandHeart, PiQuotes, PiRainbow, PiSunHorizon 
 import { BlurFade } from "@/components/motion/blur-fade";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { Greetings } from "@/components/sections/greetings";
-import { clinicians, focusAreas, languages, type FocusKey } from "@/lib/site";
+import { focusAreas, founder, languages, type FocusKey } from "@/lib/site";
 import { photoOf } from "@/lib/asset";
 
 const icons: Record<FocusKey, IconType> = {
@@ -30,8 +30,6 @@ const modalities = [
   "Mindfulness",
   "Family systems",
 ];
-
-const founder = clinicians[0];
 
 export function Approach() {
   return (
@@ -58,31 +56,35 @@ export function Approach() {
           </BlurFade>
 
           <div>
-            <BlurFade inView offset={12} blur="4px" duration={0.8} delay={0.1}>
-              <figure>
-                <PiQuotes className="size-10 text-sand" aria-hidden />
-                <blockquote className="mt-4 font-serif text-[1.6rem] leading-[1.35] text-pretty text-ink sm:text-[1.9rem]">
-                  My goal is not to &lsquo;fix&rsquo; your problems but to help you overcome life&rsquo;s hardships
-                  without a significant crisis. I try my sincere best to be a safe place for you to share your life
-                  stories and support your journey.
-                </blockquote>
-                <figcaption className="mt-8 flex items-center gap-4">
-                  <Image
-                    src={photoOf(founder.slug)}
-                    alt=""
-                    width={56}
-                    height={56}
-                    className="size-14 shrink-0 rounded-full object-cover object-[50%_20%] ring-4 ring-white"
-                  />
-                  <span>
-                    <span className="block font-serif text-lg leading-tight text-ink">
-                      {founder.name}, {founder.credentials}
+            {founder && (
+              <BlurFade inView offset={12} blur="4px" duration={0.8} delay={0.1}>
+                <figure>
+                  <PiQuotes className="size-10 text-sand" aria-hidden />
+                  <blockquote className="mt-4 font-serif text-[1.6rem] leading-[1.35] text-pretty text-ink sm:text-[1.9rem]">
+                    My goal is not to &lsquo;fix&rsquo; your problems but to help you overcome life&rsquo;s hardships
+                    without a significant crisis. I try my sincere best to be a safe place for you to share your life
+                    stories and support your journey.
+                  </blockquote>
+                  <figcaption className="mt-8 flex items-center gap-4">
+                    <Image
+                      src={photoOf(founder.slug)}
+                      alt=""
+                      width={56}
+                      height={56}
+                      className="size-14 shrink-0 rounded-full object-cover object-[50%_20%] ring-4 ring-white"
+                    />
+                    <span>
+                      <span className="block font-serif text-lg leading-tight text-ink">
+                        {founder.name}, {founder.credentials}
+                      </span>
+                      <span className="mt-0.5 block text-sm text-ink-soft">
+                        Founder & CEO · Columbia University MSW
+                      </span>
                     </span>
-                    <span className="mt-0.5 block text-sm text-ink-soft">Founder & CEO · Columbia University MSW</span>
-                  </span>
-                </figcaption>
-              </figure>
-            </BlurFade>
+                  </figcaption>
+                </figure>
+              </BlurFade>
+            )}
             <BlurFade inView offset={12} blur="4px" duration={0.8} delay={0.18}>
               <p className="mt-8 leading-relaxed text-ink-soft">
                 Elly founded Talk To Heal with a special heart for second-generation immigrant teens and adults, and for

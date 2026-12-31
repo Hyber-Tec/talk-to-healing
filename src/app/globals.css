@@ -159,6 +159,11 @@
     @apply bg-background text-foreground;
     text-rendering: optimizeLegibility;
   }
+  /* Korean breaks lines between words, not inside them. */
+  :lang(ko) {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
