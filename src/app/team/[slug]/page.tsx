@@ -8,7 +8,6 @@ import {
   PiCertificate,
   PiGraduationCap,
   PiPath,
-  PiPhone,
   PiSparkle,
   PiTranslate,
 } from "react-icons/pi";
@@ -17,7 +16,6 @@ import { BlurFade } from "@/components/motion/blur-fade";
 import { ContactCta } from "@/components/sections/contact-cta";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { SiteHeader } from "@/components/sections/site-header";
-import { Button } from "@/components/ui/button";
 import { photoOf } from "@/lib/asset";
 import { clinicians, findMember, site, team, type TeamMember } from "@/lib/site";
 import { profiles } from "@/lib/team-profiles";
@@ -141,21 +139,6 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
                         </span>
                       ))}
                     </p>
-                  </BlurFade>
-
-                  <BlurFade offset={10} blur="4px" duration={0.7} delay={0.2}>
-                    <div className="mt-9 flex">
-                      <Button
-                        asChild
-                        size="lg"
-                        variant="outline"
-                        className="h-13 rounded-full border-ink/15 bg-white/50 px-7 text-base text-ink backdrop-blur hover:bg-white/80"
-                      >
-                        <a href={site.phone.href}>
-                          <PiPhone aria-hidden /> {site.phone.display}
-                        </a>
-                      </Button>
-                    </div>
                   </BlurFade>
                 </div>
               </div>
