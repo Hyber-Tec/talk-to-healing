@@ -125,15 +125,16 @@ export function Approach() {
               ))}
             </ul>
           </div>
-          <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          {/* One per line, so five of them never leave one on its own. */}
+          <ul className="divide-y divide-ink/10 border-y border-ink/10">
             {focusAreas.map((area) => {
               const Icon = icons[area.key];
               return (
-                <li key={area.key} className="flex gap-3.5 sm:last:odd:col-span-2">
-                  <Icon className="mt-0.5 size-6 shrink-0 text-sand-deep" aria-hidden />
-                  <div>
+                <li key={area.key} className="flex gap-4 py-3.5 sm:items-center">
+                  <Icon className="size-6 shrink-0 text-sand-deep" aria-hidden />
+                  <div className="grid flex-1 gap-x-6 gap-y-1 sm:grid-cols-[12.5rem_1fr] sm:items-center">
                     <h4 className="font-serif text-lg leading-tight text-ink">{area.title}</h4>
-                    <p className="mt-1 text-[0.95rem] leading-relaxed text-ink-soft">{area.body}</p>
+                    <p className="text-[0.95rem] leading-snug text-ink-soft">{area.body}</p>
                   </div>
                 </li>
               );
