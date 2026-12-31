@@ -23,7 +23,8 @@ The rules below are strict and apply to every developer and every AI session.
 - Never redraw, recolor, or retype the logo. Use the files in `public/brand/`.
 - Every animation must respect reduced motion.
 - Content never fades in on load or on scroll. People who scroll quickly saw empty space, and slow phones showed a blank screen.
-- Keep the home page tight: about 10 laptop screens, 130 to 160 px between sections on a laptop, and never more than about 2 laptop screens without a real photo.
+  The one exception is the "Whatever you are carrying" statement, whose words darken as you scroll. The owner likes it: keep its look and movement.
+- Keep the home page tight: about 11 laptop screens, 130 to 160 px between sections on a laptop, and never more than about 2 laptop screens without a real photo.
 
 ## Every screen size, pixel perfect
 

@@ -11,7 +11,7 @@ Live site: https://talktohealcounseling.com (GitHub Pages, with the domain regis
 - Tailwind CSS 4 with shadcn/ui components and icons from react-icons
 - Motion for animation and Lenis for smooth scrolling
 - 21st.dev community components, adapted to the brand (each file credits its source):
-  Infinite Slider, Progressive Blur, and Container Scroll Animation (parked, see below)
+  Text Reveal, Infinite Slider, Progressive Blur, and Container Scroll Animation (parked, see below)
 
 ## Develop
 
@@ -111,6 +111,6 @@ Every push to `main` deploys the site through `.github/workflows/deploy-pages.ym
 
 ## Accessibility and motion
 
-Nothing fades in on load or on scroll: text and pictures are there as soon as the page is, even without scripts.
+Nothing fades in on load or on scroll, apart from the home page statement whose words darken as you scroll: text and pictures are there as soon as the page is, even without scripts.
 The motion that remains respects the visitor's reduced-motion setting: the hero holds still, and the insurance marquee becomes a still list.
 Colors are the logo's own ink and sand, checked for WCAG AA contrast on the cream background.

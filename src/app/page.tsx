@@ -19,9 +19,9 @@ export default function Home() {
       <main id="main">
         <Hero />
         <InsuranceStrip />
+        <Empathy />
         <Team />
         <Services />
-        <Empathy />
         <HowItWorks />
         <Approach />
         <Insurance />
