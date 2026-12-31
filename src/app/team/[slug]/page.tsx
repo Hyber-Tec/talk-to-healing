@@ -60,11 +60,11 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
   const firstName = member.name.split(" ")[0];
   const [lead, ...rest] = profile.bio;
   const details = [
-    { title: "Specialties", icon: PiSparkle, items: profile.specialties, chips: true },
-    { title: "Approaches", icon: PiPath, items: profile.approaches, chips: true },
-    { title: "Languages", icon: PiTranslate, items: member.languages, chips: true },
-    { title: "Education", icon: PiGraduationCap, items: profile.education, chips: false },
-    { title: "Credentials", icon: PiCertificate, items: profile.credentials ?? [], chips: false },
+    { title: "Specialties", icon: PiSparkle, items: profile.specialties, short: true },
+    { title: "Approaches", icon: PiPath, items: profile.approaches, short: true },
+    { title: "Languages", icon: PiTranslate, items: member.languages, short: true },
+    { title: "Education", icon: PiGraduationCap, items: profile.education, short: false },
+    { title: "Credentials", icon: PiCertificate, items: profile.credentials ?? [], short: false },
   ].filter((group) => group.items.length > 0);
 
   return (
@@ -192,27 +192,13 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
                           <h2 className="pt-0.5 text-[0.75rem] font-semibold tracking-[0.2em] text-ink uppercase">
                             {group.title}
                           </h2>
-                          {group.chips ? (
-                            <ul className="mt-3 flex flex-wrap gap-1.5">
-                              {group.items.map((item) => (
-                                <li
-                                  key={item}
-                                  // Rows fill the width, so the right edge is even whatever the labels are.
-                                  className="grow rounded-full bg-linen px-3 py-1 text-center text-[0.85rem] text-ink/80"
-                                >
-                                  {item}
-                                </li>
-                              ))}
-                            </ul>
-                          ) : (
-                            <ul className="mt-3 flex flex-col gap-2.5">
-                              {group.items.map((item) => (
-                                <li key={item} className="text-[0.92rem] leading-snug text-ink-soft">
-                                  {item}
-                                </li>
-                              ))}
-                            </ul>
-                          )}
+                          <ul className={cn("mt-3 flex flex-col", group.short ? "gap-1.5" : "gap-2.5")}>
+                            {group.items.map((item) => (
+                              <li key={item} className="text-[0.95rem] leading-snug text-ink-soft">
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
                         </div>
                       </div>
                     );

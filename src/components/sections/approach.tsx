@@ -114,13 +114,17 @@ export function Approach() {
             <h3 className="font-serif text-[1.75rem] leading-tight text-balance text-ink sm:text-3xl">
               Wherever you are coming from, <span className="text-sand-bright italic">you belong here.</span>
             </h3>
-            <ul className="mt-5 flex flex-wrap gap-2" aria-label="Approaches our therapists use">
+            {/* Even columns of plain text: labels this different in length look ragged or stretched as pills. */}
+            <ul
+              className="mt-5 columns-2 gap-x-3 sm:columns-3 sm:gap-x-6 lg:columns-2"
+              aria-label="Approaches our therapists use"
+            >
               {modalities.map((modality) => (
                 <li
                   key={modality}
-                  // Rows fill the width, so the right edge is even whatever the labels are.
-                  className="grow rounded-full border border-ink/10 bg-cream px-3.5 py-1.5 text-center text-sm text-ink/80"
+                  className="flex break-inside-avoid items-baseline gap-2 py-1.5 text-[0.95rem] text-ink/85"
                 >
+                  <span className="size-1.5 shrink-0 -translate-y-0.5 rounded-full bg-sand-bright" aria-hidden />
                   {modality}
                 </li>
               ))}
