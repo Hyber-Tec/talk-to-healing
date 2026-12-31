@@ -2,10 +2,9 @@ import Image from "next/image";
 import type { IconType } from "react-icons";
 import { PiArrowRight, PiEnvelopeSimple, PiMapPin, PiPhone } from "react-icons/pi";
 
-import { BlurFade } from "@/components/motion/blur-fade";
 import { BookingButton } from "@/components/booking/booking-button";
 import { Button } from "@/components/ui/button";
-import { site } from "@/lib/site";
+import { callToAction, site } from "@/lib/site";
 import { asset } from "@/lib/asset";
 
 const details: { icon: IconType; label: string; lines: { text: string; href?: string }[] }[] = [
@@ -37,7 +36,7 @@ const details: { icon: IconType; label: string; lines: { text: string; href?: st
 export function ContactCta() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative px-3 pb-3 sm:px-5 sm:pb-5">
-      <div className="relative isolate mx-auto max-w-[90rem] overflow-hidden rounded-[2.5rem] bg-ink px-5 py-20 text-cream sm:px-8 sm:py-28">
+      <div className="relative isolate mx-auto max-w-[90rem] overflow-hidden rounded-[2.5rem] bg-ink px-5 py-12 text-cream sm:px-8 sm:py-16">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute -top-40 -left-40 size-[36rem] animate-drift-1 rounded-full bg-[radial-gradient(closest-side,rgba(219,188,144,0.22),transparent)]" />
           <div className="absolute -right-40 -bottom-56 size-[40rem] animate-drift-2 rounded-full bg-[radial-gradient(closest-side,rgba(126,152,134,0.3),transparent)]" />
@@ -52,25 +51,25 @@ export function ContactCta() {
         </div>
 
         <div className="mx-auto max-w-6xl">
-          <BlurFade inView offset={12} blur="4px" duration={0.8}>
+          <div>
             <h2
               id="contact-title"
-              className="max-w-3xl font-serif text-[2.6rem] leading-[1.06] tracking-[-0.02em] text-balance sm:text-6xl lg:text-7xl"
+              className="max-w-3xl font-serif text-[2.3rem] leading-[1.08] tracking-[-0.02em] text-balance sm:text-5xl lg:text-6xl"
             >
               Your safe healing place is <span className="text-sand italic">one conversation away.</span>
             </h2>
-          </BlurFade>
-          <BlurFade inView offset={12} blur="4px" duration={0.8} delay={0.1}>
+          </div>
+          <div>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-cream/75">
-              Book a free 15-minute call. We will listen, answer your questions, suggest a therapist who fits, and help
-              you take the next step at your own pace.
+              Start with a free 15-minute call. We will listen, answer your questions, suggest a therapist who fits, and
+              help you take the next step at your own pace.
             </p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <BookingButton
                 size="lg"
                 className="group h-13 rounded-full bg-sand px-7 text-base text-ink-deep hover:bg-sand/90"
               >
-                Book a free consultation
+                {callToAction}
                 <PiArrowRight
                   className="size-4.5 transition-transform duration-300 group-hover:translate-x-0.5"
                   aria-hidden
@@ -87,11 +86,11 @@ export function ContactCta() {
                 </a>
               </Button>
             </div>
-          </BlurFade>
+          </div>
 
-          <div className="mt-20 grid grid-cols-1 gap-8 border-t border-white/12 pt-10 sm:grid-cols-2 lg:grid-cols-3">
-            {details.map(({ icon: Icon, label, lines }, index) => (
-              <BlurFade key={label} inView offset={10} blur="4px" duration={0.6} delay={0.06 * index}>
+          <div className="mt-12 grid grid-cols-1 gap-8 border-t border-white/12 pt-8 sm:grid-cols-2 lg:grid-cols-3">
+            {details.map(({ icon: Icon, label, lines }) => (
+              <div key={label}>
                 <div className="flex gap-4">
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white/8 text-sand">
                     <Icon className="size-5" aria-hidden />
@@ -110,14 +109,14 @@ export function ContactCta() {
                           <Breakable text={line.text} />
                         </a>
                       ) : (
-                        <p key={line.text} className="mt-1.5 text-cream/60">
+                        <p key={line.text} className="mt-1.5 text-cream/80">
                           {line.text}
                         </p>
                       ),
                     )}
                   </div>
                 </div>
-              </BlurFade>
+              </div>
             ))}
           </div>
         </div>

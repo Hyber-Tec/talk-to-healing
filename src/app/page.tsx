@@ -19,14 +19,14 @@ export default function Home() {
       <main id="main">
         <Hero />
         <InsuranceStrip />
-        <Empathy />
-        <Services />
-        <Approach />
-        <HowItWorks />
         <Team />
+        <Services />
+        <Empathy />
+        <HowItWorks />
+        <Approach />
         <Insurance />
-        <Journal />
         <Faq />
+        <Journal />
         <ContactCta />
       </main>
       <SiteFooter />

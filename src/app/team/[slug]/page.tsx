@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -12,10 +11,10 @@ import {
   PiTranslate,
 } from "react-icons/pi";
 
-import { BlurFade } from "@/components/motion/blur-fade";
 import { ContactCta } from "@/components/sections/contact-cta";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { SiteHeader } from "@/components/sections/site-header";
+import { Portrait } from "@/components/team/portrait";
 import { photoOf } from "@/lib/asset";
 import { clinicians, findMember, site, team, type TeamMember } from "@/lib/site";
 import { profiles } from "@/lib/team-profiles";
@@ -73,7 +72,7 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
       <SiteHeader />
       <main id="main">
         <article>
-          <section className="relative isolate overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-20">
+          <section className="relative isolate overflow-hidden pt-32 pb-12 sm:pt-38 sm:pb-16">
             <div
               aria-hidden
               className="pointer-events-none absolute -top-48 -left-40 -z-10 size-[46rem] rounded-full bg-[radial-gradient(closest-side,rgba(227,234,224,0.95),transparent)]"
@@ -91,25 +90,23 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
               </Link>
 
               <div className="mt-8 grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-                <BlurFade offset={10} blur="4px" duration={0.8}>
+                <div>
                   <div className="arch-container relative mx-auto aspect-[4/5] w-full max-w-sm lg:max-w-none">
                     <div className="absolute inset-0 translate-x-3.5 translate-y-3.5 arch bg-sand-soft" />
                     <div className="relative h-full overflow-hidden arch bg-linen ring-1 ring-ink/5">
-                      <Image
-                        src={photoOf(member.slug)}
+                      <Portrait
+                        slug={member.slug}
                         alt={`${member.name}${member.credentials ? `, ${member.credentials}` : ""}`}
-                        fill
-                        loading="eager"
-                        fetchPriority="high"
+                        eager
                         sizes="(min-width: 1024px) 26rem, 24rem"
-                        className="object-cover"
+                        className="absolute inset-0 size-full object-cover"
                       />
                     </div>
                   </div>
-                </BlurFade>
+                </div>
 
                 <div>
-                  <BlurFade offset={10} blur="4px" duration={0.7} delay={0.1}>
+                  <div>
                     <p className="flex items-center gap-3 text-[0.78rem] font-semibold tracking-[0.2em] text-sand-deep uppercase">
                       <span aria-hidden className="h-px w-8 bg-sand" />
                       {member.role}
@@ -139,13 +136,13 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
                         </span>
                       ))}
                     </p>
-                  </BlurFade>
+                  </div>
                 </div>
               </div>
             </div>
           </section>
 
-          <section aria-label={`About ${firstName}`} className="border-t border-border/70 py-16 sm:py-24">
+          <section aria-label={`About ${firstName}`} className="border-t border-border/70 py-12 sm:py-16">
             <div className="mx-auto grid max-w-6xl gap-14 px-5 sm:px-8 lg:grid-cols-[1.35fr_0.65fr] lg:gap-16">
               <div>
                 <p className="flex items-center gap-3 text-[0.78rem] font-semibold tracking-[0.2em] text-sand-deep uppercase">
@@ -225,11 +222,11 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
             </div>
           </section>
 
-          <section aria-labelledby="related-title" className="bg-linen/70 py-20 sm:py-24">
+          <section aria-labelledby="related-title" className="bg-linen/70 py-14 sm:py-18">
             <div className="mx-auto max-w-6xl px-5 sm:px-8">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <h2 id="related-title" className="font-serif text-3xl leading-tight text-ink sm:text-4xl">
-                  You might also connect with
+                  More of our team
                 </h2>
                 <Link
                   href="/team"
@@ -242,11 +239,10 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
                 {relatedTo(member, 3).map((other) => (
                   <li key={other.slug}>
                     <Link href={`/team/${other.slug}`} className="group flex items-center gap-4">
-                      <Image
-                        src={photoOf(other.slug)}
+                      <Portrait
+                        slug={other.slug}
                         alt=""
-                        width={96}
-                        height={120}
+                        sizes="5rem"
                         className="h-24 w-[4.8rem] shrink-0 rounded-2xl object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                       <span className="min-w-0">
@@ -264,7 +260,7 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
           </section>
         </article>
 
-        <div className="pt-16">
+        <div className="pt-10">
           <ContactCta />
         </div>
       </main>

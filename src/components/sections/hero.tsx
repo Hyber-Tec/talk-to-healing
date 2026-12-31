@@ -5,13 +5,10 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { PiArrowRight, PiChatsCircle, PiPhoneCall, PiShieldCheck, PiTranslate } from "react-icons/pi";
 
-import { TextEffect } from "@/components/motion/text-effect";
 import { BookingButton } from "@/components/booking/booking-button";
 import { Button } from "@/components/ui/button";
-import { clinicians, languages } from "@/lib/site";
+import { callToAction, clinicians, languages } from "@/lib/site";
 import { asset, faceOf } from "@/lib/asset";
-
-const ease = [0.22, 1, 0.36, 1] as const;
 
 const proof = [
   { icon: PiChatsCircle, label: "Free 15-minute call" },
@@ -21,6 +18,27 @@ const proof = [
 
 /** The first therapists in the order the practice keeps its team, so no one who has left is ever shown. */
 const stack = clinicians.slice(0, 4).map((member) => member.slug);
+
+/** Real faces, early: a row of the first therapists and how many more there are. */
+function Faces() {
+  return (
+    <span className="flex -space-x-3">
+      {stack.map((slug) => (
+        <Image
+          key={slug}
+          src={faceOf(slug)}
+          alt=""
+          width={48}
+          height={48}
+          className="size-12 shrink-0 rounded-full object-cover ring-2 ring-white"
+        />
+      ))}
+      <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink text-[0.8rem] font-semibold text-cream ring-2 ring-white">
+        +{clinicians.length - stack.length}
+      </span>
+    </span>
+  );
+}
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -32,61 +50,35 @@ export function Hero() {
   const cardY = useTransform(scrollYProgress, [0, 1], [0, -90 * depth]);
 
   return (
-    <section ref={ref} id="top" className="relative isolate overflow-hidden pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-24">
+    <section
+      ref={ref}
+      id="top"
+      className="relative isolate overflow-hidden pt-26 pb-10 sm:pt-32 sm:pb-14 lg:pt-34 lg:pb-18"
+    >
       <HeroBackdrop />
 
       <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-10 xl:grid-cols-[1.1fr_0.9fr]">
         <div className="relative z-10 max-w-xl lg:max-w-none">
-          <motion.p
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease }}
-            className="inline-flex items-center gap-2.5 rounded-full border border-ink/10 bg-white/60 py-1.5 pr-4 pl-2 text-[0.82rem] font-medium text-ink/80 backdrop-blur"
-          >
-            <span className="relative flex size-2.5 items-center justify-center">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-sage-deep/50 [animation-duration:2.4s]" />
-              <span className="relative inline-flex size-2 rounded-full bg-sage-deep" />
-            </span>
-            Johns Creek, Georgia · In person & online
-          </motion.p>
+          <p className="inline-flex items-center gap-2.5 rounded-full border border-ink/10 bg-white/60 py-1.5 pr-4 pl-3 text-[0.82rem] font-medium text-ink/80">
+            <span className="size-2 rounded-full bg-sage-deep" aria-hidden />
+            In person in Johns Creek & online
+          </p>
 
-          <h1 className="mt-7 font-serif text-[3.15rem] leading-[1.02] font-normal tracking-[-0.025em] text-ink sm:text-[4.25rem] lg:text-[4.6rem] xl:text-[5.1rem]">
-            <TextEffect as="span" per="word" preset="fade-in-blur" delay={0.15} speedSegment={0.45} className="block">
-              Your safe
-            </TextEffect>
-            <TextEffect
-              as="span"
-              per="word"
-              preset="fade-in-blur"
-              delay={0.4}
-              speedSegment={0.45}
-              className="block text-sand-bright italic"
-            >
-              healing place.
-            </TextEffect>
+          <h1 className="mt-6 font-serif text-[2.6rem] leading-[1.05] font-normal tracking-[-0.025em] text-balance text-ink sm:text-[3.6rem] lg:text-[3.7rem] xl:text-[4.2rem]">
+            Therapy in Johns&nbsp;Creek, <span className="text-sand-bright italic">your safe healing place.</span>
           </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.75, ease }}
-            className="mt-6 max-w-[34rem] text-lg leading-relaxed text-pretty text-ink-soft sm:text-[1.2rem]"
-          >
-            Psychotherapy that goes beyond sitting on a couch. Warm, culturally sensitive care for individuals, couples,
-            families, children, and teens, from a team that speaks {languages.length} languages.
-          </motion.p>
+          <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-pretty text-ink-soft sm:text-[1.2rem]">
+            Warm, culturally sensitive care for individuals, couples, families, children, and teens, from a team that
+            speaks {languages.length} languages.
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.9, ease }}
-            className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
-          >
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <BookingButton
               size="lg"
               className="group h-13 rounded-full px-7 text-base shadow-[0_10px_30px_-10px_rgba(41,75,82,0.55)]"
             >
-              Book a free consultation
+              {callToAction}
               <PiArrowRight
                 className="size-4.5 transition-transform duration-300 group-hover:translate-x-0.5"
                 aria-hidden
@@ -96,40 +88,34 @@ export function Hero() {
               asChild
               size="lg"
               variant="outline"
-              className="h-13 rounded-full border-ink/15 bg-white/50 px-7 text-base text-ink backdrop-blur hover:bg-white/80"
+              className="h-13 rounded-full border-ink/15 bg-white/50 px-7 text-base text-ink hover:bg-white/80"
             >
               <a href="#team">Meet our therapists</a>
             </Button>
-          </motion.div>
+          </div>
 
-          <motion.ul
-            initial="hidden"
-            animate="visible"
-            variants={{ visible: { transition: { staggerChildren: 0.08, delayChildren: 1.05 } } }}
-            className="mt-10 flex flex-wrap gap-x-6 gap-y-3"
-          >
+          <a href="#team" className="mt-8 flex items-center gap-4 sm:hidden">
+            <Faces />
+            <span className="text-sm leading-snug font-semibold text-ink">
+              {clinicians.length} therapists,
+              <br />
+              {languages.length} languages
+            </span>
+          </a>
+
+          <ul className="mt-9 hidden flex-wrap gap-x-6 gap-y-3 sm:flex">
             {proof.map(({ icon: Icon, label }) => (
-              <motion.li
-                key={label}
-                variants={{
-                  hidden: { opacity: 0, y: 6 },
-                  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease } },
-                }}
-                className="flex items-center gap-2 text-[0.92rem] font-medium text-ink/75"
-              >
+              <li key={label} className="flex items-center gap-2 text-[0.92rem] font-medium text-ink/75">
                 <Icon className="size-5 text-sand-deep" aria-hidden />
                 {label}
-              </motion.li>
+              </li>
             ))}
-          </motion.ul>
+          </ul>
         </div>
 
-        <div className="relative mx-auto aspect-[10/11] w-full max-w-[30rem] lg:max-w-none">
+        <div className="relative mx-auto hidden aspect-[10/11] w-full max-w-[30rem] sm:block lg:max-w-none">
           <motion.div
             style={{ y: archY }}
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.1, delay: 0.2, ease }}
             className="arch-container absolute inset-y-0 right-[11%] left-[11%] sm:right-[2%] sm:left-auto sm:w-[68%]"
           >
             <div className="absolute inset-0 translate-x-3.5 translate-y-3.5 arch bg-sand-soft" />
@@ -157,11 +143,7 @@ export function Hero() {
             style={{ y: bubbleY }}
             className="absolute top-[12%] left-0 hidden w-[46%] max-w-[14rem] sm:block"
           >
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.7, ease }}
-            >
+            <motion.div>
               <div className="animate-float rounded-3xl border border-white/80 bg-white/95 p-4 shadow-[0_18px_40px_-18px_rgba(29,55,60,0.35)] backdrop-blur-md">
                 <div className="flex items-center gap-2.5">
                   <span className="flex size-9 items-center justify-center rounded-full bg-sage text-ink">
@@ -170,7 +152,7 @@ export function Hero() {
                   <p className="text-sm leading-tight font-semibold text-ink">Free 15-min call</p>
                 </div>
                 <p className="mt-2 text-[0.82rem] leading-snug text-ink-soft">
-                  We call you and suggest the right therapist.
+                  Call or email us, and we suggest the right therapist.
                 </p>
               </div>
             </motion.div>
@@ -180,27 +162,9 @@ export function Hero() {
             style={{ y: cardY }}
             className="absolute bottom-[24%] left-[3%] hidden w-[48%] max-w-[14.5rem] sm:block lg:bottom-[15%] xl:bottom-[24%]"
           >
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.9, ease }}
-            >
+            <motion.div>
               <div className="animate-float rounded-3xl border border-white/80 bg-white/95 p-4 shadow-[0_18px_40px_-18px_rgba(29,55,60,0.35)] backdrop-blur-md [animation-delay:-3.5s]">
-                <div className="flex -space-x-3">
-                  {stack.map((slug) => (
-                    <Image
-                      key={slug}
-                      src={faceOf(slug)}
-                      alt=""
-                      width={48}
-                      height={48}
-                      className="size-12 shrink-0 rounded-full object-cover ring-2 ring-white"
-                    />
-                  ))}
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink text-[0.8rem] font-semibold text-cream ring-2 ring-white">
-                    +{clinicians.length - stack.length}
-                  </span>
-                </div>
+                <Faces />
                 <p className="mt-3 text-sm leading-tight font-semibold text-ink">
                   {clinicians.length} therapists, {languages.length} languages
                 </p>

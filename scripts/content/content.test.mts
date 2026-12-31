@@ -207,6 +207,7 @@ test("pulling writes content and photos, removes departed people's photos, and c
   const photos = (await readdir(path.join(root, "public/photos"))).filter((name) => name.endsWith(".jpg"));
   assert.equal(photos.length, site.team.length - 1);
   assert.deepEqual((await readdir(path.join(root, "public/photos/faces"))).sort(), photos.sort());
+  assert.equal((await readdir(path.join(root, "public/photos/small"))).length, photos.length);
   assert.ok(!photos.includes("departed.jpg") && !photos.includes("jasmin-mata.jpg"));
   const written = JSON.parse(await readFile(path.join(root, "src/content/site.json"), "utf8"));
   assert.equal(written.team.length, site.team.length - 1);

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useMotionValueEvent, useScroll } from "motion/react";
+import { useMotionValueEvent, useScroll } from "motion/react";
 import { HiOutlineMenuAlt4 } from "react-icons/hi";
 import { PiPhone } from "react-icons/pi";
 
@@ -10,7 +10,7 @@ import { SectionLink } from "@/components/section-link";
 import { BookingButton } from "@/components/booking/booking-button";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { nav, site } from "@/lib/site";
+import { callToAction, nav, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
@@ -19,12 +19,7 @@ export function SiteHeader() {
   useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 24));
 
   return (
-    <motion.header
-      initial={{ y: -16, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5"
-    >
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
       <div
         className={cn(
           "mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full pr-2 pl-4 transition-[background-color,box-shadow,border-color] duration-500 sm:pl-5",
@@ -58,7 +53,7 @@ export function SiteHeader() {
             {site.phone.display}
           </a>
           <BookingButton className="hidden h-11 rounded-full px-5 text-[0.92rem] sm:inline-flex">
-            Book a free consultation
+            {callToAction}
           </BookingButton>
 
           <Sheet>
@@ -91,7 +86,7 @@ export function SiteHeader() {
               <div className="mt-auto flex flex-col gap-3">
                 <SheetClose asChild>
                   <BookingButton size="lg" className="h-12 rounded-full text-base">
-                    Book a free consultation
+                    {callToAction}
                   </BookingButton>
                 </SheetClose>
                 <Button
@@ -109,6 +104,6 @@ export function SiteHeader() {
           </Sheet>
         </div>
       </div>
-    </motion.header>
+    </header>
   );
 }
