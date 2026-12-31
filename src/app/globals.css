@@ -33,6 +33,9 @@
   --animate-tide-slow: tide 23s linear infinite;
   --animate-ride: ride 14s infinite;
   --animate-shimmer: shimmer 5s ease-in-out infinite;
+  --animate-draw: draw 4.5s cubic-bezier(0.45, 0.05, 0.4, 1) both;
+  --animate-bloom: bloom 1.6s ease-out both;
+  --animate-settle: settle 2.5s ease-in-out 5.5s both;
 
   @keyframes drift-1 {
     0%,
@@ -97,6 +100,23 @@
     }
     to {
       transform: translateX(calc(var(--waves) * 160px));
+    }
+  }
+  /* A line drawing itself; the path needs pathLength={1} and a dash of 1. */
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  /* Clear while something is drawn, then back to its own opacity so words over it stay easy to read. */
+  @keyframes settle {
+    from {
+      opacity: 0.36;
+    }
+  }
+  @keyframes bloom {
+    from {
+      opacity: 0;
     }
   }
   @keyframes shimmer {

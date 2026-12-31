@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { PiArrowRight, PiChatsCircle, PiPhoneCall, PiShieldCheck, PiTranslate } from "react-icons/pi";
 
+import { DrawnMark } from "@/components/brand/drawn-mark";
 import { BookingButton } from "@/components/booking/booking-button";
 import { Button } from "@/components/ui/button";
 import { callToAction, clinicians, languages } from "@/lib/site";
@@ -186,6 +187,8 @@ function HeroBackdrop() {
       <div className="absolute top-[5%] -right-[15%] size-[44rem] animate-drift-2 rounded-full bg-[radial-gradient(closest-side,rgba(239,224,201,0.9),rgba(239,224,201,0))]" />
       <div className="absolute -bottom-[25%] left-[25%] size-[40rem] animate-drift-3 rounded-full bg-[radial-gradient(closest-side,rgba(242,227,220,0.85),rgba(242,227,220,0))]" />
       <div className="absolute inset-0 bg-grain opacity-70" />
+      {/* Phones have no room for the photo, so the logo draws itself behind the words instead. */}
+      <DrawnMark className="absolute top-18 -right-3 w-[17rem] animate-settle opacity-20 motion-reduce:animate-none sm:hidden" />
     </div>
   );
 }

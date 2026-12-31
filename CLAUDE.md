@@ -24,6 +24,8 @@ The rules below are strict and apply to every developer and every AI session.
 - Every animation must respect reduced motion.
 - Content never fades in on load or on scroll. People who scroll quickly saw empty space, and slow phones showed a blank screen.
   The one exception is the "Whatever you are carrying" statement, whose words darken as you scroll. The owner likes it: keep its look and movement.
+- Decoration may move, as long as the words are there from the start: the sea on the service and closing cards, and the logo that draws itself behind the phone headline.
+  The logo there is the real file, uncovered along a traced path (`src/components/brand/logo-pen.ts`). Do not replace it with a redrawn one.
 - Keep the home page tight: about 11 laptop screens, 130 to 160 px between sections on a laptop, and never more than about 2 laptop screens without a real photo.
 
 ## Every screen size, pixel perfect
