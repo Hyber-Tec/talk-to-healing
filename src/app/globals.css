@@ -33,6 +33,7 @@
   --animate-tide-slow: tide 23s linear infinite;
   --animate-ride: ride 14s infinite;
   --animate-shimmer: shimmer 5s ease-in-out infinite;
+  --animate-twinkle: twinkle 4s ease-in-out infinite;
   --animate-draw: draw 4.5s cubic-bezier(0.45, 0.05, 0.4, 1) both;
   --animate-bloom: bloom 1.6s ease-out both;
   --animate-settle: settle 2.5s ease-in-out 5.5s both;
@@ -117,6 +118,19 @@
   @keyframes bloom {
     from {
       opacity: 0;
+    }
+  }
+  /* A star's blink: bright most of the time, then a quick, soft dip. */
+  @keyframes twinkle {
+    0%,
+    45%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    72% {
+      opacity: 0.08;
+      transform: scale(0.5);
     }
   }
   @keyframes shimmer {
@@ -281,6 +295,11 @@ html.lenis body {
 /* Fine paper grain that keeps large cream areas from feeling flat. */
 @utility bg-grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.29 0 0 0 0 0.32 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* The same idea for dark areas: faint light specks that keep a wide, dim gradient from breaking into bands. */
+@utility bg-grain-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.98 0 0 0 0 0.93 0 0 0 0 0.85 0.07 0 0 0 -0.02'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Large monitors: grow the whole rem-based layout instead of leaving it as a narrow strip. */
