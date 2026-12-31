@@ -19,7 +19,8 @@ const proof = [
   { icon: PiTranslate, label: `${languages.length} languages spoken` },
 ];
 
-const stack = ["sarah-pak", "calvin-go", "jasmin-mata", "ayswarya-thampi"];
+/** The first therapists in the order the practice keeps its team, so no one who has left is ever shown. */
+const stack = clinicians.slice(0, 4).map((member) => member.slug);
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -169,7 +170,7 @@ export function Hero() {
                   <p className="text-sm leading-tight font-semibold text-ink">Free 15-min call</p>
                 </div>
                 <p className="mt-2 text-[0.82rem] leading-snug text-ink-soft">
-                  Choose any therapist. We will call you.
+                  We call you and suggest the right therapist.
                 </p>
               </div>
             </motion.div>

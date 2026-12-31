@@ -6,19 +6,10 @@ import { PiEnvelopeSimple, PiPhone } from "react-icons/pi";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { asset } from "@/lib/asset";
-import { findMember, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 /** How to book while no online intake service is connected: a call, or an email. */
-export function CallDialog({
-  open,
-  onOpenChange,
-  therapist,
-}: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  therapist?: string;
-}) {
-  const name = therapist ? findMember(therapist)?.name : undefined;
+export function CallDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="gap-0 rounded-[2rem] bg-cream p-7 sm:max-w-md sm:p-9">
@@ -27,7 +18,8 @@ export function CallDialog({
           Book your free consultation
         </DialogTitle>
         <DialogDescription className="mt-3 text-base leading-relaxed text-ink-soft">
-          Call us to set up a free 15-minute phone call{name ? ` with ${name}` : ""}. No cost, no commitment.
+          Call us to set up a free 15-minute phone call. We will suggest the therapist who fits you best. No cost, no
+          commitment.
         </DialogDescription>
         <div className="mt-7 flex flex-col gap-3">
           <Button asChild size="lg" className="h-13 rounded-full text-base">

@@ -151,7 +151,7 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
                         size="lg"
                         className="h-13 rounded-full px-7 text-base shadow-[0_10px_30px_-10px_rgba(41,75,82,0.55)]"
                       >
-                        {member.clinician ? `Book a free call with ${firstName}` : "Book a free consultation"}
+                        Book a free consultation
                         <PiArrowRight className="size-4.5" aria-hidden />
                       </BookingButton>
                       <Button
@@ -240,7 +240,7 @@ export default async function TeamMemberPage({ params }: PageProps<"/team/[slug]
                   })}
                   {member.clinician && (
                     <BookingButton therapist={member.slug} className="mt-7 h-11 w-full rounded-full text-[0.95rem]">
-                      Book a free call with {firstName}
+                      Book a free consultation
                     </BookingButton>
                   )}
                 </div>
