@@ -35,8 +35,12 @@ const details: { icon: IconType; label: string; lines: { text: string; href?: st
 
 export function ContactCta() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative px-3 pb-3 sm:px-5 sm:pb-5">
-      <div className="relative isolate mx-auto max-w-[90rem] overflow-hidden rounded-[2.5rem] bg-ink px-5 py-12 text-cream sm:px-8 sm:py-16">
+    <section
+      id="contact"
+      aria-labelledby="contact-title"
+      className="relative mx-auto max-w-6xl px-5 pb-3 sm:px-8 sm:pb-5"
+    >
+      <div className="relative isolate overflow-hidden rounded-[2rem] bg-ink px-6 py-10 text-cream sm:px-10 sm:py-14 lg:px-14">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute -top-40 -left-40 size-[36rem] animate-drift-1 rounded-full bg-[radial-gradient(closest-side,rgba(219,188,144,0.22),transparent)]" />
           <div className="absolute -right-40 -bottom-56 size-[40rem] animate-drift-2 rounded-full bg-[radial-gradient(closest-side,rgba(126,152,134,0.3),transparent)]" />
@@ -50,7 +54,7 @@ export function ContactCta() {
           />
         </div>
 
-        <div className="mx-auto max-w-6xl">
+        <div>
           <div>
             <h2
               id="contact-title"

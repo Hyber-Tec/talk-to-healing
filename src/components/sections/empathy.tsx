@@ -8,9 +8,9 @@ const people = clinicians.slice(-3);
 /** The visitor's own feelings, answered by real faces. An office photo can take their place once there is one. */
 export function Empathy() {
   return (
-    <section aria-label="You are not alone" className="px-3 sm:px-5">
-      <div className="mx-auto max-w-[90rem] overflow-hidden rounded-[2.5rem] bg-ink px-5 py-12 text-cream sm:px-8 lg:py-14">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+    <section aria-label="You are not alone" className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="overflow-hidden rounded-[2rem] bg-ink px-6 py-10 text-cream sm:px-10 sm:py-12 lg:px-14">
+        <div className="grid items-center gap-10 md:grid-cols-[1.2fr_0.8fr] lg:gap-16">
           <div>
             <p className="font-serif text-[1.7rem] leading-[1.3] text-balance sm:text-[2.2rem] lg:text-[2.5rem] lg:leading-[1.22]">
               Whatever you are carrying, whether it is anxiety, grief, or the quiet weight of always being the strong
